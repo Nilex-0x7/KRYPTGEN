@@ -737,8 +737,8 @@ button:disabled {
 .private-key-warning {
   display: none;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+  text-align: left;
   gap: 10px;
   padding: 9px 11px;
   margin-top: 12px;
