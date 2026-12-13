@@ -699,8 +699,9 @@ button:disabled {
 }
 
 #keyValidityInfo[style*="block"] {
-  display: grid !important;
-  grid-template-columns: max-content max-content;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
   column-gap: 8px;
 }
 
@@ -711,7 +712,7 @@ button:disabled {
 }
 
 #keyValidityInfo[style*="block"] .key-validity-reminder {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
 }
 
 .key-validity-row strong {
@@ -1449,15 +1450,10 @@ button:disabled {
     gap: 0;
   }
 
-  #keyValidityInfo[style*="block"] {
-    grid-template-columns: 1fr;
-    column-gap: 0;
-  }
-
   #keyValidityInfo[style*="block"] .key-validity-row + .key-validity-row {
     margin-top: 2px;
-    padding-left: 0;
-    border-left: 0;
+    padding-left: 8px;
+    border-left: 1px solid var(--border-soft);
   }
 
   .more-functions-actions {
