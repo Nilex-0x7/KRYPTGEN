@@ -696,6 +696,22 @@ button:disabled {
   margin-top: 2px;
 }
 
+#keyValidityInfo[style*="block"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+#keyValidityInfo[style*="block"] .key-validity-row + .key-validity-row {
+  margin-top: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-soft);
+}
+
+#keyValidityInfo[style*="block"] .key-validity-reminder {
+  grid-column: 1 / -1;
+}
+
 .key-validity-row strong {
   color: #28282e;
 }
@@ -1442,6 +1458,16 @@ button:disabled {
   .config-field-row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  #keyValidityInfo[style*="block"] {
+    grid-template-columns: 1fr;
+  }
+
+  #keyValidityInfo[style*="block"] .key-validity-row + .key-validity-row {
+    margin-top: 2px;
+    padding-left: 0;
+    border-left: 0;
   }
 
   .more-functions-actions {
