@@ -1179,7 +1179,6 @@ button:disabled {
   font-weight: 700;
   cursor: pointer;
   transition: all 200ms var(--ease-out);
-  box-shadow: 0 8px 20px rgba(0, 106, 255, 0.22);
 }
 
 .reset-confirm-box {
