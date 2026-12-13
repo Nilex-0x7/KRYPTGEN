@@ -596,32 +596,58 @@ textarea {
 .reset-button,
 #generateBtn {
   width: 100%;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   padding: 10px 12px;
-  color: #fff;
+  background: #fff;
+  box-shadow: none;
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 200ms var(--ease-out);
 }
 
-#generateBtn,
+#generateBtn {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 .export-button {
-  background: linear-gradient(135deg, #1677ff, var(--primary));
-  box-shadow: 0 8px 20px rgba(0, 106, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border-color: var(--primary);
+  background: #fff;
+  color: var(--primary);
+  box-shadow: none;
 }
 
 .reset-button {
-  border: 1px solid rgba(230, 0, 0, 0.24);
-  background: var(--danger-soft);
+  border-color: var(--danger);
+  background: #fff;
   color: var(--danger);
-  box-shadow: 0 6px 16px rgba(230, 0, 0, 0.08);
+  box-shadow: none;
 }
 
-#generateBtn:disabled,
 .export-button:disabled {
-  background: #006aff;
+  background: #fff;
+  border-color: rgba(0, 106, 255, 0.35);
+  color: rgba(0, 106, 255, 0.45);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.reset-button:disabled {
+  background: #fff;
+  border-color: rgba(230, 0, 0, 0.30);
+  color: rgba(230, 0, 0, 0.45);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+#generateBtn:disabled {
+  background: #fff;
+  border-color: rgba(0, 106, 255, 0.35);
+  color: rgba(0, 106, 255, 0.45);
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 button:disabled {
@@ -803,16 +829,17 @@ button:disabled {
 }
 
 .export-key-pair-button {
-  border: 1px solid rgba(0, 106, 255, 0.18);
-  background: rgba(0, 106, 255, 0.06);
+  border-color: var(--primary);
+  background: #fff;
   color: var(--primary);
-  box-shadow: 0 6px 14px rgba(0, 106, 255, 0.07);
+  box-shadow: none;
 }
 
 .export-key-pair-button:disabled {
-  border-color: rgba(0, 106, 255, 0.14);
-  background: rgba(0, 106, 255, 0.06);
-  color: var(--primary);
+  border-color: rgba(0, 106, 255, 0.35);
+  background: #fff;
+  color: rgba(0, 106, 255, 0.45);
+  box-shadow: none;
 }
 
 .info {
@@ -1256,26 +1283,23 @@ button:disabled {
     box-shadow: 0 8px 20px rgba(0, 106, 255, 0.12);
   }
 
-  #generateBtn:hover:not(:disabled),
-  .export-button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #0a6df3, var(--primary-hover));
-    box-shadow: 0 14px 28px rgba(0, 106, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  .export-button:hover:not(:disabled),
+  .export-key-pair-button:hover:not(:disabled) {
+    transform: none;
+    background: rgba(0, 106, 255, 0.08);
+    box-shadow: none;
   }
 
-  .export-key-pair-button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    border-color: rgba(0, 106, 255, 0.28);
-    background: rgba(0, 106, 255, 0.10);
-    color: var(--primary-hover);
-    box-shadow: 0 8px 18px rgba(0, 106, 255, 0.12);
+  #generateBtn:hover:not(:disabled) {
+    transform: none;
+    background: rgba(0, 106, 255, 0.08);
+    box-shadow: none;
   }
 
   .reset-button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    border-color: rgba(230, 0, 0, 0.38);
-    background: #ffe8e8;
-    box-shadow: 0 8px 18px rgba(230, 0, 0, 0.12);
+    transform: none;
+    background: rgba(230, 0, 0, 0.07);
+    box-shadow: none;
   }
 
   .update-modal-box button:hover {
@@ -1325,20 +1349,19 @@ button:disabled {
     border-color: rgba(0, 106, 255, 0.28);
     color: var(--primary-hover);
   }
-  #generateBtn:active:not(:disabled),
-  .export-button:active:not(:disabled) {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #0a6df3, var(--primary-hover));
-  }
+  .export-button:active:not(:disabled),
   .export-key-pair-button:active:not(:disabled) {
-    transform: translateY(-1px);
-    border-color: rgba(0, 106, 255, 0.28);
+    transform: none;
+    background: rgba(0, 106, 255, 0.14);
+  }
+
+  #generateBtn:active:not(:disabled) {
+    transform: none;
     background: rgba(0, 106, 255, 0.14);
   }
   .reset-button:active:not(:disabled) {
-    transform: translateY(-1px);
-    border-color: rgba(230, 0, 0, 0.38);
-    background: #ffe8e8;
+    transform: none;
+    background: rgba(230, 0, 0, 0.12);
   }
   .update-modal-box button:active {
     transform: translateY(-1px);
