@@ -6,7 +6,7 @@ const appI18n = window.PGPKeyGeneratorI18n;
 
 if (!appConfig || !appI18n) {
   throw new Error(
-    "PGP-Keygenerator konnte nicht initialisiert werden: config.js oder translations.js fehlt.",
+"PGP-Keygenerator konnte nicht initialisiert werden: config.js oder translations.js fehlt.",
   );
 }
 
@@ -32,6 +32,8 @@ let passwordField,
   copyPrivateKeyBtn,
   exportPublicKeyBtn,
   exportPrivateKeyBtn,
+  copyRevocationBtn,
+  exportRevocationBtn,
   exportKeyPairBtn,
   resetBtn,
   loader;
@@ -47,53 +49,53 @@ let generatedKeyCreationTime = null;
 let generatedKeyExpirationTime = null;
 
 let resetDialogPreviousFocus = null;
-const LANGUAGE_STORAGE_KEY = "secunis_pgp_keygenerator_language";
+const LANGUAGE_STORAGE_KEY = "pgp_keygenerator_language";
 
 function detectInitialLanguage() {
   const storedLanguage = getStoredLanguage();
   if (storedLanguage === "de" || storedLanguage === "en") {
-    return storedLanguage;
+return storedLanguage;
   }
   const preferredLanguage =
-    (Array.isArray(navigator.languages) && navigator.languages.length
-      ? navigator.languages[0]
-      : navigator.language) || "en";
+(Array.isArray(navigator.languages) && navigator.languages.length
+  ? navigator.languages[0]
+  : navigator.language) || "en";
 
   return String(preferredLanguage).toLowerCase().startsWith("de")
-    ? "de"
-    : "en";
+? "de"
+: "en";
 }
 
 function getStoredLanguage() {
   try {
-    return localStorage.getItem(LANGUAGE_STORAGE_KEY);
+return localStorage.getItem(LANGUAGE_STORAGE_KEY);
   } catch (e) {
-    try {
-      return sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
-    } catch (err) {
-      return null;
-    }
+try {
+  return sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
+} catch (err) {
+  return null;
+}
   }
 }
 
 function setStoredLanguage(lang) {
   try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-    return;
+localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+return;
   } catch (e) {
-    try {
-      sessionStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-    } catch (err) {
-      // Storage may be unavailable in restrictive local browser settings.
-    }
+try {
+  sessionStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+} catch (err) {
+  // Storage may be unavailable in restrictive local browser settings.
+}
   }
 }
 
 function updateLanguageMenuSelection(lang) {
   document.querySelectorAll(".language-menu-option").forEach((option) => {
-    const isActive = option.dataset.value === lang;
-    option.classList.toggle("is-active", isActive);
-    option.setAttribute("aria-checked", String(isActive));
+const isActive = option.dataset.value === lang;
+option.classList.toggle("is-active", isActive);
+option.setAttribute("aria-checked", String(isActive));
   });
 }
 
@@ -112,7 +114,7 @@ function changeLanguage(lang) {
   updateLanguageMenuSelection(lang);
 
   document.querySelector(".hero h1").innerHTML =
-    `${t.mainTitle} <span class="version">${APP_VERSION}</span>`;
+`${t.mainTitle} <span class="version">${APP_VERSION}</span>`;
   const heroSubtitle = document.getElementById("heroSubtitle");
   const heroSubtitleLine1 = document.createElement("span");
   const heroSubtitleLine2 = document.createElement("span");
@@ -123,9 +125,9 @@ function changeLanguage(lang) {
   heroSubtitleLine2.textContent = t.heroSubtitleLine2;
 
   heroSubtitle.replaceChildren(
-    heroSubtitleLine1,
-    document.createTextNode(" "),
-    heroSubtitleLine2,
+heroSubtitleLine1,
+document.createTextNode(" "),
+heroSubtitleLine2,
   );
   document.getElementById("configTitle").textContent = t.configTitle;
   document.getElementById("configIntro").textContent = t.configIntro;
@@ -144,56 +146,56 @@ function changeLanguage(lang) {
   const keySizeSelect = document.getElementById("keySize");
   const keyTypePlaceholderOption = keySizeSelect.querySelector('option[value=""]');
   if (keyTypePlaceholderOption) {
-    keyTypePlaceholderOption.textContent = t.keyTypePlaceholder;
+keyTypePlaceholderOption.textContent = t.keyTypePlaceholder;
   }
 
   const customKeySizeSelect = document.getElementById("customKeySizeSelect");
   if (keySizeSelect.value === "") {
-    customKeySizeSelect.textContent = t.keyTypePlaceholder;
+customKeySizeSelect.textContent = t.keyTypePlaceholder;
   } else {
-    customKeySizeSelect.textContent =
-      keySizeSelect.options[keySizeSelect.selectedIndex].textContent;
+customKeySizeSelect.textContent =
+  keySizeSelect.options[keySizeSelect.selectedIndex].textContent;
   }
 
   const keyExpirationSelect = document.getElementById("keyExpiration");
   const keyExpirationPlaceholderOption =
-    keyExpirationSelect.querySelector('option[value=""]');
+keyExpirationSelect.querySelector('option[value=""]');
   if (keyExpirationPlaceholderOption) {
-    keyExpirationPlaceholderOption.textContent = t.keyExpirationPlaceholder;
+keyExpirationPlaceholderOption.textContent = t.keyExpirationPlaceholder;
   }
 
   Array.from(keyExpirationSelect.options).forEach((option) => {
-    if (option.value !== "") {
-      option.textContent = t.expirationOptions[option.value];
-    }
+if (option.value !== "") {
+  option.textContent = t.expirationOptions[option.value];
+}
   });
 
   document.querySelectorAll("#customExpirationOptions li").forEach((option) => {
-    option.textContent = t.expirationOptions[option.dataset.value];
+option.textContent = t.expirationOptions[option.dataset.value];
   });
 
   document.getElementById("customExpirationSelect").textContent =
-    keyExpirationSelect.value === ""
-      ? t.keyExpirationPlaceholder
-      : t.expirationOptions[keyExpirationSelect.value];
+keyExpirationSelect.value === ""
+  ? t.keyExpirationPlaceholder
+  : t.expirationOptions[keyExpirationSelect.value];
 
   document.getElementById("generateBtn").textContent = t.generateBtn;
   document.getElementById("copyPublicKey").title = t.copyPublicKeyTitle;
   document
-    .getElementById("copyPublicKey")
-    .setAttribute("aria-label", t.copyPublicKeyTitle);
+.getElementById("copyPublicKey")
+.setAttribute("aria-label", t.copyPublicKeyTitle);
   document.getElementById("copyPrivateKey").title = t.copyPrivateKeyTitle;
   document
-    .getElementById("copyPrivateKey")
-    .setAttribute("aria-label", t.copyPrivateKeyTitle);
+.getElementById("copyPrivateKey")
+.setAttribute("aria-label", t.copyPrivateKeyTitle);
   document.getElementById("exportPublicKey").title = t.savePublicKeyTitle;
   document
-    .getElementById("exportPublicKey")
-    .setAttribute("aria-label", t.savePublicKeyTitle);
+.getElementById("exportPublicKey")
+.setAttribute("aria-label", t.savePublicKeyTitle);
   document.getElementById("exportPrivateKey").title = t.savePrivateKeyTitle;
   document
-    .getElementById("exportPrivateKey")
-    .setAttribute("aria-label", t.savePrivateKeyTitle);
+.getElementById("exportPrivateKey")
+.setAttribute("aria-label", t.savePrivateKeyTitle);
   document.getElementById("exportKeyPairLabel").textContent = t.exportKeyPair;
   document.getElementById("resetBtnLabel").textContent = t.resetBtn;
   document.getElementById("exportKeyPair").title = t.exportKeyPair;
@@ -211,13 +213,13 @@ function changeLanguage(lang) {
   privacyText.textContent = t.securityTextLine1;
   let rightsText = document.getElementById("securityTextLine2");
   if (!rightsText) {
-    rightsText = document.createElement("p");
-    rightsText.id = "securityTextLine2";
-    privacyText.insertAdjacentElement("afterend", rightsText);
+rightsText = document.createElement("p");
+rightsText.id = "securityTextLine2";
+privacyText.insertAdjacentElement("afterend", rightsText);
   }
   rightsText.textContent = t.securityTextLine2 || "";
   document.getElementById("openSourceComponentsTitle").textContent =
-    t.openSourceComponentsTitle;
+t.openSourceComponentsTitle;
   document.getElementById("jsZipLicenseText").textContent = t.jsZipLicenseText;
   document.getElementById("openPgpLicenseText").textContent = t.openPgpLicenseText;
   document.getElementById("jsZipProjectLink").textContent = t.projectPageLabel;
@@ -229,48 +231,58 @@ function changeLanguage(lang) {
 
   document.getElementById("togglePassword").title = t.toggleVisibilityTitle;
   document
-    .getElementById("togglePassword")
-    .setAttribute("aria-label", t.toggleVisibilityTitle);
+.getElementById("togglePassword")
+.setAttribute("aria-label", t.toggleVisibilityTitle);
   document.getElementById("togglePasswordConfirm").title = t.toggleVisibilityTitle;
   document
-    .getElementById("togglePasswordConfirm")
-    .setAttribute("aria-label", t.toggleVisibilityTitle);
+.getElementById("togglePasswordConfirm")
+.setAttribute("aria-label", t.toggleVisibilityTitle);
   document.getElementById("copyFingerprint").title = t.copyFingerprintTitle;
   document
-    .getElementById("copyFingerprint")
-    .setAttribute("aria-label", t.copyFingerprintTitle);
+.getElementById("copyFingerprint")
+.setAttribute("aria-label", t.copyFingerprintTitle);
   document.getElementById("copyLongKeyId").title = t.copyLongKeyIdTitle;
   document.getElementById("copyLongKeyId").setAttribute("aria-label", t.copyLongKeyIdTitle);
+  document.getElementById("revocationTitle").textContent = t.revocationTitle;
+  document.getElementById("revocationHint").textContent = t.revocationHint;
+  document.getElementById("copyRevocation").title = t.copyRevocationTitle;
+  document
+.getElementById("copyRevocation")
+.setAttribute("aria-label", t.copyRevocationTitle);
+  document.getElementById("exportRevocation").title = t.saveRevocationTitle;
+  document
+.getElementById("exportRevocation")
+.setAttribute("aria-label", t.saveRevocationTitle);
 
   const fingerprintValue =
-    document.getElementById("fingerprint")?.dataset.keyValue || "";
+document.getElementById("fingerprint")?.dataset.keyValue || "";
   const longKeyIdValue =
-    document.getElementById("longKeyId")?.dataset.keyValue || "";
+document.getElementById("longKeyId")?.dataset.keyValue || "";
 
   setKeyInfo("fingerprint", t.fingerprint, fingerprintValue);
   setKeyInfo("longKeyId", t.longKeyId, longKeyIdValue);
   if (passwordMatchMessage && passwordMatchMessage.style.display === "block") {
-    passwordMatchMessage.textContent = passwordMatchMessage.className.includes("success")
-      ? t.passwordMatch
-      : t.passwordMismatch;
+passwordMatchMessage.textContent = passwordMatchMessage.className.includes("success")
+  ? t.passwordMatch
+  : t.passwordMismatch;
   }
   if (passwordLengthMessage && passwordLengthMessage.style.display === "block") {
-    passwordLengthMessage.textContent = t.passwordLengthError;
+passwordLengthMessage.textContent = t.passwordLengthError;
   }
   if (document.getElementById("privateKeyWarning").style.display === "flex") {
-    document.getElementById("privateKeyWarning").textContent = t.privateKeyWarning;
+document.getElementById("privateKeyWarning").textContent = t.privateKeyWarning;
   }
   if (document.getElementById("keyGenerationSuccess").style.display === "block") {
-    document.getElementById("keyGenerationSuccess").textContent = t.verificationSuccess;
+document.getElementById("keyGenerationSuccess").textContent = t.verificationSuccess;
   }
   if (document.getElementById("copiedMessage").style.display === "block") {
-    document.getElementById("copiedMessage").textContent = t.copiedMessage;
+document.getElementById("copiedMessage").textContent = t.copiedMessage;
   }
   if (document.getElementById("copiedMessageLongKeyId").style.display === "block") {
-    document.getElementById("copiedMessageLongKeyId").textContent = t.copiedMessageLongKeyId;
+document.getElementById("copiedMessageLongKeyId").textContent = t.copiedMessageLongKeyId;
   }
   if (document.getElementById("generationLongHint").style.display === "block") {
-    document.getElementById("generationLongHint").textContent = t.generationLongHint;
+document.getElementById("generationLongHint").textContent = t.generationLongHint;
   }
   updateKeyValidityInfo(lang);
   updateUpdateNoticeLanguage(lang);
@@ -284,12 +296,12 @@ function populateCustomDropdownOptions(selectElement, optionsElement) {
   const fragment = document.createDocumentFragment();
 
   Array.from(selectElement.options).forEach((option) => {
-    if (option.value === "") return;
+if (option.value === "") return;
 
-    const listItem = document.createElement("li");
-    listItem.dataset.value = option.value;
-    listItem.textContent = option.textContent;
-    fragment.appendChild(listItem);
+const listItem = document.createElement("li");
+listItem.dataset.value = option.value;
+listItem.textContent = option.textContent;
+fragment.appendChild(listItem);
   });
 
   optionsElement.replaceChildren(fragment);
@@ -307,45 +319,45 @@ function validateInputs(showPasswordMessages = false) {
   const passwordsEqual = password === passwordConfirm;
   const keyTypeSelected = document.getElementById("keySize").value !== "";
   const keyExpirationSelected =
-    document.getElementById("keyExpiration").value !== "";
+document.getElementById("keyExpiration").value !== "";
   const lang = document.getElementById("languageSelector").value;
   const t = translations[lang];
 
   if (showPasswordMessages) {
-    if (password.length > 0 && password.length < 16) {
-      passwordLengthMessage.textContent = t.passwordLengthError;
-      passwordLengthMessage.style.display = "block";
-    } else {
-      passwordLengthMessage.style.display = "none";
-    }
+if (password.length > 0 && password.length < 16) {
+  passwordLengthMessage.textContent = t.passwordLengthError;
+  passwordLengthMessage.style.display = "block";
+} else {
+  passwordLengthMessage.style.display = "none";
+}
 
-    if (password.length > 0 && passwordConfirm.length > 0) {
-      if (!passwordsEqual) {
-        passwordMatchMessage.className = "password-match-message error";
-        passwordMatchMessage.textContent = t.passwordMismatch;
-        passwordMatchMessage.style.display = "block";
-      } else if (password.length < 16) {
+if (password.length > 0 && passwordConfirm.length > 0) {
+  if (!passwordsEqual) {
+    passwordMatchMessage.className = "password-match-message error";
+    passwordMatchMessage.textContent = t.passwordMismatch;
+    passwordMatchMessage.style.display = "block";
+  } else if (password.length < 16) {
+    passwordMatchMessage.style.display = "none";
+  } else {
+    passwordMatchMessage.className = "password-match-message success";
+    passwordMatchMessage.textContent = t.passwordMatch;
+    passwordMatchMessage.style.display = "block";
+    setTimeout(() => {
+      if (passwordMatchMessage.className.includes("success")) {
         passwordMatchMessage.style.display = "none";
-      } else {
-        passwordMatchMessage.className = "password-match-message success";
-        passwordMatchMessage.textContent = t.passwordMatch;
-        passwordMatchMessage.style.display = "block";
-        setTimeout(() => {
-          if (passwordMatchMessage.className.includes("success")) {
-            passwordMatchMessage.style.display = "none";
-          }
-        }, 2000);
       }
-    } else {
-      passwordMatchMessage.style.display = "none";
-    }
+    }, 2000);
+  }
+} else {
+  passwordMatchMessage.style.display = "none";
+}
   }
 
   generateBtn.disabled = isGenerating || !window.PGPKeyGeneratorRuntime?.ready || !(
-    validateEmail(email) &&
-    passwordMatch &&
-    keyTypeSelected &&
-    keyExpirationSelected
+validateEmail(email) &&
+passwordMatch &&
+keyTypeSelected &&
+keyExpirationSelected
   );
 }
 
@@ -361,11 +373,11 @@ function createKeyGenerationOptions({
   if (!keyProfile) return null;
 
   return {
-    ...keyProfile,
-    userIDs: [{ name: name || undefined, email }],
-    passphrase: password,
-    format: "armored",
-    keyExpirationTime: Number.isFinite(keyExpirationTime) ? keyExpirationTime : 0,
+...keyProfile,
+userIDs: [{ name: name || undefined, email }],
+passphrase: password,
+format: "armored",
+keyExpirationTime: Number.isFinite(keyExpirationTime) ? keyExpirationTime : 0,
   };
 }
 
@@ -375,6 +387,8 @@ function setResultButtonsDisabled(disabled) {
   copyPrivateKeyBtn.disabled = disabled;
   exportPublicKeyBtn.disabled = disabled;
   exportPrivateKeyBtn.disabled = disabled;
+  copyRevocationBtn.disabled = disabled;
+  exportRevocationBtn.disabled = disabled;
   exportKeyPairBtn.disabled = disabled;
   resetBtn.disabled = disabled;
 }
@@ -382,20 +396,20 @@ function setResultButtonsDisabled(disabled) {
 function setGenerationControlsDisabled(disabled) {
   ["name", "email", "password", "passwordConfirm", "keySize", "keyExpiration",
    "generateBtn", "resetBtn", "copyPublicKey", "copyPrivateKey", "exportPublicKey",
-   "exportPrivateKey", "exportKeyPair"].forEach((id) => {
-    document.getElementById(id).disabled = disabled;
+   "exportPrivateKey", "copyRevocation", "exportRevocation", "exportKeyPair"].forEach((id) => {
+document.getElementById(id).disabled = disabled;
   });
   ["customKeySizeDropdown", "customExpirationDropdown"].forEach((id) => {
-    document.getElementById(id).classList.toggle("is-busy", disabled);
-    document.getElementById(id).classList.remove("open");
+document.getElementById(id).classList.toggle("is-busy", disabled);
+document.getElementById(id).classList.remove("open");
   });
   if (!disabled) {
-    const hasKeys = Boolean(document.getElementById("privateKey").value);
-    [copyPublicKeyBtn, copyPrivateKeyBtn, exportPublicKeyBtn, exportPrivateKeyBtn].forEach((button) => {
-      button.disabled = !hasKeys;
-    });
-    exportKeyPairBtn.disabled = !hasKeys || !window.PGPKeyGeneratorRuntime.zipReady;
-    resetBtn.disabled = !hasResettableData();
+const hasKeys = Boolean(document.getElementById("privateKey").value);
+[copyPublicKeyBtn, copyPrivateKeyBtn, exportPublicKeyBtn, exportPrivateKeyBtn].forEach((button) => {
+  button.disabled = !hasKeys;
+});
+exportKeyPairBtn.disabled = !hasKeys || !window.PGPKeyGeneratorRuntime.zipReady;
+resetBtn.disabled = !hasResettableData();
   }
 }
 
@@ -414,35 +428,35 @@ async function generateKeyPair() {
   const t = translations[lang];
 
   if (!keyType) {
-    alert(t.keyTypeRequired);
-    isGenerating = false;
-    return;
+alert(t.keyTypeRequired);
+isGenerating = false;
+return;
   }
 
   if (!keyExpirationValue) {
-    alert(t.keyExpirationRequired);
-    isGenerating = false;
-    return;
+alert(t.keyExpirationRequired);
+isGenerating = false;
+return;
   }
 
   if (!password || password.length < 16) {
-    alert(t.lengthWarning);
-    isGenerating = false;
-    return;
+alert(t.lengthWarning);
+isGenerating = false;
+return;
   }
 
   const options = createKeyGenerationOptions({
-    keyType,
-    name,
-    email,
-    password,
-    keyExpirationTime,
+keyType,
+name,
+email,
+password,
+keyExpirationTime,
   });
 
   if (!options) {
-    alert(t.keyTypeUnsupported);
-    isGenerating = false;
-    return;
+alert(t.keyTypeUnsupported);
+isGenerating = false;
+return;
   }
 
   setGenerationControlsDisabled(true);
@@ -454,60 +468,66 @@ async function generateKeyPair() {
   clearKeyValidityInfo();
 
   try {
-    const { privateKey, publicKey } = await openpgp.generateKey(options);
-    const privateKeyObj = await openpgp.readPrivateKey({ armoredKey: privateKey });
-    if (privateKeyObj.isDecrypted()) {
-      throw new Error(t.keyNotProtectedError);
-    }
-    const pubKeyObj = await openpgp.readKey({ armoredKey: publicKey });
-    if (privateKeyObj.getFingerprint() !== pubKeyObj.getFingerprint()) {
-      throw new Error(t.keyMismatchError);
-    }
-    document.getElementById("publicKey").value = publicKey;
-    document.getElementById("privateKey").value = privateKey;
-    generatedKeyEmail = email;
-    const pubFp = pubKeyObj.getFingerprint().toUpperCase();
-    setKeyInfo(
-      "fingerprint",
-      t.fingerprint,
-      pubFp.match(/.{1,4}/g).join(" "),
-    );
-    setKeyInfo(
-      "longKeyId",
-      t.longKeyId,
-      "0x" + pubKeyObj.getKeyID().toHex().toUpperCase(),
-    );
+const { privateKey, publicKey, revocationCertificate } = await openpgp.generateKey(options);
+const privateKeyObj = await openpgp.readPrivateKey({ armoredKey: privateKey });
+if (privateKeyObj.isDecrypted()) {
+  throw new Error(t.keyNotProtectedError);
+}
+const pubKeyObj = await openpgp.readKey({ armoredKey: publicKey });
+if (privateKeyObj.getFingerprint() !== pubKeyObj.getFingerprint()) {
+  throw new Error(t.keyMismatchError);
+}
+document.getElementById("publicKey").value = publicKey;
+document.getElementById("privateKey").value = privateKey;
+generatedKeyEmail = email;
+const pubFp = pubKeyObj.getFingerprint().toUpperCase();
+setKeyInfo(
+  "fingerprint",
+  t.fingerprint,
+  pubFp.match(/.{1,4}/g).join(" "),
+);
+setKeyInfo(
+  "longKeyId",
+  t.longKeyId,
+  "0x" + pubKeyObj.getKeyID().toHex().toUpperCase(),
+);
 
-    generatedKeyCreationTime = pubKeyObj.getCreationTime();
-    generatedKeyExpirationTime = await pubKeyObj.getExpirationTime();
-    updateKeyValidityInfo(lang);
+generatedKeyCreationTime = pubKeyObj.getCreationTime();
+generatedKeyExpirationTime = await pubKeyObj.getExpirationTime();
+updateKeyValidityInfo(lang);
 
-    const keyGenerationSuccess = document.getElementById("keyGenerationSuccess");
-    keyGenerationSuccess.textContent = t.verificationSuccess;
-    keyGenerationSuccess.style.display = "block";
-    document.getElementById("privateKeyWarning").textContent = t.privateKeyWarning;
-    document.getElementById("privateKeyWarning").style.display = "flex";
-    copyPublicKeyBtn.disabled = false;
-    copyPrivateKeyBtn.disabled = false;
-    exportPublicKeyBtn.disabled = false;
-    exportPrivateKeyBtn.disabled = false;
-    exportKeyPairBtn.disabled = !window.PGPKeyGeneratorRuntime.zipReady;
-    resetBtn.disabled = false;
+const keyGenerationSuccess = document.getElementById("keyGenerationSuccess");
+keyGenerationSuccess.textContent = t.verificationSuccess;
+keyGenerationSuccess.style.display = "block";
+document.getElementById("privateKeyWarning").textContent = t.privateKeyWarning;
+document.getElementById("privateKeyWarning").style.display = "flex";
+const revocationField = document.getElementById("revocationField");
+const revocationCertificateEl = document.getElementById("revocationCertificate");
+revocationCertificateEl.value = revocationCertificate || "";
+revocationField.style.display = revocationCertificate ? "block" : "none";
+copyPublicKeyBtn.disabled = false;
+copyPrivateKeyBtn.disabled = false;
+exportPublicKeyBtn.disabled = false;
+exportPrivateKeyBtn.disabled = false;
+copyRevocationBtn.disabled = !revocationCertificate;
+exportRevocationBtn.disabled = !revocationCertificate;
+exportKeyPairBtn.disabled = !window.PGPKeyGeneratorRuntime.zipReady;
+resetBtn.disabled = false;
 
-    animateResultPanels();
+animateResultPanels();
 
-    setTimeout(() => {
-      keyGenerationSuccess.style.display = "none";
-    }, 2000);
+setTimeout(() => {
+  keyGenerationSuccess.style.display = "none";
+}, 2000);
   } catch (error) {
-    console.error("Fehler bei der Schlüsselerzeugung:", error);
-    alert(t.generationError + String(error?.message || error));
+console.error("Fehler bei der Schlüsselerzeugung:", error);
+alert(t.generationError + String(error?.message || error));
   } finally {
-    document.getElementById("generationLongHint").style.display = "none";
-    loader.style.display = "none";
-    isGenerating = false;
-    setGenerationControlsDisabled(false);
-    validateInputs(false);
+document.getElementById("generationLongHint").style.display = "none";
+loader.style.display = "none";
+isGenerating = false;
+setGenerationControlsDisabled(false);
+validateInputs(false);
   }
 }
 
@@ -515,14 +535,14 @@ function animateResultPanels() {
   const resultPanels = document.querySelectorAll(".result-panel");
 
   resultPanels.forEach((panel, index) => {
-    panel.classList.remove("result-visible");
-    panel.style.setProperty("--result-delay", `${index * 70}ms`);
+panel.classList.remove("result-visible");
+panel.style.setProperty("--result-delay", `${index * 70}ms`);
   });
 
   void document.body.offsetWidth;
 
   resultPanels.forEach((panel) => {
-    panel.classList.add("result-visible");
+panel.classList.add("result-visible");
   });
 }
 
@@ -540,19 +560,19 @@ function setKeyInfo(elementId, label, value = "") {
   element.appendChild(labelElement);
 
   if (normalizedValue) {
-    element.appendChild(document.createTextNode(" " + normalizedValue));
+element.appendChild(document.createTextNode(" " + normalizedValue));
   }
 }
 
 function formatKeyDate(date, lang) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
-    return "";
+return "";
   }
 
   return new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-US", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
+day: "2-digit",
+month: "2-digit",
+year: "numeric",
   }).format(date);
 }
 
@@ -561,36 +581,36 @@ function updateKeyValidityInfo(lang) {
   const reminder = document.getElementById("keyExpirationReminder");
 
   if (!info || !generatedKeyCreationTime) {
-    if (info) info.style.display = "none";
-    return;
+if (info) info.style.display = "none";
+return;
   }
 
   const t = translations[lang];
   document.getElementById("keyCreatedLabel").textContent = t.keyCreatedLabel;
   document.getElementById("keyExpiresLabel").textContent = t.keyExpiresLabel;
   document.getElementById("keyCreatedDate").textContent = formatKeyDate(
-    generatedKeyCreationTime,
-    lang,
+generatedKeyCreationTime,
+lang,
   );
 
   if (generatedKeyExpirationTime === Infinity) {
-    document.getElementById("keyExpiresDate").textContent = t.keyNoExpiration;
-    reminder.textContent = "";
-    reminder.style.display = "none";
+document.getElementById("keyExpiresDate").textContent = t.keyNoExpiration;
+reminder.textContent = "";
+reminder.style.display = "none";
   } else if (
-    generatedKeyExpirationTime instanceof Date &&
-    !Number.isNaN(generatedKeyExpirationTime.getTime())
+generatedKeyExpirationTime instanceof Date &&
+!Number.isNaN(generatedKeyExpirationTime.getTime())
   ) {
-    document.getElementById("keyExpiresDate").textContent = formatKeyDate(
-      generatedKeyExpirationTime,
-      lang,
-    );
-    reminder.textContent = t.keyExpirationReminder;
-    reminder.style.display = "block";
+document.getElementById("keyExpiresDate").textContent = formatKeyDate(
+  generatedKeyExpirationTime,
+  lang,
+);
+reminder.textContent = t.keyExpirationReminder;
+reminder.style.display = "block";
   } else {
-    document.getElementById("keyExpiresDate").textContent = t.keyExpirationUnknown;
-    reminder.textContent = "";
-    reminder.style.display = "none";
+document.getElementById("keyExpiresDate").textContent = t.keyExpirationUnknown;
+reminder.textContent = "";
+reminder.style.display = "none";
   }
 
   info.style.display = "block";
@@ -617,10 +637,10 @@ function safeFilename(value) {
 // Clipboard API availability differs for local files; fall back to a user-triggered copy.
 async function writeClipboardText(text) {
   if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return;
-    } catch (_) { /* Try the local-file fallback below. */ }
+try {
+  await navigator.clipboard.writeText(text);
+  return;
+} catch (_) { /* Try the local-file fallback below. */ }
   }
   const previousFocus = document.activeElement;
   const helper = document.createElement("textarea");
@@ -631,30 +651,31 @@ async function writeClipboardText(text) {
   document.body.appendChild(helper);
   helper.select();
   try {
-    if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
+if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
   } finally {
-    helper.value = "";
-    helper.remove();
-    previousFocus?.focus();
+helper.value = "";
+helper.remove();
+previousFocus?.focus();
   }
 }
 
 function exportKey(id, defaultFilename) {
   const content = document.getElementById(id).value.trim();
   if (!content) {
-    const lang = document.getElementById("languageSelector").value;
-    const t = translations[lang];
-    alert(t.noKeyToExport);
-    return;
+const lang = document.getElementById("languageSelector").value;
+const t = translations[lang];
+alert(t.noKeyToExport);
+return;
   }
   const email = safeFilename(generatedKeyEmail);
   const longKeyId = document
-    .getElementById("longKeyId")
-    .dataset.keyValue
-    .replace(/^0x/i, "");
+.getElementById("longKeyId")
+.dataset.keyValue
+.replace(/^0x/i, "");
   let filename;
   if (id === "publicKey") filename = `${email}_0x${longKeyId}_public.asc`;
   else if (id === "privateKey") filename = `${email}_0x${longKeyId}_SECRET.asc`;
+  else if (id === "revocationCertificate") filename = `${email}_0x${longKeyId}_revocation.asc`;
   else filename = defaultFilename;
 
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -667,7 +688,7 @@ function exportKey(id, defaultFilename) {
   document.body.removeChild(link);
 
   setTimeout(() => {
-    URL.revokeObjectURL(url);
+URL.revokeObjectURL(url);
   }, 1000);
 
   showExportSuccess();
@@ -677,43 +698,49 @@ function exportKey(id, defaultFilename) {
 async function exportKeyPair() {
   const publicKey = document.getElementById("publicKey").value.trim();
   const privateKey = document.getElementById("privateKey").value.trim();
+  const revocationCertificate = document
+.getElementById("revocationCertificate")
+.value.trim();
   const email = safeFilename(generatedKeyEmail);
   const longKeyId = document
-    .getElementById("longKeyId")
-    .dataset.keyValue
-    .replace(/^0x/i, "");
+.getElementById("longKeyId")
+.dataset.keyValue
+.replace(/^0x/i, "");
   const lang = document.getElementById("languageSelector").value;
   const t = translations[lang];
   if (!publicKey || !privateKey) {
-    alert(t.noKeyToExport);
-    return;
+alert(t.noKeyToExport);
+return;
   }
   try {
-    const zip = new JSZip();
-    const publicFilename = `${email}_0x${longKeyId}_public.asc`;
-    const privateFilename = `${email}_0x${longKeyId}_SECRET.asc`;
-    zip.file(publicFilename, publicKey);
-    zip.file(privateFilename, privateKey);
-    const content = await zip.generateAsync({ type: "blob" });
-    const url = URL.createObjectURL(content);
+const zip = new JSZip();
+const publicFilename = `${email}_0x${longKeyId}_public.asc`;
+const privateFilename = `${email}_0x${longKeyId}_SECRET.asc`;
+zip.file(publicFilename, publicKey);
+zip.file(privateFilename, privateKey);
+if (revocationCertificate) {
+  zip.file(`${email}_0x${longKeyId}_revocation.asc`, revocationCertificate);
+}
+const content = await zip.generateAsync({ type: "blob" });
+const url = URL.createObjectURL(content);
 
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${email}_0x${longKeyId}_pgp-keypair.zip`;
+const link = document.createElement("a");
+link.href = url;
+link.download = `${email}_0x${longKeyId}_pgp-keypair.zip`;
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
 
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 1000);
+setTimeout(() => {
+  URL.revokeObjectURL(url);
+}, 1000);
 
-    showExportSuccess();
-    wipeOpenPGPObjects();
+showExportSuccess();
+wipeOpenPGPObjects();
   } catch (error) {
-    console.error("Fehler beim ZIP-Export:", error);
-    alert(t.zipError);
+console.error("Fehler beim ZIP-Export:", error);
+alert(t.zipError);
   }
 }
 
@@ -726,7 +753,7 @@ function showExportSuccess() {
   message.style.display = "block";
 
   setTimeout(() => {
-    message.style.display = "none";
+message.style.display = "none";
   }, 2000);
 }
 
@@ -737,30 +764,38 @@ function copyKeyToClipboard(id, button) {
   const t = translations[lang];
 
   if (!text) {
-    alert(t.noKeyToExport);
-    return;
+alert(t.noKeyToExport);
+return;
   }
 
   writeClipboardText(text).then(
-    () => {
-      const originalTitle =
-        id === "publicKey" ? t.copyPublicKeyTitle : t.copyPrivateKeyTitle;
-      const successTitle =
-        id === "publicKey" ? t.publicKeyCopied : t.privateKeyCopied;
+() => {
+  const originalTitle =
+    id === "publicKey"
+      ? t.copyPublicKeyTitle
+      : id === "privateKey"
+        ? t.copyPrivateKeyTitle
+        : t.copyRevocationTitle;
+  const successTitle =
+    id === "publicKey"
+      ? t.publicKeyCopied
+      : id === "privateKey"
+        ? t.privateKeyCopied
+        : t.revocationCopied;
 
-      button.classList.add("is-success");
-      button.title = successTitle;
-      button.setAttribute("aria-label", successTitle);
+  button.classList.add("is-success");
+  button.title = successTitle;
+  button.setAttribute("aria-label", successTitle);
 
-      setTimeout(() => {
-        button.classList.remove("is-success");
-        button.title = originalTitle;
-        button.setAttribute("aria-label", originalTitle);
-      }, 2000);
-    },
-    () => {
-      alert(t.copyFailedKey);
-    },
+  setTimeout(() => {
+    button.classList.remove("is-success");
+    button.title = originalTitle;
+    button.setAttribute("aria-label", originalTitle);
+  }, 2000);
+},
+() => {
+  alert(t.copyFailedKey);
+},
   );
 }
 
@@ -768,34 +803,34 @@ function copyToClipboard(id) {
   const element = document.getElementById(id);
   const text = element.dataset.keyValue || "";
   const copyButton = document.getElementById(
-    id === "fingerprint" ? "copyFingerprint" : "copyLongKeyId",
+id === "fingerprint" ? "copyFingerprint" : "copyLongKeyId",
   );
   const copiedMsg = document.getElementById(
-    id === "fingerprint" ? "copiedMessage" : "copiedMessageLongKeyId",
+id === "fingerprint" ? "copiedMessage" : "copiedMessageLongKeyId",
   );
   const lang = document.getElementById("languageSelector").value;
   const t = translations[lang];
   if (!text.trim()) return;
   writeClipboardText(text).then(
-    () => {
-      copyButton.style.backgroundColor = "#eaf7ef";
-      copyButton.style.color = "#1f9d57";
-      copyButton.style.borderColor = "rgba(31,157,87,0.24)";
-      copiedMsg.textContent =
-        id === "fingerprint" ? t.copiedMessage : t.copiedMessageLongKeyId;
-      copiedMsg.style.display = "block";
-      setTimeout(() => {
-        copyButton.style.removeProperty("background-color");
-        copyButton.style.removeProperty("color");
-        copyButton.style.removeProperty("border-color");
-        copiedMsg.style.display = "none";
-      }, 2000);
-    },
-    () => {
-      if (text.trim()) {
-        alert(t.copyFailedValue + text);
-      }
-    },
+() => {
+  copyButton.style.backgroundColor = "#eaf7ef";
+  copyButton.style.color = "#1f9d57";
+  copyButton.style.borderColor = "rgba(31,157,87,0.24)";
+  copiedMsg.textContent =
+    id === "fingerprint" ? t.copiedMessage : t.copiedMessageLongKeyId;
+  copiedMsg.style.display = "block";
+  setTimeout(() => {
+    copyButton.style.removeProperty("background-color");
+    copyButton.style.removeProperty("color");
+    copyButton.style.removeProperty("border-color");
+    copiedMsg.style.display = "none";
+  }, 2000);
+},
+() => {
+  if (text.trim()) {
+    alert(t.copyFailedValue + text);
+  }
+},
   );
 }
 
@@ -805,17 +840,17 @@ const PASSWORD_HIDDEN_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="17"
 function togglePasswordVisibility(fieldId, button) {
   const field = document.getElementById(fieldId);
   if (field.type === "password") {
-    field.type = "text";
-    button.style.backgroundColor = "#eaf7ef";
-    button.style.color = "#1f9d57";
-    button.style.borderColor = "rgba(31,157,87,0.24)";
-    button.innerHTML = PASSWORD_HIDDEN_ICON;
+field.type = "text";
+button.style.backgroundColor = "#eaf7ef";
+button.style.color = "#1f9d57";
+button.style.borderColor = "rgba(31,157,87,0.24)";
+button.innerHTML = PASSWORD_HIDDEN_ICON;
   } else {
-    field.type = "password";
-    button.style.removeProperty("background-color");
-    button.style.removeProperty("color");
-    button.style.removeProperty("border-color");
-    button.innerHTML = PASSWORD_VISIBLE_ICON;
+field.type = "password";
+button.style.removeProperty("background-color");
+button.style.removeProperty("color");
+button.style.removeProperty("border-color");
+button.innerHTML = PASSWORD_VISIBLE_ICON;
   }
 }
 
@@ -825,103 +860,103 @@ function wipeArrayBuffer(buffer) {
   const MAX_CHUNK_SIZE = 65536;
 
   try {
-    for (let offset = 0; offset < buffer.length; offset += MAX_CHUNK_SIZE) {
-      const chunk = buffer.subarray(offset, Math.min(offset + MAX_CHUNK_SIZE, buffer.length));
+for (let offset = 0; offset < buffer.length; offset += MAX_CHUNK_SIZE) {
+  const chunk = buffer.subarray(offset, Math.min(offset + MAX_CHUNK_SIZE, buffer.length));
 
-      crypto.getRandomValues(chunk);
-    }
+  crypto.getRandomValues(chunk);
+}
   } finally {
-    buffer.fill(0);
+buffer.fill(0);
   }
 }
 
 function wipeOpenPGPObjects() {
   if (window.openpgp) {
-    if (typeof openpgp.config.clearPrivateParams === "function") {
-      openpgp.config.clearPrivateParams();
-    }
-    if (window.tmpPrivateKey) delete window.tmpPrivateKey;
+if (typeof openpgp.config.clearPrivateParams === "function") {
+  openpgp.config.clearPrivateParams();
+}
+if (window.tmpPrivateKey) delete window.tmpPrivateKey;
   }
 }
 
 function secureWipe(target) {
   if (!(target instanceof HTMLElement)) return;
   const overwriteAndClear = (get, set) => {
-    const original = get();
-    const length = original ? original.length : 0;
-    if (length <= 0) {
-      set("");
-      return;
-    }
-    const buf = new Uint8Array(length);
-    const MAX = 65536;
-    for (let offset = 0; offset < length; offset += MAX) {
-      crypto.getRandomValues(buf.subarray(offset, Math.min(length, offset + MAX)));
-    }
-    let randomString = "";
-    try {
-      const decoder = new TextDecoder("iso-8859-1");
-      randomString = decoder.decode(buf);
-    } catch (e) {
-      const CHUNK = 8192;
-      const parts = [];
-      for (let i = 0; i < buf.length; i += CHUNK) {
-        const sub = buf.subarray(i, i + CHUNK);
-        let s = "";
-        for (let j = 0; j < sub.length; j++) s += String.fromCharCode(sub[j]);
-        parts.push(s);
-      }
-      randomString = parts.join("");
-    }
-    set(randomString);
-    set("");
+const original = get();
+const length = original ? original.length : 0;
+if (length <= 0) {
+  set("");
+  return;
+}
+const buf = new Uint8Array(length);
+const MAX = 65536;
+for (let offset = 0; offset < length; offset += MAX) {
+  crypto.getRandomValues(buf.subarray(offset, Math.min(length, offset + MAX)));
+}
+let randomString = "";
+try {
+  const decoder = new TextDecoder("iso-8859-1");
+  randomString = decoder.decode(buf);
+} catch (e) {
+  const CHUNK = 8192;
+  const parts = [];
+  for (let i = 0; i < buf.length; i += CHUNK) {
+    const sub = buf.subarray(i, i + CHUNK);
+    let s = "";
+    for (let j = 0; j < sub.length; j++) s += String.fromCharCode(sub[j]);
+    parts.push(s);
+  }
+  randomString = parts.join("");
+}
+set(randomString);
+set("");
 
-    buf.fill(0);
-    randomString = "";
+buf.fill(0);
+randomString = "";
   };
   if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") {
-    overwriteAndClear(
-      () => target.value,
-      (v) => {
-        target.value = v;
-      },
-    );
+overwriteAndClear(
+  () => target.value,
+  (v) => {
+    target.value = v;
+  },
+);
   } else if (target.textContent !== undefined) {
-    overwriteAndClear(
-      () => target.textContent,
-      (v) => {
-        target.textContent = v;
-      },
-    );
+overwriteAndClear(
+  () => target.textContent,
+  (v) => {
+    target.textContent = v;
+  },
+);
   }
 }
 
 function hasResettableData() {
   const valueFieldIds = [
-    "name",
-    "email",
-    "password",
-    "passwordConfirm",
-    "publicKey",
-    "privateKey",
+"name",
+"email",
+"password",
+"passwordConfirm",
+"publicKey",
+"privateKey",
   ];
 
   const hasFieldValue = valueFieldIds.some((id) => {
-    const element = document.getElementById(id);
-    return element && typeof element.value === "string" && element.value.trim() !== "";
+const element = document.getElementById(id);
+return element && typeof element.value === "string" && element.value.trim() !== "";
   });
 
   const hasSelection =
-    document.getElementById("keySize").value !== "" ||
-    document.getElementById("keyExpiration").value !== "";
+document.getElementById("keySize").value !== "" ||
+document.getElementById("keyExpiration").value !== "";
 
   return hasFieldValue || hasSelection;
 }
 
 function openResetConfirmation() {
   if (!hasResettableData()) {
-    document.getElementById("name").focus();
-    return;
+document.getElementById("name").focus();
+return;
   }
 
   const modal = document.getElementById("resetConfirmModal");
@@ -942,11 +977,11 @@ function closeResetConfirmation(restoreFocus = true) {
   modal.setAttribute("aria-hidden", "true");
 
   if (
-    restoreFocus &&
-    resetDialogPreviousFocus &&
-    typeof resetDialogPreviousFocus.focus === "function"
+restoreFocus &&
+resetDialogPreviousFocus &&
+typeof resetDialogPreviousFocus.focus === "function"
   ) {
-    resetDialogPreviousFocus.focus();
+resetDialogPreviousFocus.focus();
   }
 
   resetDialogPreviousFocus = null;
@@ -964,15 +999,18 @@ function resetFields({ focusName = true } = {}) {
   secureWipe(passwordConfirmField);
 
   if (passwordField.type === "text") {
-    togglePasswordVisibility("password", togglePasswordBtn);
+togglePasswordVisibility("password", togglePasswordBtn);
   }
 
   if (passwordConfirmField.type === "text") {
-    togglePasswordVisibility("passwordConfirm", togglePasswordConfirmBtn);
+togglePasswordVisibility("passwordConfirm", togglePasswordConfirmBtn);
   }
 
   secureWipe(document.getElementById("publicKey"));
   secureWipe(document.getElementById("privateKey"));
+  secureWipe(document.getElementById("revocationCertificate"));
+  document.getElementById("revocationField").style.display = "none";
+  document.getElementById("copiedMessageRevocation").style.display = "none";
   secureWipe(document.getElementById("name"));
   secureWipe(document.getElementById("email"));
 
@@ -984,7 +1022,7 @@ function resetFields({ focusName = true } = {}) {
   document.getElementById("customKeySizeSelect").textContent = t.keyTypePlaceholder;
   document.getElementById("keyExpiration").value = "";
   document.getElementById("customExpirationSelect").textContent =
-    t.keyExpirationPlaceholder;
+t.keyExpirationPlaceholder;
 
   setKeyInfo("fingerprint", t.fingerprint);
   setKeyInfo("longKeyId", t.longKeyId);
@@ -999,12 +1037,12 @@ function resetFields({ focusName = true } = {}) {
   setResultButtonsDisabled(true);
 
   document.querySelectorAll(".result-panel").forEach((panel) => {
-    panel.classList.remove("result-visible");
-    panel.style.removeProperty("--result-delay");
+panel.classList.remove("result-visible");
+panel.style.removeProperty("--result-delay");
   });
 
   if (focusName) {
-    document.getElementById("name").focus();
+document.getElementById("name").focus();
   }
 
   wipeOpenPGPObjects();
@@ -1012,26 +1050,26 @@ function resetFields({ focusName = true } = {}) {
 
 function getStoredUpdateVersion() {
   try {
-    return localStorage.getItem(UPDATE_NOTICE_STORAGE_KEY);
+return localStorage.getItem(UPDATE_NOTICE_STORAGE_KEY);
   } catch (e) {
-    try {
-      return sessionStorage.getItem(UPDATE_NOTICE_STORAGE_KEY);
-    } catch (err) {
-      return null;
-    }
+try {
+  return sessionStorage.getItem(UPDATE_NOTICE_STORAGE_KEY);
+} catch (err) {
+  return null;
+}
   }
 }
 
 function setStoredUpdateVersion(version) {
   try {
-    localStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, version);
-    return;
+localStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, version);
+return;
   } catch (e) {
-    try {
-      sessionStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, version);
-    } catch (err) {
-      // Storage may be unavailable in restrictive local browser settings.
-    }
+try {
+  sessionStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, version);
+} catch (err) {
+  // Storage may be unavailable in restrictive local browser settings.
+}
   }
 }
 
@@ -1064,9 +1102,9 @@ function updateUpdateNoticeLanguage(lang) {
   const list = document.getElementById("updateModalList");
   list.innerHTML = "";
   t.items.forEach((item) => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    list.appendChild(li);
+const li = document.createElement("li");
+li.textContent = item;
+list.appendChild(li);
   });
 
   document.getElementById("updateModalThanks").textContent = t.thanks;
@@ -1100,10 +1138,10 @@ function closeUpdateNotice() {
   modal.setAttribute("aria-hidden", "true");
 
   if (
-    updateNoticePreviousFocus &&
-    typeof updateNoticePreviousFocus.focus === "function"
+updateNoticePreviousFocus &&
+typeof updateNoticePreviousFocus.focus === "function"
   ) {
-    updateNoticePreviousFocus.focus();
+updateNoticePreviousFocus.focus();
   }
 
   updateNoticePreviousFocus = null;
@@ -1114,9 +1152,9 @@ function handleUpdateNoticeKeydown(event) {
   if (!modal || modal.style.display !== "flex") return;
 
   if (event.key === "Escape") {
-    event.preventDefault();
-    closeUpdateNotice();
-    return;
+event.preventDefault();
+closeUpdateNotice();
+return;
   }
 
   if (event.key !== "Tab") return;
@@ -1125,11 +1163,11 @@ function handleUpdateNoticeKeydown(event) {
   if (!button) return;
 
   if (event.shiftKey && document.activeElement === button) {
-    event.preventDefault();
-    button.focus();
+event.preventDefault();
+button.focus();
   } else if (!event.shiftKey && document.activeElement !== button) {
-    event.preventDefault();
-    button.focus();
+event.preventDefault();
+button.focus();
   }
 }
 
@@ -1141,78 +1179,78 @@ document.addEventListener("DOMContentLoaded", function () {
   const customDropdownOptions = document.getElementById("customDropdownOptions");
   const languageSelector = document.getElementById("languageSelector");
   const languageOptions = Array.from(
-    customDropdownOptions.querySelectorAll(".language-menu-option"),
+customDropdownOptions.querySelectorAll(".language-menu-option"),
   );
 
   function setLanguageMenuOpen(isOpen, focusFirstOption = false) {
-    customDropdown.classList.toggle("open", isOpen);
-    customDropdownSelect.setAttribute("aria-expanded", String(isOpen));
+customDropdown.classList.toggle("open", isOpen);
+customDropdownSelect.setAttribute("aria-expanded", String(isOpen));
 
-    if (isOpen && focusFirstOption) {
-      const activeOption =
-        languageOptions.find((option) => option.classList.contains("is-active")) ||
-        languageOptions[0];
-      activeOption?.focus();
-    }
+if (isOpen && focusFirstOption) {
+  const activeOption =
+    languageOptions.find((option) => option.classList.contains("is-active")) ||
+    languageOptions[0];
+  activeOption?.focus();
+}
   }
 
   function focusLanguageOption(currentIndex, direction) {
-    const nextIndex =
-      (currentIndex + direction + languageOptions.length) % languageOptions.length;
-    languageOptions[nextIndex]?.focus();
+const nextIndex =
+  (currentIndex + direction + languageOptions.length) % languageOptions.length;
+languageOptions[nextIndex]?.focus();
   }
 
   customDropdownSelect.addEventListener("click", function (event) {
-    event.stopPropagation();
-    setLanguageMenuOpen(!customDropdown.classList.contains("open"));
+event.stopPropagation();
+setLanguageMenuOpen(!customDropdown.classList.contains("open"));
   });
 
   customDropdownSelect.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setLanguageMenuOpen(true, true);
-    }
+if (event.key === "ArrowDown") {
+  event.preventDefault();
+  setLanguageMenuOpen(true, true);
+}
   });
 
   customDropdownOptions.addEventListener("click", function (event) {
-    const selectedOption = event.target.closest(".language-menu-option");
-    if (!selectedOption) return;
+const selectedOption = event.target.closest(".language-menu-option");
+if (!selectedOption) return;
 
-    const selectedValue = selectedOption.dataset.value;
-    languageSelector.value = selectedValue;
-    changeLanguage(selectedValue);
-    setLanguageMenuOpen(false);
-    customDropdownSelect.focus();
+const selectedValue = selectedOption.dataset.value;
+languageSelector.value = selectedValue;
+changeLanguage(selectedValue);
+setLanguageMenuOpen(false);
+customDropdownSelect.focus();
   });
 
   customDropdownOptions.addEventListener("keydown", function (event) {
-    const currentOption = event.target.closest(".language-menu-option");
-    if (!currentOption) return;
+const currentOption = event.target.closest(".language-menu-option");
+if (!currentOption) return;
 
-    const currentIndex = languageOptions.indexOf(currentOption);
+const currentIndex = languageOptions.indexOf(currentOption);
 
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      focusLanguageOption(currentIndex, 1);
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      focusLanguageOption(currentIndex, -1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      languageOptions[0]?.focus();
-    } else if (event.key === "End") {
-      event.preventDefault();
-      languageOptions.at(-1)?.focus();
-    } else if (event.key === "Escape") {
-      event.preventDefault();
-      setLanguageMenuOpen(false);
-      customDropdownSelect.focus();
-    }
+if (event.key === "ArrowDown") {
+  event.preventDefault();
+  focusLanguageOption(currentIndex, 1);
+} else if (event.key === "ArrowUp") {
+  event.preventDefault();
+  focusLanguageOption(currentIndex, -1);
+} else if (event.key === "Home") {
+  event.preventDefault();
+  languageOptions[0]?.focus();
+} else if (event.key === "End") {
+  event.preventDefault();
+  languageOptions.at(-1)?.focus();
+} else if (event.key === "Escape") {
+  event.preventDefault();
+  setLanguageMenuOpen(false);
+  customDropdownSelect.focus();
+}
   });
 
 
   languageSelector.addEventListener("change", function () {
-    changeLanguage(this.value);
+changeLanguage(this.value);
   });
 
   updateLanguageMenuSelection(languageSelector.value);
@@ -1225,82 +1263,82 @@ document.addEventListener("DOMContentLoaded", function () {
   populateCustomDropdownOptions(keySizeSelect, customKeySizeOptions);
 
   if (customKeySizeSelect && customKeySizeOptions && keySizeSelect) {
-    customKeySizeSelect.addEventListener("click", function (e) {
-      e.stopPropagation();
-      customKeySizeDropdown.classList.toggle("open");
-    });
+customKeySizeSelect.addEventListener("click", function (e) {
+  e.stopPropagation();
+  customKeySizeDropdown.classList.toggle("open");
+});
 
-    customKeySizeOptions.addEventListener("click", function (e) {
-      if (e.target.tagName === "LI") {
-        const selectedValue = e.target.getAttribute("data-value");
-        const selectedText = e.target.textContent;
-        customKeySizeSelect.textContent = selectedText;
-        keySizeSelect.value = selectedValue;
-        customKeySizeDropdown.classList.remove("open");
-        validateInputs(false);
-      }
-    });
+customKeySizeOptions.addEventListener("click", function (e) {
+  if (e.target.tagName === "LI") {
+    const selectedValue = e.target.getAttribute("data-value");
+    const selectedText = e.target.textContent;
+    customKeySizeSelect.textContent = selectedText;
+    keySizeSelect.value = selectedValue;
+    customKeySizeDropdown.classList.remove("open");
+    validateInputs(false);
+  }
+});
 
-    keySizeSelect.addEventListener("change", function () {
-      const selectedOption = this.options[this.selectedIndex];
-      customKeySizeSelect.textContent = selectedOption
-        ? selectedOption.textContent
-        : translations[document.getElementById("languageSelector").value]
-          .keyTypePlaceholder;
-      validateInputs(false);
-    });
+keySizeSelect.addEventListener("change", function () {
+  const selectedOption = this.options[this.selectedIndex];
+  customKeySizeSelect.textContent = selectedOption
+    ? selectedOption.textContent
+    : translations[document.getElementById("languageSelector").value]
+      .keyTypePlaceholder;
+  validateInputs(false);
+});
 
   }
 
   const customExpirationDropdown = document.getElementById(
-    "customExpirationDropdown",
+"customExpirationDropdown",
   );
   const customExpirationSelect = document.getElementById("customExpirationSelect");
   const customExpirationOptions = document.getElementById(
-    "customExpirationOptions",
+"customExpirationOptions",
   );
   const keyExpirationSelect = document.getElementById("keyExpiration");
 
   populateCustomDropdownOptions(keyExpirationSelect, customExpirationOptions);
 
   if (
-    customExpirationDropdown &&
-    customExpirationSelect &&
-    customExpirationOptions &&
-    keyExpirationSelect
+customExpirationDropdown &&
+customExpirationSelect &&
+customExpirationOptions &&
+keyExpirationSelect
   ) {
-    customExpirationSelect.addEventListener("click", function (e) {
-      e.stopPropagation();
-      customExpirationDropdown.classList.toggle("open");
-    });
+customExpirationSelect.addEventListener("click", function (e) {
+  e.stopPropagation();
+  customExpirationDropdown.classList.toggle("open");
+});
 
-    customExpirationOptions.addEventListener("click", function (e) {
-      if (e.target.tagName === "LI") {
-        const selectedValue = e.target.getAttribute("data-value");
-        const selectedText = e.target.textContent;
-        customExpirationSelect.textContent = selectedText;
-        keyExpirationSelect.value = selectedValue;
-        customExpirationDropdown.classList.remove("open");
-        validateInputs(false);
-      }
-    });
+customExpirationOptions.addEventListener("click", function (e) {
+  if (e.target.tagName === "LI") {
+    const selectedValue = e.target.getAttribute("data-value");
+    const selectedText = e.target.textContent;
+    customExpirationSelect.textContent = selectedText;
+    keyExpirationSelect.value = selectedValue;
+    customExpirationDropdown.classList.remove("open");
+    validateInputs(false);
+  }
+});
 
-    keyExpirationSelect.addEventListener("change", function () {
-      const selectedOption = this.options[this.selectedIndex];
-      customExpirationSelect.textContent =
-        selectedOption && selectedOption.value !== ""
-          ? selectedOption.textContent
-          : translations[document.getElementById("languageSelector").value]
-            .keyExpirationPlaceholder;
-      validateInputs(false);
-    });
+keyExpirationSelect.addEventListener("change", function () {
+  const selectedOption = this.options[this.selectedIndex];
+  customExpirationSelect.textContent =
+    selectedOption && selectedOption.value !== ""
+      ? selectedOption.textContent
+      : translations[document.getElementById("languageSelector").value]
+        .keyExpirationPlaceholder;
+  validateInputs(false);
+});
 
   }
 
   document.addEventListener("click", function () {
-    setLanguageMenuOpen(false);
-    document.getElementById("customKeySizeDropdown")?.classList.remove("open");
-    document.getElementById("customExpirationDropdown")?.classList.remove("open");
+setLanguageMenuOpen(false);
+document.getElementById("customKeySizeDropdown")?.classList.remove("open");
+document.getElementById("customExpirationDropdown")?.classList.remove("open");
   });
 
   passwordField = document.getElementById("password");
@@ -1314,6 +1352,8 @@ document.addEventListener("DOMContentLoaded", function () {
   copyPrivateKeyBtn = document.getElementById("copyPrivateKey");
   exportPublicKeyBtn = document.getElementById("exportPublicKey");
   exportPrivateKeyBtn = document.getElementById("exportPrivateKey");
+  copyRevocationBtn = document.getElementById("copyRevocation");
+  exportRevocationBtn = document.getElementById("exportRevocation");
   exportKeyPairBtn = document.getElementById("exportKeyPair");
   resetBtn = document.getElementById("resetBtn");
   loader = document.getElementById("loader");
@@ -1323,28 +1363,34 @@ document.addEventListener("DOMContentLoaded", function () {
   passwordField.addEventListener("input", () => validateInputs(true));
   passwordConfirmField.addEventListener("input", () => validateInputs(true));
   document
-    .getElementById("email")
-    .addEventListener("input", () => validateInputs(false));
+.getElementById("email")
+.addEventListener("input", () => validateInputs(false));
   generateBtn.addEventListener("click", generateKeyPair);
   togglePasswordBtn.addEventListener("click", () =>
-    togglePasswordVisibility("password", togglePasswordBtn),
+togglePasswordVisibility("password", togglePasswordBtn),
   );
   togglePasswordConfirmBtn.addEventListener("click", () =>
-    togglePasswordVisibility("passwordConfirm", togglePasswordConfirmBtn),
+togglePasswordVisibility("passwordConfirm", togglePasswordConfirmBtn),
   );
   copyFingerprintBtn.addEventListener("click", () => copyToClipboard("fingerprint"));
   copyLongKeyIdBtn.addEventListener("click", () => copyToClipboard("longKeyId"));
   copyPublicKeyBtn.addEventListener("click", () =>
-    copyKeyToClipboard("publicKey", copyPublicKeyBtn),
+copyKeyToClipboard("publicKey", copyPublicKeyBtn),
   );
   copyPrivateKeyBtn.addEventListener("click", () =>
-    copyKeyToClipboard("privateKey", copyPrivateKeyBtn),
+copyKeyToClipboard("privateKey", copyPrivateKeyBtn),
   );
   exportPublicKeyBtn.addEventListener("click", () =>
-    exportKey("publicKey", "public-key.asc"),
+exportKey("publicKey", "public-key.asc"),
   );
   exportPrivateKeyBtn.addEventListener("click", () =>
-    exportKey("privateKey", "private-key.asc"),
+exportKey("privateKey", "private-key.asc"),
+  );
+  copyRevocationBtn.addEventListener("click", () =>
+copyKeyToClipboard("revocationCertificate", copyRevocationBtn),
+  );
+  exportRevocationBtn.addEventListener("click", () =>
+exportKey("revocationCertificate", "revocation-certificate.asc"),
   );
   exportKeyPairBtn.addEventListener("click", exportKeyPair);
   resetBtn.addEventListener("click", openResetConfirmation);
@@ -1357,45 +1403,45 @@ document.addEventListener("DOMContentLoaded", function () {
   resetConfirmConfirm.addEventListener("click", confirmResetFields);
 
   resetConfirmModal.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeResetConfirmation(true);
-      return;
-    }
+if (event.key === "Escape") {
+  event.preventDefault();
+  closeResetConfirmation(true);
+  return;
+}
 
-    if (event.key !== "Tab") return;
+if (event.key !== "Tab") return;
 
-    const focusableButtons = [resetConfirmCancel, resetConfirmConfirm];
-    const firstButton = focusableButtons[0];
-    const lastButton = focusableButtons[focusableButtons.length - 1];
+const focusableButtons = [resetConfirmCancel, resetConfirmConfirm];
+const firstButton = focusableButtons[0];
+const lastButton = focusableButtons[focusableButtons.length - 1];
 
-    if (event.shiftKey && document.activeElement === firstButton) {
-      event.preventDefault();
-      lastButton.focus();
-    } else if (!event.shiftKey && document.activeElement === lastButton) {
-      event.preventDefault();
-      firstButton.focus();
-    }
+if (event.shiftKey && document.activeElement === firstButton) {
+  event.preventDefault();
+  lastButton.focus();
+} else if (!event.shiftKey && document.activeElement === lastButton) {
+  event.preventDefault();
+  firstButton.focus();
+}
   });
 
   window.addEventListener("beforeunload", function (e) {
-    if (document.getElementById("privateKey").value !== "") {
-      const lang = document.getElementById("languageSelector").value;
-      const t = translations[lang];
-      e.preventDefault();
-      e.returnValue = t.beforeUnloadWarning;
-      return t.beforeUnloadWarning;
-    }
+if (document.getElementById("privateKey").value !== "") {
+  const lang = document.getElementById("languageSelector").value;
+  const t = translations[lang];
+  e.preventDefault();
+  e.returnValue = t.beforeUnloadWarning;
+  return t.beforeUnloadWarning;
+}
   });
   
   window.addEventListener("pagehide", function () {
-    resetFields({ focusName: false });
+resetFields({ focusName: false });
   });
   
   window.addEventListener("pageshow", function (event) {
 	if (event.persisted) {
 	  resetFields();
-    }
+}
   });
 
   const updateModalButton = document.getElementById("updateModalButton");
@@ -1425,19 +1471,20 @@ window.addEventListener("load", function () {
 
   document.getElementById("keySize").value = "";
   document.getElementById("customKeySizeSelect").textContent =
-    t.keyTypePlaceholder;
+t.keyTypePlaceholder;
 
   document.getElementById("keyExpiration").value = "";
   document.getElementById("customExpirationSelect").textContent =
-    t.keyExpirationPlaceholder;
+t.keyExpirationPlaceholder;
 
   setKeyInfo("fingerprint", t.fingerprint);
   setKeyInfo("longKeyId", t.longKeyId);
 
   clearKeyValidityInfo();
   if (document.getElementById("updateModal")?.style.display !== "flex") {
-    document.getElementById("name").focus();
+document.getElementById("name").focus();
   }
 
   setResultButtonsDisabled(true);
 });
+

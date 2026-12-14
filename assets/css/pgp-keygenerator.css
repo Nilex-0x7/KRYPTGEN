@@ -37,21 +37,21 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif,
-    "Apple Color Emoji",
-    "Segoe UI Emoji",
-    "Segoe UI Symbol";
+-apple-system,
+BlinkMacSystemFont,
+"Segoe UI",
+Roboto,
+Helvetica,
+Arial,
+sans-serif,
+"Apple Color Emoji",
+"Segoe UI Emoji",
+"Segoe UI Symbol";
   color: var(--text);
   background:
-    radial-gradient(ellipse 100% 60% at 50% 0%, var(--bg-accent-1), transparent),
-    radial-gradient(ellipse 80% 50% at 100% 100%, var(--bg-accent-2), transparent),
-    var(--bg);
+radial-gradient(ellipse 100% 60% at 50% 0%, var(--bg-accent-1), transparent),
+radial-gradient(ellipse 80% 50% at 100% 100%, var(--bg-accent-2), transparent),
+var(--bg);
   background-attachment: fixed;
   padding: 22px 12px;
   -webkit-font-smoothing: antialiased;
@@ -327,18 +327,18 @@ h1 .version {
 
 @keyframes resultFadeIn {
   from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.99);
+opacity: 0;
+transform: translateY(8px) scale(0.99);
   }
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+opacity: 1;
+transform: translateY(0) scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .result-panel.result-visible {
-    animation: none;
+animation: none;
   }
 }
 
@@ -443,7 +443,8 @@ textarea {
 }
 
 #publicKey,
-#privateKey {
+#privateKey,
+#revocationCertificate {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.84rem;
   font-weight: 400;
@@ -526,6 +527,40 @@ textarea {
   transform: none;
   justify-self: center;
   flex-shrink: 0;
+}
+
+.revocation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.revocation-header .revocation-title {
+  margin: 0;
+}
+
+.revocation-title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #28282e;
+}
+
+.revocation-hint {
+  margin: 8px 0 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #ffffff, #fafbfd);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.revocation-field {
+  margin-top: 12px;
 }
 
 .password-container {
@@ -665,6 +700,7 @@ button:disabled {
 #keyGenerationSuccess,
 #copiedMessage,
 #copiedMessageLongKeyId,
+#copiedMessageRevocation,
 #generationLongHint {
   display: none;
   margin: 0;
@@ -729,7 +765,8 @@ button:disabled {
 .password-match-message.success,
 #keyGenerationSuccess,
 #copiedMessage,
-#copiedMessageLongKeyId {
+#copiedMessageLongKeyId,
+#copiedMessageRevocation {
   color: var(--success);
 }
 
@@ -817,7 +854,7 @@ button:disabled {
   border-radius: var(--radius-md);
   font-weight: 400;
   font-size: 0.78rem;
-  color: var(--danger);
+  color: var(--muted);
   background: #fafafb;
   border: 1px solid rgba(0, 0, 0, 0.10);
   line-height: 1.45;
@@ -1029,32 +1066,32 @@ button:disabled {
 
 @media (min-width: 641px) {
   .open-source-components {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: start;
-    column-gap: 0;
+display: grid;
+grid-template-columns: max-content minmax(0, 1fr);
+align-items: start;
+column-gap: 0;
   }
 
   .open-source-components h3 {
-    grid-column: 1 / -1;
+grid-column: 1 / -1;
   }
 
   .open-source-component {
-    min-width: 0;
+min-width: 0;
   }
 
   .open-source-component-name {
-    white-space: nowrap;
+white-space: nowrap;
   }
 
   .open-source-component:first-of-type {
-    padding-right: 18px;
+padding-right: 18px;
   }
 
   .open-source-component + .open-source-component {
-    margin-top: 0;
-    padding-left: 18px;
-    border-left: 1px solid var(--border-soft);
+margin-top: 0;
+padding-left: 18px;
+border-left: 1px solid var(--border-soft);
   }
 }
 
@@ -1101,8 +1138,8 @@ button:disabled {
 }
 
 .update-modal-box {
-  width: max-content;
-  max-width: calc(100vw - 36px);
+  width: 100%;
+  max-width: 460px;
   border-radius: var(--radius-lg);
   padding: 18px;
   background: #fff;
@@ -1146,7 +1183,7 @@ button:disabled {
 }
 
 .update-modal-box ul {
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   margin: 0 0 10px;
   padding-left: 20px;
@@ -1167,7 +1204,8 @@ button:disabled {
 }
 
 .update-modal-box li {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .reset-confirm-box {
@@ -1254,313 +1292,315 @@ button:disabled {
 
 @media (hover: hover) and (pointer: fine) {
   .language-menu-button:hover {
-    transform: translateY(-1px);
-    background: var(--primary-soft);
-    color: var(--primary-hover);
-    border-color: rgba(0, 106, 255, 0.2);
-    box-shadow: 0 6px 14px rgba(0, 106, 255, 0.10);
+transform: translateY(-1px);
+background: var(--primary-soft);
+color: var(--primary-hover);
+border-color: rgba(0, 106, 255, 0.2);
+box-shadow: 0 6px 14px rgba(0, 106, 255, 0.10);
   }
 
   .language-menu-option:hover {
-    background: var(--primary-soft);
-    color: var(--primary-hover);
+background: var(--primary-soft);
+color: var(--primary-hover);
   }
 
   .security-summary:hover {
-    background: rgba(0, 106, 255, 0.04);
+background: rgba(0, 106, 255, 0.04);
   }
 
   .copy-button:hover {
-    background: var(--primary-soft);
-    color: var(--primary-hover);
+background: var(--primary-soft);
+color: var(--primary-hover);
   }
 
   .password-toggle:hover {
-    background: var(--primary-soft);
-    color: var(--primary-hover);
+background: var(--primary-soft);
+color: var(--primary-hover);
   }
 
   .key-action-button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    background: var(--primary-soft);
-    border-color: rgba(0, 106, 255, 0.28);
-    color: var(--primary-hover);
-    box-shadow: 0 8px 20px rgba(0, 106, 255, 0.12);
+transform: translateY(-1px);
+background: var(--primary-soft);
+border-color: rgba(0, 106, 255, 0.28);
+color: var(--primary-hover);
+box-shadow: 0 8px 20px rgba(0, 106, 255, 0.12);
   }
 
   .export-button:hover:not(:disabled),
   .export-key-pair-button:hover:not(:disabled) {
-    transform: none;
-    background: rgba(0, 106, 255, 0.08);
-    box-shadow: none;
+transform: none;
+background: rgba(0, 106, 255, 0.08);
+box-shadow: none;
   }
 
   #generateBtn:hover:not(:disabled) {
-    transform: none;
-    background: rgba(0, 106, 255, 0.08);
-    box-shadow: none;
+transform: none;
+background: rgba(0, 106, 255, 0.08);
+box-shadow: none;
   }
 
   .reset-button:hover:not(:disabled) {
-    transform: none;
-    background: rgba(230, 0, 0, 0.07);
-    box-shadow: none;
+transform: none;
+background: rgba(230, 0, 0, 0.07);
+box-shadow: none;
   }
 
   .update-modal-box button:hover {
-    transform: none;
-    background: rgba(0, 106, 255, 0.08);
-    box-shadow: none;
+transform: none;
+background: rgba(0, 106, 255, 0.08);
+box-shadow: none;
   }
 
   .reset-confirm-cancel:hover {
-    transform: translateY(-1px);
-    border-color: rgba(36, 70, 120, 0.2);
-    background: #e5ecf6;
-    box-shadow: 0 8px 18px rgba(32, 67, 116, 0.10);
+transform: translateY(-1px);
+border-color: rgba(36, 70, 120, 0.2);
+background: #e5ecf6;
+box-shadow: 0 8px 18px rgba(32, 67, 116, 0.10);
   }
 
   .reset-confirm-confirm:hover {
-    transform: translateY(-1px);
-    border-color: #c40000;
-    background: #c40000;
-    box-shadow: 0 12px 26px rgba(230, 0, 0, 0.28);
+transform: translateY(-1px);
+border-color: #c40000;
+background: #c40000;
+box-shadow: 0 12px 26px rgba(230, 0, 0, 0.28);
   }
 }
 
 @media (hover: none) and (pointer: coarse) {
   .language-menu-button:active {
-    background: rgba(0, 106, 255, 0.10);
-    color: var(--primary-hover);
+background: rgba(0, 106, 255, 0.10);
+color: var(--primary-hover);
   }
   .language-menu-option:active {
-    background: rgba(0, 106, 255, 0.12);
-    color: var(--primary-hover);
+background: rgba(0, 106, 255, 0.12);
+color: var(--primary-hover);
   }
   .security-summary:active {
-    background: rgba(0, 106, 255, 0.06);
+background: rgba(0, 106, 255, 0.06);
   }
   .copy-button:active {
-    background: rgba(0, 106, 255, 0.16);
-    color: var(--primary-hover);
+background: rgba(0, 106, 255, 0.16);
+color: var(--primary-hover);
   }
   .password-toggle:active {
-    background: rgba(0, 106, 255, 0.16);
-    color: var(--primary-hover);
+background: rgba(0, 106, 255, 0.16);
+color: var(--primary-hover);
   }
   .key-action-button:active:not(:disabled) {
-    transform: translateY(-1px);
-    background: rgba(0, 106, 255, 0.16);
-    border-color: rgba(0, 106, 255, 0.28);
-    color: var(--primary-hover);
+transform: translateY(-1px);
+background: rgba(0, 106, 255, 0.16);
+border-color: rgba(0, 106, 255, 0.28);
+color: var(--primary-hover);
   }
   .export-button:active:not(:disabled),
   .export-key-pair-button:active:not(:disabled) {
-    transform: none;
-    background: rgba(0, 106, 255, 0.14);
+transform: none;
+background: rgba(0, 106, 255, 0.14);
   }
 
   #generateBtn:active:not(:disabled) {
-    transform: none;
-    background: rgba(0, 106, 255, 0.14);
+transform: none;
+background: rgba(0, 106, 255, 0.14);
   }
   .reset-button:active:not(:disabled) {
-    transform: none;
-    background: rgba(230, 0, 0, 0.12);
+transform: none;
+background: rgba(230, 0, 0, 0.12);
   }
   .update-modal-box button:active {
-    transform: none;
-    background: rgba(0, 106, 255, 0.14);
+transform: none;
+background: rgba(0, 106, 255, 0.14);
   }
   .reset-confirm-cancel:active {
-    transform: translateY(-1px);
+transform: translateY(-1px);
   }
   .reset-confirm-confirm:active {
-    transform: translateY(-1px);
-    background: #c40000;
+transform: translateY(-1px);
+background: #c40000;
   }
 }
 
 @media (max-width: 640px) {
   body {
-    padding: 16px 10px;
+padding: 16px 10px;
   }
 
   h1 {
-    font-size: 1.4rem;
+font-size: 1.4rem;
   }
 
   .update-modal-box {
-    width: 100%;
-    max-width: 430px;
+width: 100%;
+max-width: 430px;
   }
 
   .reset-confirm-box {
-    width: 100%;
-    max-width: 430px;
+width: 100%;
+max-width: 430px;
   }
 
   .reset-confirm-actions {
-    grid-template-columns: 1fr;
+grid-template-columns: 1fr;
   }
 
   .update-modal-box ul {
-    width: auto;
+width: auto;
   }
 
   .update-modal-box li {
-    white-space: normal;
+white-space: normal;
   }
 
   .hero,
   .panel {
-    padding: 12px;
+padding: 12px;
   }
 
   .security-details {
-    padding: 0;
+padding: 0;
   }
 
   .security-summary {
-    padding: 12px;
+padding: 12px;
   }
 
   .security-details-content {
-    padding: 0 12px 12px;
+padding: 0 12px 12px;
   }
 
   .security-details-content p:first-child {
-    margin-top: 12px;
+margin-top: 12px;
   }
 
   .hero {
-    align-items: flex-start;
+align-items: flex-start;
   }
 
   .hero-subtitle {
-    white-space: normal;
+white-space: normal;
   }
 
   .hero-subtitle-line {
-    display: block;
+display: block;
   }
 
   .config-field-row {
-    grid-template-columns: 1fr;
-    gap: 0;
+grid-template-columns: 1fr;
+gap: 0;
   }
 
   #keyValidityInfo[style*="block"] .key-validity-row + .key-validity-row {
-    margin-top: 2px;
-    padding-left: 8px;
-    border-left: 1px solid rgba(74, 96, 146, 0.16);
+margin-top: 2px;
+padding-left: 8px;
+border-left: 1px solid rgba(74, 96, 146, 0.16);
   }
 
   .more-functions-actions {
-    grid-template-columns: 1fr;
+grid-template-columns: 1fr;
   }
 
   .stack {
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
+grid-template-columns: minmax(0, 1fr);
+min-width: 0;
   }
 
   .panel,
   .result-box,
   .field-group,
   .fingerprint-row {
-    min-width: 0;
-    max-width: 100%;
+min-width: 0;
+max-width: 100%;
   }
 
   #publicKey,
   #privateKey,
+  #revocationCertificate,
   .fingerprint {
-    min-width: 0;
-    max-width: 100%;
+min-width: 0;
+max-width: 100%;
   }
 
   .fingerprint-row {
-    position: relative;
+position: relative;
   }
 
   .fingerprint {
-    width: 100%;
+width: 100%;
   }
 
   #keySize,
   #keyExpiration {
-    display: none;
+display: none;
   }
 
   .custom-key-size-dropdown {
-    position: relative;
-    display: block;
-    width: 100%;
-    margin-top: -4px;
-    margin-bottom: 10px;
+position: relative;
+display: block;
+width: 100%;
+margin-top: -4px;
+margin-bottom: 10px;
   }
 
   .custom-key-size-dropdown .custom-dropdown-select {
-    min-height: 40px;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    background: #fff;
-    justify-content: flex-start;
-    padding: 10px 38px 10px 12px;
-    font-size: 0.88rem;
-    font-weight: 500;
+min-height: 40px;
+border-radius: var(--radius-md);
+border: 1px solid rgba(0, 0, 0, 0.08);
+background: #fff;
+justify-content: flex-start;
+padding: 10px 38px 10px 12px;
+font-size: 0.88rem;
+font-weight: 500;
   }
 
   .custom-key-size-dropdown::after {
-    content: "▾";
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    color: var(--muted);
+content: "▾";
+position: absolute;
+right: 12px;
+top: 50%;
+transform: translateY(-50%);
+pointer-events: none;
+color: var(--muted);
   }
 
   .custom-key-size-dropdown .custom-dropdown-options {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    right: 0;
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    z-index: 1000;
-    width: 100%;
-    max-height: 220px;
-    overflow-y: auto;
-    margin: 0;
-    padding: 6px;
-    list-style: none;
+display: none;
+position: absolute;
+top: calc(100% + 6px);
+left: 0;
+right: 0;
+background: #fff;
+border: 1px solid var(--border-soft);
+border-radius: var(--radius-md);
+box-shadow: var(--shadow-lg);
+z-index: 1000;
+width: 100%;
+max-height: 220px;
+overflow-y: auto;
+margin: 0;
+padding: 6px;
+list-style: none;
   }
 
   .custom-key-size-dropdown .custom-dropdown-options li {
-    padding: 9px 10px;
-    cursor: pointer;
-    font-size: 0.86rem;
-    text-align: left;
-    border-radius: var(--radius-sm);
+padding: 9px 10px;
+cursor: pointer;
+font-size: 0.86rem;
+text-align: left;
+border-radius: var(--radius-sm);
   }
 
   .custom-key-size-dropdown .custom-dropdown-options li:hover {
-    background: var(--surface-soft);
+background: var(--surface-soft);
   }
 
   .custom-key-size-dropdown.open .custom-dropdown-options {
-    display: block;
+display: block;
   }
 
   #publicKey,
-  #privateKey {
-    font-size: 0.75rem;
-    line-height: 1.4;
+  #privateKey,
+  #revocationCertificate {
+font-size: 0.75rem;
+line-height: 1.4;
   }
 }
 
@@ -1578,3 +1618,5 @@ button:disabled {
 }
 
 .is-busy { pointer-events: none; opacity: .6; }
+
+
