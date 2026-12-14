@@ -23,10 +23,11 @@ Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) – 100
 - Erstellungs- und Ablaufdatum des Schlüsselpaares, inklusive Hinweistext
 
 **Export & Bedienung**
-- Öffentlicher und privater Schlüssel als ZIP-Datei oder einzeln exportierbar
 - Kopieren in die Zwischenablage mit einem Klick
 - Anzeige von Fingerprint und Long Key ID
 - Sicheres Zurücksetzen aller Eingabefelder
+- Öffentlicher und privater Schlüssel als ZIP-Datei oder einzeln exportierbar
+- Widerrufszertifikat wird automatisch mit erzeugt und ist kopierbar, einzeln exportierbar und in der ZIP-Datei enthalten
 
 **Plattformen & Sprachen**
 - Windows, Linux, macOS – die App besteht aus einer HTML-Datei, auf allen Systemen identisch; einfach `PGP-Keygenerator.html` im Browser öffnen
