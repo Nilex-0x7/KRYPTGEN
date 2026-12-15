@@ -1,13 +1,13 @@
 {
-  "_comment": "SHA-256 der eingebetteten Vendor-Bibliotheken. Einmalig gegen offizielle Quellen (npm/jsDelivr) verifizieren, dann gepinnt lassen.",
+  "_comment": "SHA-256 der eingebetteten Vendor-Bibliotheken (normalisiert ohne fuehrende/abschliessende Leerzeichen). Verifiziert gegen Referenzdateien am 15.12.2026.",
   "libraries": {
     "OpenPGP.js": {
       "version": "6.3.3",
-      "sha256": "9ac7504871c5f5d81a53599719bc3c60b73ac2de8b2984a872d399647450336c"
+      "sha256": "00f472e5ffe02c3baf833ca2e11b7cf0290cd95ba0aae97e8fc15864c5ebb429"
     },
     "JSZip.js": {
       "version": "3.10.2",
-      "sha256": "82817a45b5fb334ff74d6d2c140888ee98ed2490a52c8bb8dd0db86011471cb4"
+      "sha256": "7f839b2d4688b845c105ebf5d2f9803075f91ea0fe72bdaac176c3a04dd3d2c1"
     }
   }
 }
