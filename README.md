@@ -9,12 +9,12 @@ Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) – 100
 **Schlüsselerzeugung**
 - RSA - 4096 Bit
 - RSA - 8192 Bit
-- ECC – NIST P-384
-- ECC – NIST P-521
+- ECC - NIST P-384
+- ECC - NIST P-521
 - ECC - Curve25519
-- ECC – Brainpool P256r1
-- ECC – Brainpool P384r1
-- ECC – Brainpool P512r1
+- ECC - Brainpool P256r1
+- ECC - Brainpool P384r1
+- ECC - Brainpool P512r1
 
 **Ausblick:** Post-Quanten-Kryptografie (PQC) wird mit kommenden OpenPGP-Standards (crypto-refresh) unterstützt, sobald OpenPGP.js entsprechende Algorithmen stabil bereitstellt.
 
