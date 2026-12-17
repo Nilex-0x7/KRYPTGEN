@@ -64,6 +64,6 @@ Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) – 100
 
 ## Lizenz
 
-Dieses Projekt steht unter der **GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)**. Der vollständige Lizenztext: [gnu.org/licenses/lgpl-3.0](https://www.gnu.org/licenses/lgpl-3.0.html).
+Der **eigene Programmcode** dieses Projekts unterliegt den Bedingungen in [LICENSE](LICENSE): Die Weitergabe und Wiederveröffentlichung ist nur in **unveränderter Form** gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eigene Bestandteile dürfen nicht bearbeitet oder verändert werden; eine Veröffentlichung unter einem anderen Namen ist nicht gestattet. Aufgrund dieser Einschränkungen ist der Keygenerator **nicht als Open Source im Sinne der OSI-Definition** eingestuft, der Quellcode ist öffentlich einsehbar (source available).
 
-Eingebettete Bibliotheken: **OpenPGP.js v6.3.3** (LGPL-3.0-or-later) und **JSZip v3.10.2** (MIT). Details siehe `NOTICE`, [openpgpjs.org](https://openpgpjs.org/) und [github.com/openpgpjs/openpgpjs](https://github.com/openpgpjs/openpgpjs).
+Eingebettete Bibliotheken, deren Rechte unberührt bleiben: **OpenPGP.js v6.3.3** (LGPL-3.0-or-later, Lizenztext unter [licenses/OpenPGP.js-LICENSE.txt](licenses/OpenPGP.js-LICENSE.txt)) und **JSZip v3.10.2** (duale Lizenz MIT oder GPLv3, hier unter MIT verwendet, Lizenztext unter [licenses/JSZip-LICENSE.markdown](licenses/JSZip-LICENSE.markdown)). Details siehe [NOTICE](NOTICE), [openpgpjs.org](https://openpgpjs.org/) und [github.com/Stuk/jszip](https://github.com/Stuk/jszip).

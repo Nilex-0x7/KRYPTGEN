@@ -1,12 +1,26 @@
-GNU LESSER GENERAL PUBLIC LICENSE
-Version 3, 29 June 2007
+PGP-Keygenerator v1.6.0
+Lizenz fuer den eigenen Programmcode (HTML/CSS/JS dieser Anwendung)
 
-Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
-Everyone is permitted to copy and distribute verbatim copies of this
-license document, but changing it is not allowed.
+Es gilt der folgende Lizenztext. Er betrifft den eigenen Code dieses
+Projekts, nicht die eingebundenen Bibliotheken (siehe unten).
 
-This version of the GNU Lesser General Public License incorporates the
-terms and conditions of version 3 of the GNU General Public License,
-supplemented by the additional permissions listed below.
+Deutsch:
 
-Vollstaendiger Lizenztext: https://www.gnu.org/licenses/lgpl-3.0.txt
+Die Weitergabe und Wiederveröffentlichung dieses PGP-Keygenerators ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eigene Bestandteile dürfen nicht bearbeitet oder verändert werden; eine Veröffentlichung unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.
+
+English:
+
+Sharing and republishing this PGP Key Generator is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Its own components must not be edited or modified; publication under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.
+
+Eingebundene Bibliotheken (von dieser Lizenz ausgenommen, es gelten deren
+eigene Lizenzbedingungen):
+
+  OpenPGP.js v6.3.3
+  Lizenz: GNU LGPL v3.0 or later
+  Lizenztext: licenses/OpenPGP.js-LICENSE.txt
+
+  JSZip v3.10.2
+  Lizenz: duale Lizenz MIT oder GPLv3
+  Lizenztext: licenses/JSZip-LICENSE.markdown
+
+Weitere Hinweise siehe NOTICE.
