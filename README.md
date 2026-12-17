@@ -32,6 +32,7 @@ Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) – 100
 **Plattformen & Sprachen**
 - Windows, Linux, macOS – die App besteht aus einer HTML-Datei, auf allen Systemen identisch; einfach `PGP-Keygenerator.html` im Browser öffnen
 - Benutzeroberfläche auf Deutsch und Englisch
+- Seitenleiste mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0), die Sprachauswahl ist direkt dort erreichbar
 
 **Datenschutz & Technik**
 - 100 % lokal im Browser, keine Server-Kommunikation (per CSP erzwungen)
@@ -52,8 +53,8 @@ Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) – 100
 
 ## Sicherheit
 
-- **Content-Security-Policy (CSP):** `default-src 'none'`, `connect-src 'none'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `frame-src 'none'`, `worker-src 'none'` – die App kann keine Netzwerkverbindungen aufbauen, keine externen Skripte laden und keine Formulare absenden.
-- **Kein Inline-JavaScript:** Alle Skripte werden lokal aus `assets/js/` geladen (`script-src 'self'`).
+- **Content-Security-Policy (CSP):** `default-src 'none'`, `connect-src 'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` sowie `script-src` ausschließlich mit SHA-256-Hashes – die App kann keine Netzwerkverbindungen aufbauen, keine externen Skripte laden und keine Formulare absenden.
+- **Inline-Skripte nur mit Hash-Freigabe:** Sämtliche Skripte (OpenPGP.js, JSZip und der Anwendungscode) sind in der HTML-Datei eingebettet und werden über ihre SHA-256-Hashes in `script-src` freigegeben. Veränderter oder nicht freigegebener Skriptcode wird vom Browser blockiert. Die Hashes prüft und aktualisiert `tools/build.py`.
 - **Keine Netzwerk-APIs im Code:** Weder `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` noch `EventSource` werden verwendet (in HTML und JS geprüft).
 - **Widerrufszertifikat:** Wird bei der Schlüsselerzeugung automatisch mit erstellt und kann kopiert, einzeln gespeichert oder in den ZIP-Export übernommen werden.
 - **Keine Speicherung von Schlüsselmaterial:** Weder `localStorage`, `sessionStorage`, `indexedDB` noch Cookies werden für Schlüssel, Passphrasen oder Formulareingaben verwendet – diese bleiben ausschließlich im Arbeitsspeicher des Browser-Tabs. Lediglich zwei UI-Einstellungen werden gespeichert: die gewählte Sprache und der bereits angezeigte Update-Hinweis (in `localStorage`, mit `sessionStorage` als Fallback, unter `pgp_keygenerator_language` bzw. `pgp_keygenerator_seen_update_notice`).

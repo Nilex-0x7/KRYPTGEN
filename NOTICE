@@ -1,6 +1,6 @@
-PGP-Keygenerator v1.3.3
+PGP-Keygenerator v1.6.0
 
-Dieses Programm enthaelt die eingebettete Bibliothek:
+Dieses Programm enthaelt die eingebetteten Bibliotheken:
 
   OpenPGP.js v6.3.3
   Copyright (c) die Autoren von OpenPGP.js
@@ -8,8 +8,17 @@ Dieses Programm enthaelt die eingebettete Bibliothek:
   Website: https://openpgpjs.org/
   Quellcode: https://github.com/openpgpjs/openpgpjs
 
+  JSZip v3.10.2
+  Copyright (c) die Autoren von JSZip
+  Lizenz: MIT
+  Website: https://stuk.github.io/jszip/
+  Quellcode: https://github.com/Stuk/jszip
+
 OpenPGP.js ist LGPL-lizenziert, siehe https://openpgpjs.org/ und die
 LICENSE-Datei dieses Repos (GNU LGPL v3.0 or later).
+
+JSZip ist MIT-lizenziert, siehe
+https://github.com/Stuk/jszip/blob/main/LICENSE.markdown.
 
 Der uebrige Programmcode (HTML/CSS/JS dieser Anwendung) steht ebenfalls
 unter der GNU LGPL v3.0 or later.
