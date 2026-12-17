@@ -1,4 +1,3 @@
-
 "use strict";
 
 const appConfig = window.PGPKeyGeneratorConfig;
@@ -105,8 +104,10 @@ function changeLanguage(lang) {
   document.documentElement.lang = lang;
 
   const languageMenuButton = document.getElementById("customDropdownSelect");
-  languageMenuButton.title = t.languageMenuLabel;
-  languageMenuButton.setAttribute("aria-label", t.languageMenuLabel);
+  if (languageMenuButton) {
+    languageMenuButton.title = t.languageMenuLabel;
+    languageMenuButton.setAttribute("aria-label", t.languageMenuLabel);
+  }
 
   const germanOption = document.querySelector('[data-language-label="de"]');
   const englishOption = document.querySelector('[data-language-label="en"]');
@@ -115,7 +116,7 @@ function changeLanguage(lang) {
   updateLanguageMenuSelection(lang);
 
   document.querySelector(".hero h1").innerHTML =
-    `${t.mainTitle} <span class="version">${APP_VERSION}</span>`;
+    t.mainTitle;
   const heroSubtitle = document.getElementById("heroSubtitle");
   const heroSubtitleLine1 = document.createElement("span");
   const heroSubtitleLine2 = document.createElement("span");
@@ -135,6 +136,21 @@ function changeLanguage(lang) {
   document.getElementById("publicKeySectionTitle").textContent = t.publicKeySectionTitle;
   document.getElementById("privateKeySectionTitle").textContent = t.privateKeySectionTitle;
   document.getElementById("moreFunctionsTitle").textContent = t.moreFunctionsTitle;
+  document.getElementById("navSettings").title = t.navSettings;
+  document.getElementById("navSettings").setAttribute("aria-label", t.navSettings);
+  document.getElementById("navLanguage").title = t.navLanguage;
+  document.getElementById("navLanguage").setAttribute("aria-label", t.navLanguage);
+  document.getElementById("navAbout").title = t.navAbout;
+  document.getElementById("navAbout").setAttribute("aria-label", t.navAbout);
+  document.getElementById("settingsTitle").textContent = t.settingsTitle;
+  document.getElementById("settingUpdateNoticeLabel").textContent = t.settingUpdateNotice;
+  document.getElementById("settingClearPassphraseLabel").textContent = t.settingClearPassphrase;
+  document.getElementById("languageNote").textContent = t.languageNote;
+  document.getElementById("settingsNote").textContent = t.settingsNote;
+  document.getElementById("languageTitle").textContent = t.languageTitle;
+  document.getElementById("aboutTitle").textContent = t.aboutTitle;
+  document.getElementById("aboutText").textContent = t.aboutText;
+  document.getElementById("aboutVersion").innerHTML = '<span class="version">' + APP_VERSION + "</span> · " + t.aboutVersion;
   document.getElementById("nameLabel").textContent = t.nameLabel;
   document.getElementById("name").placeholder = t.namePlaceholder;
   document.getElementById("emailLabel").textContent = t.emailLabel;
@@ -514,6 +530,14 @@ async function generateKeyPair() {
     exportRevocationBtn.disabled = !revocationCertificate;
     exportKeyPairBtn.disabled = !window.PGPKeyGeneratorRuntime.zipReady;
     resetBtn.disabled = false;
+
+    try {
+      if (localStorage.getItem("pgp_keygenerator_clear_passphrase") !== "false") {
+        passwordField.value = "";
+        const confirmField = document.getElementById("passwordConfirm");
+        if (confirmField) confirmField.value = "";
+      }
+    } catch (e) {}
 
     animateResultPanels();
 
@@ -1106,7 +1130,15 @@ function updateUpdateNoticeLanguage(lang) {
   list.innerHTML = "";
   t.items.forEach((item) => {
     const li = document.createElement("li");
-    li.textContent = item;
+    item.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        const strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        li.appendChild(strong);
+      } else if (part) {
+        li.appendChild(document.createTextNode(part));
+      }
+    });
     list.appendChild(li);
   });
 
@@ -1123,13 +1155,13 @@ function showUpdateNoticeIfNeeded() {
   updateUpdateNoticeLanguage(lang);
 
   const modal = document.getElementById("updateModal");
-  const button = document.getElementById("updateModalButton");
-  if (!modal || !button) return;
+  const box = modal ? modal.querySelector(".update-modal-box") : null;
+  if (!modal || !box) return;
 
   updateNoticePreviousFocus = document.activeElement;
   modal.style.display = "flex";
   modal.setAttribute("aria-hidden", "false");
-  button.focus();
+  box.focus();
 }
 
 function closeUpdateNotice() {
@@ -1181,76 +1213,79 @@ document.addEventListener("DOMContentLoaded", function () {
   const customDropdownSelect = document.getElementById("customDropdownSelect");
   const customDropdownOptions = document.getElementById("customDropdownOptions");
   const languageSelector = document.getElementById("languageSelector");
-  const languageOptions = Array.from(
-    customDropdownOptions.querySelectorAll(".language-menu-option"),
-  );
+  const languageOptions = customDropdownOptions
+    ? Array.from(customDropdownOptions.querySelectorAll(".language-menu-option"))
+    : [];
 
-  function setLanguageMenuOpen(isOpen, focusFirstOption = false) {
-    customDropdown.classList.toggle("open", isOpen);
-    customDropdownSelect.setAttribute("aria-expanded", String(isOpen));
+  if (customDropdown && customDropdownSelect && customDropdownOptions) {
+    function setLanguageMenuOpen(isOpen, focusFirstOption = false) {
+      customDropdown.classList.toggle("open", isOpen);
+      customDropdownSelect.setAttribute("aria-expanded", String(isOpen));
 
-    if (isOpen && focusFirstOption) {
-      const activeOption =
-        languageOptions.find((option) => option.classList.contains("is-active")) ||
-        languageOptions[0];
-      activeOption?.focus();
+      if (isOpen && focusFirstOption) {
+        const activeOption =
+          languageOptions.find((option) => option.classList.contains("is-active")) ||
+          languageOptions[0];
+        activeOption?.focus();
+      }
     }
-  }
 
-  function focusLanguageOption(currentIndex, direction) {
-    const nextIndex =
-      (currentIndex + direction + languageOptions.length) % languageOptions.length;
-    languageOptions[nextIndex]?.focus();
-  }
-
-  customDropdownSelect.addEventListener("click", function (event) {
-    event.stopPropagation();
-    setLanguageMenuOpen(!customDropdown.classList.contains("open"));
-  });
-
-  customDropdownSelect.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setLanguageMenuOpen(true, true);
+    function focusLanguageOption(currentIndex, direction) {
+      const nextIndex =
+        (currentIndex + direction + languageOptions.length) % languageOptions.length;
+      languageOptions[nextIndex]?.focus();
     }
-  });
 
-  customDropdownOptions.addEventListener("click", function (event) {
-    const selectedOption = event.target.closest(".language-menu-option");
-    if (!selectedOption) return;
+    customDropdownSelect.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setLanguageMenuOpen(!customDropdown.classList.contains("open"));
+    });
 
-    const selectedValue = selectedOption.dataset.value;
-    languageSelector.value = selectedValue;
-    changeLanguage(selectedValue);
-    setLanguageMenuOpen(false);
-    customDropdownSelect.focus();
-  });
+    customDropdownSelect.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setLanguageMenuOpen(true, true);
+      }
+    });
 
-  customDropdownOptions.addEventListener("keydown", function (event) {
-    const currentOption = event.target.closest(".language-menu-option");
-    if (!currentOption) return;
+    customDropdownOptions.addEventListener("click", function (event) {
+      const selectedOption = event.target.closest(".language-menu-option");
+      if (!selectedOption) return;
 
-    const currentIndex = languageOptions.indexOf(currentOption);
-
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      focusLanguageOption(currentIndex, 1);
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      focusLanguageOption(currentIndex, -1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      languageOptions[0]?.focus();
-    } else if (event.key === "End") {
-      event.preventDefault();
-      languageOptions.at(-1)?.focus();
-    } else if (event.key === "Escape") {
-      event.preventDefault();
+      const selectedValue = selectedOption.dataset.value;
+      languageSelector.value = selectedValue;
+      changeLanguage(selectedValue);
       setLanguageMenuOpen(false);
       customDropdownSelect.focus();
-    }
-  });
+    });
 
+    customDropdownOptions.addEventListener("keydown", function (event) {
+      const currentOption = event.target.closest(".language-menu-option");
+      if (!currentOption) return;
+
+      const currentIndex = languageOptions.indexOf(currentOption);
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        focusLanguageOption(currentIndex, 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        focusLanguageOption(currentIndex, -1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        languageOptions[0]?.focus();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        languageOptions.at(-1)?.focus();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        setLanguageMenuOpen(false);
+        customDropdownSelect.focus();
+      }
+    });
+
+
+  }
 
   languageSelector.addEventListener("change", function () {
     changeLanguage(this.value);
