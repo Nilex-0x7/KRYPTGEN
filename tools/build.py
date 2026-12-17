@@ -5,7 +5,9 @@ Aufruf im Repo-Root:  python tools/build.py
 
 1. Prueft die Vendor-Dateien in assets/js/vendor/ gegen vendor-integrity.json.
 2. Prueft die in PGP-Keygenerator.html eingebetteten Bibliotheken (script[data-library]).
-3. Berechnet die CSP-SHA-256-Hashes aller Inline-Skripte neu.
+3. Berechnet die CSP-SHA-256-Hashes aller Inline-Skripte neu (inkl. der
+   eingebetteten Vendor-Bibliotheken) und ersetzt das komplette CSP-Meta-Tag,
+   damit keine Direktiven doppelt entstehen.
 4. Bricht bei Abweichung mit Fehler ab (exit 1).
 """
 import base64
@@ -61,11 +63,19 @@ def main() -> int:
         if digest != spec["sha256"]:
             errors.append(f"Eingebetteter Hash mismatch: {name} - erwartet {spec['sha256']}, ist {digest}")
 
-    inline = [body for attrs, body in blocks if "data-library" not in attrs]
+    # Alle Inline-Skripte hashen, auch data-library (Vendor), sonst blockiert die CSP sie.
+    inline = [body for attrs, body in blocks]
     hashes = [f"'sha256-{base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()}'" for b in inline]
     new_csp = ("default-src 'none'; script-src " + " ".join(hashes) +
-               "; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'")
-    html_new, n = re.subn(r"content=\"default-src 'none'; script-src [^;]+;", f'content="{new_csp};', html, count=1)
+               "; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'")
+    # Gesamten content-Attributwert ersetzen, nicht nur das script-src-Fragment,
+    # damit bei wiederholten Laeufen keine Direktiven dupliziert werden.
+    html_new, n = re.subn(
+        r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")',
+        lambda m: m.group(1) + new_csp + m.group(2),
+        html,
+        count=1,
+    )
     if n == 0:
         errors.append("CSP-Meta-Tag nicht gefunden/aktualisiert")
     else:
