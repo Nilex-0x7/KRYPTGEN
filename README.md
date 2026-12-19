@@ -2,7 +2,7 @@
 
 <img src="assets/img/favicon.png" alt="PGP-Keygenerator Logo" width="80">
 
-<h2><strong>PGP-Keygenerator</strong></h2>
+<h1><strong>PGP-Keygenerator</strong></h1>
 
 <p><strong>Deine Schlüssel. Deine Daten. Niemand sonst.</strong></p>
 
