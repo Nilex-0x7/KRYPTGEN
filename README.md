@@ -2,7 +2,7 @@
 
 <img src="assets/img/favicon.png" alt="PGP-Keygenerator Logo" width="96">
 
-<h2><strong>PGP-Keygenerator</strong></h2>
+<h1><strong>PGP-Keygenerator</strong></h1>
 
 <p>Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP): 100 % lokal im Browser, ohne Server und ohne Datenübertragung (per Content-Security-Policy erzwungen), ganz ohne externe Dienste.</p>
 
