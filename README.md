@@ -6,7 +6,7 @@
 
 <p><strong>Deine Schlüssel. Deine Daten. Niemand sonst.</strong></p>
 
-<p>Ein lokales Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP): 100 % lokal im Browser, ohne Server und ohne Datenübertragung (per Content-Security-Policy erzwungen), ganz ohne externe Dienste.</p>
+<p>Ein Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) direkt in deinem Browser. Vollständig lokal, ohne Server, ohne Cloud und ohne externe Dienste. Die Benutzeroberfläche ist in Deutsch und Englisch verfügbar.</p>
 
 <img src="assets/img/1.png" alt="Produktbild 1" width="500">
 
