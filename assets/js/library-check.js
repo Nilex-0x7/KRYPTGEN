@@ -26,12 +26,12 @@
     if (issues.length) console.error(issues.join(" "));
     const openpgpLabel = document.getElementById("openPgpVersion");
     const zipLabel = document.getElementById("jsZipVersion");
-    const labels = window.KRYPTOGENConfig?.libraryLabels;
+    const labels = window.KRYPTGENConfig?.libraryLabels;
     if (openpgpLabel) openpgpLabel.textContent = labels?.openpgp || openpgpVersion;
     if (zipLabel) zipLabel.textContent = labels?.jszip || zipVersion;
   }
 
-  window.KRYPTOGENRuntime = Object.freeze({
+  window.KRYPTGENRuntime = Object.freeze({
     ready: keyReady && cryptoReady,
     zipReady,
     render,

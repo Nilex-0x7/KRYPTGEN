@@ -1,4 +1,4 @@
-KRYPTOGEN v1.6.0
+KRYPTGEN v1.6.0
 Lizenz fuer den eigenen Programmcode (HTML/CSS/JS dieser Anwendung)
 
 Es gilt der folgende Lizenztext. Er betrifft den eigenen Code dieses
@@ -6,11 +6,11 @@ Projekts, nicht die eingebundenen Bibliotheken und Komponenten (siehe unten).
 
 Deutsch:
 
-Der eigene Programmcode von KRYPTOGEN darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.
+Der eigene Programmcode von KRYPTGEN darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.
 
 English:
 
-The original program code of KRYPTOGEN must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.
+The original program code of KRYPTGEN must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.
 
 Eingebundene Bibliotheken und Komponenten (von dieser Lizenz ausgenommen,
 es gelten deren eigene Lizenzbedingungen):
@@ -64,5 +64,5 @@ Der noch offene Lizenzpruefpunkt zu LGPL-3.0 Abschnitt 4 ist in der
 NOTICE dokumentiert.
 
 Die vollstaendigen Lizenztexte und die NOTICE sind zusaetzlich in einem
-standardmaessig eingeklappten Abschnitt direkt in KRYPTOGEN.html
+standardmaessig eingeklappten Abschnitt direkt in KRYPTGEN.html
 enthalten.

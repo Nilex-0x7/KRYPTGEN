@@ -15,7 +15,7 @@
         "Neu: Seitenleiste integriert",
         "Neu: **Sprachauswahl**, **Einstellungen** und **Über** in der Seitenleiste erreichbar",
       ],
-      thanks: "Danke, dass du KRYPTOGEN verwendest!",
+      thanks: "Danke, dass du KRYPTGEN verwendest!",
       button: "Verstanden",
     },
     en: {
@@ -24,14 +24,14 @@
         "New: Sidebar integrated",
         "New: **Language selection**, **settings** and **about** now accessible in the sidebar",
       ],
-      thanks: "Thank you for using KRYPTOGEN!",
+      thanks: "Thank you for using KRYPTGEN!",
       button: "Got it",
     },
   };
 
   const translations = {
     de: {
-      mainTitle: "KRYPTOGEN",
+      mainTitle: "KRYPTGEN",
       heroSubtitleLine1: "Erstellt OpenPGP-Schlüsselpaare lokal",
       heroSubtitleLine2: "im Browser – ohne Serverübertragung.",
       configTitle: "Konfiguration",
@@ -49,7 +49,7 @@
       languageTitle: "Sprache",
       languageNote: "Wähle hier deine gewünschte Sprache aus. Derzeit sind nur Deutsch und Englisch verfügbar.",
       aboutTitle: "Über",
-      aboutText: "KRYPTOGEN – erzeugt OpenPGP-Schlüsselpaare vollständig lokal im Browser. Eine einzelne HTML-Datei, offline nutzbar, ohne Server, ohne Speicherung. Alle Daten bleiben lokal in dieser Datei. Es gibt keine Server-Kommunikation und keine Speicherung.",
+      aboutText: "KRYPTGEN – erzeugt OpenPGP-Schlüsselpaare vollständig lokal im Browser. Eine einzelne HTML-Datei, offline nutzbar, ohne Server, ohne Speicherung. Alle Daten bleiben lokal in dieser Datei. Es gibt keine Server-Kommunikation und keine Speicherung.",
       aboutVersion: "Quelloffen",
       languageMenuLabel: "Sprache auswählen",
       languageGerman: "Deutsch",
@@ -113,9 +113,9 @@
       securityInfoTitle: "Wichtige Hinweise",
       privacyLegalTitle: "Lokaler Betrieb und Datenschutz",
       securityTextLine1:
-        "KRYPTOGEN arbeitet vollständig lokal in deinem Browser. Schlüsselerzeugung und Verarbeitung erfolgen ausschließlich auf deinem Gerät; eingegebene Daten und erzeugte Schlüssel werden nicht an Server oder externe Dienste übertragen. Alle benötigten Komponenten sind in dieser Datei enthalten, eine Internetverbindung ist nicht erforderlich. Schlüssel und Passphrasen werden nicht gespeichert. Lediglich Oberflächeneinstellungen wie Sprache und Optionen werden lokal in diesem Browser abgelegt. Schlüssel werden nur auf deinen ausdrücklichen Wunsch als Datei exportiert oder in die Zwischenablage kopiert.",
+        "KRYPTGEN arbeitet vollständig lokal in deinem Browser. Schlüsselerzeugung und Verarbeitung erfolgen ausschließlich auf deinem Gerät; eingegebene Daten und erzeugte Schlüssel werden nicht an Server oder externe Dienste übertragen. Alle benötigten Komponenten sind in dieser Datei enthalten, eine Internetverbindung ist nicht erforderlich. Schlüssel und Passphrasen werden nicht gespeichert. Lediglich Oberflächeneinstellungen wie Sprache und Optionen werden lokal in diesem Browser abgelegt. Schlüssel werden nur auf deinen ausdrücklichen Wunsch als Datei exportiert oder in die Zwischenablage kopiert.",
       securityTextLine2:
-        "Der eigene Programmcode von KRYPTOGEN darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.",
+        "Der eigene Programmcode von KRYPTGEN darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.",
       openSourceComponentsTitle: "Open-Source-Komponenten sowie Lizenz- und Urheberrechtshinweise",
       jsZipLicenseText: " (MIT)",
       openPgpLicenseText: " (LGPL-3.0-or-later)",
@@ -140,7 +140,7 @@
         'Du hast einen privaten Schlüssel generiert. Nutze bitte den Button "Felder sicher zurücksetzen", bevor du die Seite verlässt.',
     },
     en: {
-      mainTitle: "KRYPTOGEN",
+      mainTitle: "KRYPTGEN",
       heroSubtitleLine1: "Creates OpenPGP key pairs locally",
       heroSubtitleLine2: "in the browser – without sending data to a server.",
       configTitle: "Configuration",
@@ -158,7 +158,7 @@
       languageTitle: "Language",
       languageNote: "Choose your preferred language here. Currently only German and English are available.",
       aboutTitle: "About",
-      aboutText: "KRYPTOGEN – creates OpenPGP key pairs entirely locally in the browser. A single HTML file, usable offline, no server, no storage. All data stays local in this file. There is no server communication and no storage.",
+      aboutText: "KRYPTGEN – creates OpenPGP key pairs entirely locally in the browser. A single HTML file, usable offline, no server, no storage. All data stays local in this file. There is no server communication and no storage.",
       aboutVersion: "Source-available",
       languageMenuLabel: "Select language",
       languageGerman: "German",
@@ -222,9 +222,9 @@
       securityInfoTitle: "Important Information",
       privacyLegalTitle: "Local operation and privacy",
       securityTextLine1:
-        "KRYPTOGEN works entirely locally in your browser. Key generation and processing take place exclusively on your device; entered data and generated keys are not transmitted to any server or external service. All required components are contained in this file, no internet connection is required. Keys and passphrases are not stored. Only interface settings such as language and options are stored locally in this browser. Keys are only exported as a file or copied to the clipboard when you explicitly request it.",
+        "KRYPTGEN works entirely locally in your browser. Key generation and processing take place exclusively on your device; entered data and generated keys are not transmitted to any server or external service. All required components are contained in this file, no internet connection is required. Keys and passphrases are not stored. Only interface settings such as language and options are stored locally in this browser. Keys are only exported as a file or copied to the clipboard when you explicitly request it.",
       securityTextLine2:
-        "The original program code of KRYPTOGEN must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.",
+        "The original program code of KRYPTGEN must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.",
       openSourceComponentsTitle: "Open-source components and license/copyright notices",
       jsZipLicenseText: " (MIT)",
       openPgpLicenseText: " (LGPL-3.0-or-later)",
@@ -249,7 +249,7 @@
     },
   };
 
-  window.KRYPTOGENI18n = deepFreeze({
+  window.KRYPTGENI18n = deepFreeze({
     updateNotice,
     translations,
   });

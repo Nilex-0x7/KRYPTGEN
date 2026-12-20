@@ -12,7 +12,7 @@
     "ecc-brainpoolP512r1": Object.freeze({ type: "ecc", curve: "brainpoolP512r1" }),
   });
 
-  window.KRYPTOGENConfig = Object.freeze({
+  window.KRYPTGENConfig = Object.freeze({
     appVersion: "v1.6.0",
     showUpdateNotice: true,
     libraryLabels: Object.freeze({
@@ -21,7 +21,7 @@
     }),
     updateNoticeFromVersion: "v1.5.0",
     updateNoticeId: "v1.5.0-to-v1.6.0",
-    updateNoticeStorageKey: "kryptogen_seen_update_notice",
+    updateNoticeStorageKey: "kryptgen_seen_update_notice",
     copyrightYear: 2026,
     keyProfiles,
   });
