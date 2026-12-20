@@ -33,6 +33,41 @@
       "licenseText": "licenses/noble-hashes-LICENSE.txt"
     },
     {
+      "name": "@openpgp/web-stream-tools",
+      "version": "0.3.1",
+      "license": "MIT",
+      "includedIn": "OpenPGP.js 6.3.3",
+      "licenseText": "licenses/openpgp-web-stream-tools-LICENSE.txt"
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3",
+      "license": "MIT",
+      "includedIn": "OpenPGP.js 6.3.3",
+      "licenseText": "licenses/fflate-LICENSE.txt"
+    },
+    {
+      "name": "@openpgp/tweetnacl",
+      "version": "1.0.4-2",
+      "license": "Unlicense",
+      "includedIn": "OpenPGP.js 6.3.3",
+      "licenseText": "licenses/openpgp-tweetnacl-LICENSE.txt"
+    },
+    {
+      "name": "argon2id",
+      "version": "1.0.1",
+      "license": "MIT",
+      "includedIn": "OpenPGP.js 6.3.3",
+      "licenseText": "licenses/argon2id-LICENSE.txt"
+    },
+    {
+      "name": "@openpgp/unbzip2-stream",
+      "version": "2.1.0",
+      "license": "MIT",
+      "includedIn": "OpenPGP.js 6.3.3",
+      "licenseText": "licenses/openpgp-unbzip2-stream-LICENSE.txt"
+    },
+    {
       "name": "pako",
       "version": "1.0.5",
       "license": "MIT",

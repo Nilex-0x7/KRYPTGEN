@@ -36,9 +36,32 @@ es gelten deren eigene Lizenzbedingungen):
   Lizenz: MIT
   Lizenztext: licenses/noble-hashes-LICENSE.txt
 
+  @openpgp/web-stream-tools 0.3.1 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/openpgp-web-stream-tools-LICENSE.txt
+
+  fflate 0.8.3 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/fflate-LICENSE.txt
+
+  @openpgp/tweetnacl 1.0.4-2 (Bestandteil von OpenPGP.js)
+  Lizenz: Unlicense
+  Lizenztext: licenses/openpgp-tweetnacl-LICENSE.txt
+
+  argon2id 1.0.1 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/argon2id-LICENSE.txt
+
+  @openpgp/unbzip2-stream 2.1.0 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/openpgp-unbzip2-stream-LICENSE.txt
+
   pako 1.0.5 (Bestandteil von JSZip)
   Lizenz: MIT
   Lizenztext: licenses/pako-LICENSE.txt
+
+Der noch offene Lizenzpruefpunkt zu LGPL-3.0 Abschnitt 4 ist in der
+NOTICE dokumentiert.
 
 Die vollstaendigen Lizenztexte und die NOTICE sind zusaetzlich in einem
 standardmaessig eingeklappten Abschnitt direkt in PGP-Keygenerator.html

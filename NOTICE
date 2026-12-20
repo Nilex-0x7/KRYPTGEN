@@ -49,11 +49,55 @@ Bibliotheken und Komponenten:
   Quellcode: https://github.com/paulmillr/noble-hashes
   Lizenztext: licenses/noble-hashes-LICENSE.txt
 
+  @openpgp/web-stream-tools 0.3.1 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2018 Proton Technologies A.G.
+  Lizenz: MIT
+  Quellcode: https://github.com/openpgpjs/web-stream-tools
+  Lizenztext: licenses/openpgp-web-stream-tools-LICENSE.txt
+
+  fflate 0.8.3 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2026 Arjun Barrett
+  Lizenz: MIT
+  Quellcode: https://github.com/101arrowz/fflate
+  Lizenztext: licenses/fflate-LICENSE.txt
+
+  @openpgp/tweetnacl 1.0.4-2 (Bestandteil des OpenPGP.js-Bundles)
+  Autoren laut Paketmetadaten: TweetNaCl-js contributors
+  Lizenz: Unlicense
+  Quellcode: https://github.com/openpgpjs/tweetnacl-js
+  Lizenztext: licenses/openpgp-tweetnacl-LICENSE.txt
+
+  argon2id 1.0.1 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2022, Proton AG
+  Copyright (c) 2017, Emil Bay github@tixz.dk
+  (fuer urspruenglichen blake2b-Code von https://github.com/emilbayes/blake2b)
+  Lizenz: MIT
+  Quellcode: https://github.com/openpgpjs/argon2id
+  Lizenztext: licenses/argon2id-LICENSE.txt
+
+  @openpgp/unbzip2-stream 2.1.0 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2017 by Jan Boelsche (jan@lagomorph.de)
+  Based on bzip2.js, Copyright 2011 by antimatter15 (antimatter15@gmail.com)
+  Based on micro-bunzip by Rob Landley (rob@landley.net)
+  Lizenz: MIT
+  Quellcode: https://github.com/openpgpjs/unbzip2-stream
+  Lizenztext: licenses/openpgp-unbzip2-stream-LICENSE.txt
+
   pako 1.0.5 (Bestandteil des JSZip-Bundles)
   Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
   Lizenz: MIT
   Quellcode: https://github.com/nodeca/pako
   Lizenztext: licenses/pako-LICENSE.txt
+
+Offener Lizenzpruefpunkt (LGPL-3.0, Abschnitt 4):
+  Die Lizenztexte allein belegen nicht abschliessend die erfuellten Pflichten
+  bei Weitergabe des kombinierten Programms. Zu pruefen ist insbesondere, ob
+  und in welcher Form Minimal Corresponding Source, Corresponding Application
+  Code sowie die Rekombinierbarkeit mit einer modifizierten OpenPGP.js-Version
+  bereitgestellt werden muessen. Diese rechtliche Pruefung ist derzeit nicht
+  abgeschlossen. Die allgemeinen Quellcode-Links sind nicht als erledigter
+  Nachweis dieser Anforderungen zu verstehen.
+  Referenz: https://www.gnu.org/licenses/lgpl-3.0.txt (Abschnitt 4)
 
 Die Rechte und zwingenden gesetzlichen Befugnisse aus den Lizenzen dieser
 Bibliotheken und Komponenten bleiben von den Bedingungen fuer den eigenen

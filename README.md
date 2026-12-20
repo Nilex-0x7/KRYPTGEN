@@ -79,6 +79,10 @@ Für die eingebetteten Bibliotheken und Komponenten gelten ausschließlich deren
 - **OpenPGP.js v6.3.3**: LGPL-3.0-or-later, [LGPL-Text](licenses/OpenPGP.js-LICENSE.txt) und [zugehöriger GPL-3.0-Text](licenses/GPL-3.0-LICENSE.txt).
 - **JSZip v3.10.2**: duale Lizenz MIT oder GPLv3, hier unter MIT verwendet, [Lizenztext](licenses/JSZip-LICENSE.markdown).
 - **@noble/ciphers 1.3.0**, **@noble/curves 1.9.7** und **@noble/hashes 1.8.0** (Bestandteile von OpenPGP.js): MIT, Lizenztexte unter [noble-ciphers](licenses/noble-ciphers-LICENSE.txt), [noble-curves](licenses/noble-curves-LICENSE.txt) und [noble-hashes](licenses/noble-hashes-LICENSE.txt).
+- **@openpgp/web-stream-tools 0.3.1**, **fflate 0.8.3**, **argon2id 1.0.1** und **@openpgp/unbzip2-stream 2.1.0** (Bestandteile von OpenPGP.js): MIT, Lizenztexte unter [web-stream-tools](licenses/openpgp-web-stream-tools-LICENSE.txt), [fflate](licenses/fflate-LICENSE.txt), [argon2id](licenses/argon2id-LICENSE.txt) und [unbzip2-stream](licenses/openpgp-unbzip2-stream-LICENSE.txt).
+- **@openpgp/tweetnacl 1.0.4-2** (Bestandteil von OpenPGP.js): Unlicense, [Lizenztext](licenses/openpgp-tweetnacl-LICENSE.txt).
 - **pako 1.0.5** (Bestandteil von JSZip): MIT, [Lizenztext](licenses/pako-LICENSE.txt).
+
+**Offener LGPL-Prüfpunkt:** Bei der Weitergabe des kombinierten Programms ist noch zu prüfen, ob und in welcher Form die Anforderungen aus [LGPL-3.0 Abschnitt 4](https://www.gnu.org/licenses/lgpl-3.0.txt) zu Minimal Corresponding Source, Corresponding Application Code und Rekombinierbarkeit mit einer modifizierten OpenPGP.js-Version zu erfüllen sind. Dieser Punkt ist derzeit offen; die allgemeinen Quellcode-Links und die eingebetteten Lizenztexte allein schließen die Prüfung nicht ab.
 
 Die Copyright- und Quellenhinweise stehen in [NOTICE](NOTICE). Die `NOTICE` und die vollständigen Lizenztexte sind zusätzlich in einem standardmäßig eingeklappten Abschnitt direkt in [PGP-Keygenerator.html](PGP-Keygenerator.html) enthalten, damit auch die einzeln weitergegebene HTML-Datei diese Hinweise mitführt. Sichtbar bleiben nur die kompakten Angaben zu JSZip und OpenPGP.js.
