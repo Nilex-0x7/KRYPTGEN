@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/img/favicon.png" alt="PGP-Keygenerator Logo" width="80">
+<img src="assets/img/favicon.png" alt="KRYPTOGEN Logo" width="80">
 
-<h1><strong>KRYPTGEN</strong></h1>
+<h1><strong>KRYPTOGEN</strong></h1>
 
 <p><strong>Deine Schlüssel. Deine Daten. Lokal erzeugt.</strong></p>
 
@@ -38,7 +38,7 @@
 - Widerrufszertifikat wird automatisch mit erzeugt und ist kopierbar, einzeln exportierbar und in der ZIP-Datei enthalten
 
 **Plattformen & Sprachen**
-- Windows, Linux, macOS – die App besteht aus einer HTML-Datei, auf allen Systemen identisch; einfach `PGP-Keygenerator.html` im Browser öffnen
+- Windows, Linux, macOS – die App besteht aus einer HTML-Datei, auf allen Systemen identisch; einfach `KRYPTOGEN.html` im Browser öffnen
 - Benutzeroberfläche auf Deutsch und Englisch
 - Seitenleiste mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0), die Sprachauswahl ist direkt dort erreichbar
 
@@ -65,7 +65,7 @@
 - **Inline-Skripte nur mit Hash-Freigabe:** Sämtliche Skripte (OpenPGP.js, JSZip und der Anwendungscode) sind in der HTML-Datei eingebettet und werden über ihre SHA-256-Hashes in `script-src` freigegeben. Veränderter oder nicht freigegebener Skriptcode wird vom Browser blockiert. Die Hashes prüft und aktualisiert `tools/build.py`.
 - **Keine Netzwerk-APIs im Code:** Weder `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` noch `EventSource` werden verwendet (in HTML und JS geprüft).
 - **Widerrufszertifikat:** Wird bei der Schlüsselerzeugung automatisch mit erstellt und kann kopiert, einzeln gespeichert oder in den ZIP-Export übernommen werden.
-- **Keine Speicherung von Schlüsselmaterial:** Weder `localStorage`, `sessionStorage`, `indexedDB` noch Cookies werden für Schlüssel, Passphrasen oder Formulareingaben verwendet – diese bleiben ausschließlich im Arbeitsspeicher des Browser-Tabs. Lediglich zwei UI-Einstellungen werden gespeichert: die gewählte Sprache und der bereits angezeigte Update-Hinweis (in `localStorage`, mit `sessionStorage` als Fallback, unter `pgp_keygenerator_language` bzw. `pgp_keygenerator_seen_update_notice`).
+- **Keine Speicherung von Schlüsselmaterial:** Weder `localStorage`, `sessionStorage`, `indexedDB` noch Cookies werden für Schlüssel, Passphrasen oder Formulareingaben verwendet – diese bleiben ausschließlich im Arbeitsspeicher des Browser-Tabs. Lediglich zwei UI-Einstellungen werden gespeichert: die gewählte Sprache und der bereits angezeigte Update-Hinweis (in `localStorage`, mit `sessionStorage` als Fallback, unter `kryptogen_language` bzw. `kryptogen_seen_update_notice`).
 - **Keine kryptographisch unsicheren Zufallszahlen:** Kein `Math.random` in App-Code und HTML; die Schlüsselerzeugung läuft über OpenPGP.js v6.3.3 (WebCrypto).
 - **Bibliotheks-Prüfung:** `assets/js/library-check.js` verifiziert beim Start, dass OpenPGP.js und JSZip korrekt geladen wurden und die nötigen Methoden vorhanden sind.
 - **Export nur auf ausdrücklichen Wunsch:** Schlüssel werden ausschließlich auf Klick als Datei (ZIP) exportiert oder in die Zwischenablage kopiert.
@@ -85,4 +85,4 @@ Für die eingebetteten Bibliotheken und Komponenten gelten ausschließlich deren
 
 **Offener LGPL-Prüfpunkt:** Bei der Weitergabe des kombinierten Programms ist noch zu prüfen, ob und in welcher Form die Anforderungen aus [LGPL-3.0 Abschnitt 4](https://www.gnu.org/licenses/lgpl-3.0.txt) zu Minimal Corresponding Source, Corresponding Application Code und Rekombinierbarkeit mit einer modifizierten OpenPGP.js-Version zu erfüllen sind. Dieser Punkt ist derzeit offen; die allgemeinen Quellcode-Links und die eingebetteten Lizenztexte allein schließen die Prüfung nicht ab.
 
-Die Copyright- und Quellenhinweise stehen in [NOTICE](NOTICE). Die `NOTICE` und die vollständigen Lizenztexte sind zusätzlich in einem standardmäßig eingeklappten Abschnitt direkt in [PGP-Keygenerator.html](PGP-Keygenerator.html) enthalten, damit auch die einzeln weitergegebene HTML-Datei diese Hinweise mitführt. Die kompakte Übersicht zu JSZip und OpenPGP.js ist direkt in die Dropdown-Zeile integriert; eine separate Komponentenliste wird nicht doppelt geführt.
+Die Copyright- und Quellenhinweise stehen in [NOTICE](NOTICE). Die `NOTICE` und die vollständigen Lizenztexte sind zusätzlich in einem standardmäßig eingeklappten Abschnitt direkt in [KRYPTOGEN.html](KRYPTOGEN.html) enthalten, damit auch die einzeln weitergegebene HTML-Datei diese Hinweise mitführt. Die kompakte Übersicht zu JSZip und OpenPGP.js ist direkt in die Dropdown-Zeile integriert; eine separate Komponentenliste wird nicht doppelt geführt.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build- und Integritaetspruefung fuer den PGP-Keygenerator.
+"""Build- und Integritaetspruefung fuer KRYPTOGEN.
 
 Aufruf im Repo-Root:  python tools/build.py
 
 1. Prueft die Vendor-Dateien in assets/js/vendor/ gegen vendor-integrity.json.
-2. Prueft die in PGP-Keygenerator.html eingebetteten Bibliotheken (script[data-library]).
+2. Prueft die in KRYPTOGEN.html eingebetteten Bibliotheken (script[data-library]).
 3. Berechnet die CSP-SHA-256-Hashes aller Inline-Skripte neu (inkl. der
    eingebetteten Vendor-Bibliotheken) und ersetzt das komplette CSP-Meta-Tag,
    damit keine Direktiven doppelt entstehen.
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "PGP-Keygenerator.html"
+HTML = ROOT / "KRYPTOGEN.html"
 VENDOR = ROOT / "assets" / "js" / "vendor"
 INTEGRITY = ROOT / "vendor-integrity.json"
 
