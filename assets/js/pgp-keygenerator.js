@@ -241,11 +241,6 @@ function changeLanguage(lang) {
   document.getElementById("openPgpLicenseText").textContent = t.openPgpLicenseText;
   document.getElementById("licenseTextsSummary").textContent =
     t.licenseTextsSummary;
-  document.getElementById("jsZipProjectLink").textContent = t.projectPageLabel;
-  document.getElementById("jsZipSourceLink").textContent = t.sourceCodeLabel;
-  document.getElementById("jsZipLicenseLink").textContent = t.licenseLabel;
-  document.getElementById("openPgpSourceLink").textContent = t.sourceCodeLabel;
-  document.getElementById("openPgpLicenseLink").textContent = t.licenseLabel;
   document.getElementById("copyrightText").textContent = `© ${COPYRIGHT_YEAR}`;
 
   document.getElementById("togglePassword").title = t.toggleVisibilityTitle;

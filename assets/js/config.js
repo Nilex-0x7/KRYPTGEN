@@ -16,8 +16,8 @@
     appVersion: "v1.6.0",
     showUpdateNotice: true,
     libraryLabels: Object.freeze({
-      jszip: "JSZip.js v3.10.2",
-      openpgp: "OpenPGP.js v.6.3.3",
+      jszip: "JSZip v3.10.2",
+      openpgp: "OpenPGP.js v6.3.3",
     }),
     updateNoticeFromVersion: "v1.5.0",
     updateNoticeId: "v1.5.0-to-v1.6.0",
