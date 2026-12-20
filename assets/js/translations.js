@@ -115,10 +115,11 @@
       securityTextLine1:
         "Dieser PGP-Keygenerator arbeitet vollständig lokal in deinem Browser. Schlüsselerzeugung und Verarbeitung erfolgen ausschließlich auf deinem Gerät; eingegebene Daten und erzeugte Schlüssel werden nicht an Server oder externe Dienste übertragen. Alle benötigten Komponenten sind in dieser Datei enthalten, eine Internetverbindung ist nicht erforderlich. Schlüssel und Passphrasen werden nicht gespeichert. Lediglich Oberflächeneinstellungen wie Sprache und Optionen werden lokal in diesem Browser abgelegt. Schlüssel werden nur auf deinen ausdrücklichen Wunsch als Datei exportiert oder in die Zwischenablage kopiert.",
       securityTextLine2:
-        "Die Weitergabe und Wiederveröffentlichung dieses PGP-Keygenerators ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eigene Bestandteile dürfen nicht bearbeitet oder verändert werden; eine Veröffentlichung unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.",
+        "Der eigene Programmcode dieses PGP-Keygenerators darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.",
       openSourceComponentsTitle: "Verwendete Open-Source-Komponenten",
       jsZipLicenseText: "– MIT-Lizenz",
       openPgpLicenseText: "– LGPL-3.0-or-later",
+      licenseTextsSummary: "Lizenz- und Urheberrechtshinweise",
       projectPageLabel: "Projektseite",
       sourceCodeLabel: "Quellcode",
       licenseLabel: "Lizenz",
@@ -226,10 +227,11 @@
       securityTextLine1:
         "This PGP Key Generator works entirely locally in your browser. Key generation and processing take place exclusively on your device; entered data and generated keys are not transmitted to any server or external service. All required components are contained in this file, no internet connection is required. Keys and passphrases are not stored. Only interface settings such as language and options are stored locally in this browser. Keys are only exported as a file or copied to the clipboard when you explicitly request it.",
       securityTextLine2:
-        "Sharing and republishing this PGP Key Generator is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Its own components must not be edited or modified; publication under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.",
+        "The original program code of this PGP Key Generator must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.",
       openSourceComponentsTitle: "Open-source components used",
       jsZipLicenseText: "– MIT License",
       openPgpLicenseText: "– LGPL-3.0-or-later",
+      licenseTextsSummary: "License and copyright notices",
       projectPageLabel: "Project page",
       sourceCodeLabel: "Source code",
       licenseLabel: "License",

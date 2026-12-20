@@ -2,14 +2,16 @@ PGP-Keygenerator v1.6.0
 
 Eigener Programmcode:
   Fuer den eigenen Programmcode (HTML/CSS/JS dieser Anwendung) gilt die
-  LICENSE-Datei dieses Repos: Weitergabe und Wiederveroeffentlichung nur in
+  LICENSE-Datei dieses Repos: Der eigene Programmcode darf nicht bearbeitet
+  oder veraendert werden. Weitergabe und Wiederveroeffentlichung sind nur in
   unveraenderter Form unter Beibehaltung der urspruenglichen Bezeichnung
-  sowie aller Urheberrechts- und Lizenzhinweise, keine Bearbeitung eigener
-  Bestandteile, keine Veroeffentlichung unter einem anderen Namen.
+  sowie aller Urheberrechts- und Lizenzhinweise gestattet. Eine Veroeffentlichung
+  veraenderter Fassungen oder unter einem anderen Namen ist nicht gestattet.
   Aufgrund dieser Einschraenkungen ist der Keygenerator nicht als Open
   Source im Sinne der OSI-Definition einzustufen.
 
-Dieses Programm enthaelt ausserdem die eingebetteten Bibliotheken:
+Dieses Programm enthaelt ausserdem die folgenden eingebetteten
+Bibliotheken und Komponenten:
 
   OpenPGP.js v6.3.3
   Copyright (c) die Autoren von OpenPGP.js
@@ -17,13 +19,45 @@ Dieses Programm enthaelt ausserdem die eingebetteten Bibliotheken:
   Website: https://openpgpjs.org/
   Quellcode: https://github.com/openpgpjs/openpgpjs
   Lizenztext: licenses/OpenPGP.js-LICENSE.txt
+  Zugehoeriger GPL-Text: licenses/GPL-3.0-LICENSE.txt
 
   JSZip v3.10.2
-  Copyright (c) die Autoren von JSZip
+  Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger,
+  António Afonso
   Lizenz: duale Lizenz MIT oder GPLv3, hier unter MIT verwendet
   Website: https://stuk.github.io/jszip/
   Quellcode: https://github.com/Stuk/jszip
   Lizenztext: licenses/JSZip-LICENSE.markdown
 
+  @noble/ciphers 1.3.0 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2023 Paul Miller (Hinweis im eingebetteten Bundle)
+  Copyright (c) 2022 Paul Miller (https://paulmillr.com)
+  Copyright (c) 2016 Thomas Pornin <pornin@bolet.org>
+  Lizenz: MIT
+  Quellcode: https://github.com/paulmillr/noble-ciphers
+  Lizenztext: licenses/noble-ciphers-LICENSE.txt
+
+  @noble/curves 1.9.7 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2022 Paul Miller (https://paulmillr.com)
+  Lizenz: MIT
+  Quellcode: https://github.com/paulmillr/noble-curves
+  Lizenztext: licenses/noble-curves-LICENSE.txt
+
+  @noble/hashes 1.8.0 (Bestandteil des OpenPGP.js-Bundles)
+  Copyright (c) 2022 Paul Miller (https://paulmillr.com)
+  Lizenz: MIT
+  Quellcode: https://github.com/paulmillr/noble-hashes
+  Lizenztext: licenses/noble-hashes-LICENSE.txt
+
+  pako 1.0.5 (Bestandteil des JSZip-Bundles)
+  Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+  Lizenz: MIT
+  Quellcode: https://github.com/nodeca/pako
+  Lizenztext: licenses/pako-LICENSE.txt
+
 Die Rechte und zwingenden gesetzlichen Befugnisse aus den Lizenzen dieser
-Bibliotheken bleiben von den Bedingungen fuer den eigenen Code unberuehrt.
+Bibliotheken und Komponenten bleiben von den Bedingungen fuer den eigenen
+Code unberuehrt. Diese NOTICE und die vollstaendigen Lizenztexte sind
+zusaetzlich in einem standardmaessig eingeklappten Abschnitt direkt in
+PGP-Keygenerator.html enthalten, damit auch die einzeln weitergegebene
+HTML-Datei die Hinweise enthaelt.

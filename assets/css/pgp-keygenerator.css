@@ -1043,6 +1043,61 @@ button:disabled {
   border-radius: 3px;
 }
 
+.license-text-details {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.license-text-details summary {
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.license-text-details summary:focus-visible {
+  outline: 2px solid rgba(22, 163, 106, 0.28);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.license-text-content {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.license-text-content section {
+  min-width: 0;
+}
+
+.license-text-content h4 {
+  margin: 0 0 6px;
+  color: #24242a;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.license-text-content pre {
+  max-height: 280px;
+  margin: 0;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 641px) {
   .open-source-components {
     display: grid;

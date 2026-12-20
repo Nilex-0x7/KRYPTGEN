@@ -2,25 +2,44 @@ PGP-Keygenerator v1.6.0
 Lizenz fuer den eigenen Programmcode (HTML/CSS/JS dieser Anwendung)
 
 Es gilt der folgende Lizenztext. Er betrifft den eigenen Code dieses
-Projekts, nicht die eingebundenen Bibliotheken (siehe unten).
+Projekts, nicht die eingebundenen Bibliotheken und Komponenten (siehe unten).
 
 Deutsch:
 
-Die Weitergabe und Wiederveröffentlichung dieses PGP-Keygenerators ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eigene Bestandteile dürfen nicht bearbeitet oder verändert werden; eine Veröffentlichung unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.
+Der eigene Programmcode dieses PGP-Keygenerators darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.
 
 English:
 
-Sharing and republishing this PGP Key Generator is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Its own components must not be edited or modified; publication under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.
+The original program code of this PGP Key Generator must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.
 
-Eingebundene Bibliotheken (von dieser Lizenz ausgenommen, es gelten deren
-eigene Lizenzbedingungen):
+Eingebundene Bibliotheken und Komponenten (von dieser Lizenz ausgenommen,
+es gelten deren eigene Lizenzbedingungen):
 
   OpenPGP.js v6.3.3
   Lizenz: GNU LGPL v3.0 or later
   Lizenztext: licenses/OpenPGP.js-LICENSE.txt
+  Zugehoeriger GPL-Text: licenses/GPL-3.0-LICENSE.txt
 
   JSZip v3.10.2
-  Lizenz: duale Lizenz MIT oder GPLv3
+  Lizenz: duale Lizenz MIT oder GPLv3, hier unter MIT verwendet
   Lizenztext: licenses/JSZip-LICENSE.markdown
 
-Weitere Hinweise siehe NOTICE.
+  @noble/ciphers 1.3.0 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/noble-ciphers-LICENSE.txt
+
+  @noble/curves 1.9.7 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/noble-curves-LICENSE.txt
+
+  @noble/hashes 1.8.0 (Bestandteil von OpenPGP.js)
+  Lizenz: MIT
+  Lizenztext: licenses/noble-hashes-LICENSE.txt
+
+  pako 1.0.5 (Bestandteil von JSZip)
+  Lizenz: MIT
+  Lizenztext: licenses/pako-LICENSE.txt
+
+Die vollstaendigen Lizenztexte und die NOTICE sind zusaetzlich in einem
+standardmaessig eingeklappten Abschnitt direkt in PGP-Keygenerator.html
+enthalten.

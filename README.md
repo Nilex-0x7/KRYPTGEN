@@ -72,6 +72,13 @@
 
 ## Lizenz
 
-Der **eigene Programmcode** dieses Projekts unterliegt den Bedingungen in [LICENSE](LICENSE): Die Weitergabe und Wiederveröffentlichung ist nur in **unveränderter Form** gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eigene Bestandteile dürfen nicht bearbeitet oder verändert werden; eine Veröffentlichung unter einem anderen Namen ist nicht gestattet. Aufgrund dieser Einschränkungen ist der Keygenerator **nicht als Open Source im Sinne der OSI-Definition** eingestuft, der Quellcode ist öffentlich einsehbar (source available).
+Der **eigene Programmcode** dieses Projekts unterliegt den Bedingungen in [LICENSE](LICENSE): Er darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in **unveränderter Form** gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Aufgrund dieser Einschränkungen ist der Keygenerator **nicht als Open Source im Sinne der OSI-Definition** eingestuft, der Quellcode ist öffentlich einsehbar (source available).
 
-Eingebettete Bibliotheken, deren Rechte unberührt bleiben: **OpenPGP.js v6.3.3** (LGPL-3.0-or-later, Lizenztext unter [licenses/OpenPGP.js-LICENSE.txt](licenses/OpenPGP.js-LICENSE.txt)) und **JSZip v3.10.2** (duale Lizenz MIT oder GPLv3, hier unter MIT verwendet, Lizenztext unter [licenses/JSZip-LICENSE.markdown](licenses/JSZip-LICENSE.markdown)). Details siehe [NOTICE](NOTICE), [openpgpjs.org](https://openpgpjs.org/) und [github.com/Stuk/jszip](https://github.com/Stuk/jszip).
+Für die eingebetteten Bibliotheken und Komponenten gelten ausschließlich deren jeweilige Lizenzbedingungen. Deren Rechte und zwingende gesetzliche Befugnisse bleiben von den Bedingungen für den eigenen Code unberührt:
+
+- **OpenPGP.js v6.3.3**: LGPL-3.0-or-later, [LGPL-Text](licenses/OpenPGP.js-LICENSE.txt) und [zugehöriger GPL-3.0-Text](licenses/GPL-3.0-LICENSE.txt).
+- **JSZip v3.10.2**: duale Lizenz MIT oder GPLv3, hier unter MIT verwendet, [Lizenztext](licenses/JSZip-LICENSE.markdown).
+- **@noble/ciphers 1.3.0**, **@noble/curves 1.9.7** und **@noble/hashes 1.8.0** (Bestandteile von OpenPGP.js): MIT, Lizenztexte unter [noble-ciphers](licenses/noble-ciphers-LICENSE.txt), [noble-curves](licenses/noble-curves-LICENSE.txt) und [noble-hashes](licenses/noble-hashes-LICENSE.txt).
+- **pako 1.0.5** (Bestandteil von JSZip): MIT, [Lizenztext](licenses/pako-LICENSE.txt).
+
+Die Copyright- und Quellenhinweise stehen in [NOTICE](NOTICE). Die `NOTICE` und die vollständigen Lizenztexte sind zusätzlich in einem standardmäßig eingeklappten Abschnitt direkt in [PGP-Keygenerator.html](PGP-Keygenerator.html) enthalten, damit auch die einzeln weitergegebene HTML-Datei diese Hinweise mitführt. Sichtbar bleiben nur die kompakten Angaben zu JSZip und OpenPGP.js.

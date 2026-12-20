@@ -239,6 +239,8 @@ function changeLanguage(lang) {
     t.openSourceComponentsTitle;
   document.getElementById("jsZipLicenseText").textContent = t.jsZipLicenseText;
   document.getElementById("openPgpLicenseText").textContent = t.openPgpLicenseText;
+  document.getElementById("licenseTextsSummary").textContent =
+    t.licenseTextsSummary;
   document.getElementById("jsZipProjectLink").textContent = t.projectPageLabel;
   document.getElementById("jsZipSourceLink").textContent = t.sourceCodeLabel;
   document.getElementById("jsZipLicenseLink").textContent = t.licenseLabel;
