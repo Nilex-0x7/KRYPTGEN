@@ -4,9 +4,9 @@
 
 <h1><strong>PGP-Keygenerator</strong></h1>
 
-<p><strong>Deine Schlüssel. Deine Daten. Niemand sonst.</strong></p>
+<p><strong>Deine Schlüssel. Deine Daten. Lokal erzeugt.</strong></p>
 
-<p>Ein Krypto-Tool zum Erstellen von PGP-Schlüsselpaaren (OpenPGP) direkt in deinem Browser. Vollständig lokal, ohne Server, ohne Cloud und ohne externe Dienste. Die Benutzeroberfläche ist in Deutsch und Englisch verfügbar.</p>
+<p>Ein Werkzeug zum Erzeugen von PGP-Schlüsselpaaren (OpenPGP) direkt in deinem Browser. Vollständig lokal, ohne Server, ohne Cloud und ohne externe Dienste. Die Benutzeroberfläche ist in Deutsch und Englisch verfügbar.</p>
 
 <img src="assets/img/1.png" alt="Produktbild 1" width="500">
 
