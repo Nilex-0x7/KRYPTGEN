@@ -4,11 +4,12 @@
 Aufruf im Repo-Root:  python tools/build.py
 
 1. Prueft die Vendor-Dateien in assets/js/vendor/ gegen vendor-integrity.json.
-2. Prueft die in KRYPTGEN.html eingebetteten Bibliotheken (script[data-library]).
-3. Berechnet die CSP-SHA-256-Hashes aller Inline-Skripte neu (inkl. der
+2. Prueft die in vendor-integrity.json referenzierten Lizenzdateien.
+3. Prueft die in KRYPTGEN.html eingebetteten Bibliotheken (script[data-library]).
+4. Berechnet die CSP-SHA-256-Hashes aller Inline-Skripte neu (inkl. der
    eingebetteten Vendor-Bibliotheken) und ersetzt das komplette CSP-Meta-Tag,
    damit keine Direktiven doppelt entstehen.
-4. Bricht bei Abweichung mit Fehler ab (exit 1).
+5. Bricht bei Abweichung mit Fehler ab (exit 1).
 """
 import base64
 import hashlib
@@ -46,6 +47,17 @@ def main() -> int:
         digest = sha256(path.read_text(encoding="utf-8"))
         if digest != pinned[name]["sha256"]:
             errors.append(f"Vendor-Hash mismatch: {name} - erwartet {pinned[name]['sha256']}, ist {digest}")
+
+    for component in integrity.get("bundledComponents", []):
+        license_paths = [
+            component.get("licenseText"),
+            *component.get("additionalLicenseTexts", []),
+        ]
+        for license_path in filter(None, license_paths):
+            if not (ROOT / license_path).is_file():
+                errors.append(
+                    f"Lizenzdatei fehlt: {component['name']} - {license_path}"
+                )
 
     html = HTML.read_text(encoding="utf-8")
     blocks = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.DOTALL)

@@ -83,11 +83,36 @@ Bibliotheken und Komponenten:
   Quellcode: https://github.com/openpgpjs/unbzip2-stream
   Lizenztext: licenses/openpgp-unbzip2-stream-LICENSE.txt
 
-  pako 1.0.5 (Bestandteil des JSZip-Bundles)
-  Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+  lie 3.3.0 (Bestandteil des JSZip-Bundles)
+  Copyright (c) 2014-2018 Calvin Metcalf, Jordan Harband
   Lizenz: MIT
+  Quellcode: https://github.com/calvinmetcalf/lie
+  Lizenztext: licenses/lie-LICENSE.txt
+
+  immediate 3.0.6 (Bestandteil des JSZip-Bundles, Abhaengigkeit von lie)
+  Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, Domenic Denicola,
+  Brian Cavalier
+  Lizenz: MIT
+  Quellcode: https://github.com/calvinmetcalf/immediate
+  Lizenztext: licenses/immediate-LICENSE.txt
+
+  setimmediate 1.0.5 (Bestandteil des JSZip-Bundles)
+  Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, and Domenic Denicola
+  Lizenz: MIT
+  Quellcode: https://github.com/YuzuJS/setImmediate
+  Lizenztext: licenses/setimmediate-LICENSE.txt
+
+  pako 1.0.5 (Bestandteil des JSZip-Bundles)
+  Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn (MIT)
+  Copyright (C) 1995-2013 Jean-loup Gailly and Mark Adler (Zlib)
+  Copyright (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin (Zlib)
+  Lizenz: MIT AND Zlib
   Quellcode: https://github.com/nodeca/pako
   Lizenztext: licenses/pako-LICENSE.txt
+  Zusaetzlicher Zlib-Lizenztext: licenses/pako-ZLIB-LICENSE.txt
+  Hinweis: Der eingebettete pako-Code ist minifiziert. Die urspruenglichen
+  Lizenzkommentare wurden dabei entfernt und werden in dieser NOTICE sowie
+  in KRYPTGEN.html ausdruecklich mitgefuehrt.
 
 Offener Lizenzpruefpunkt (LGPL-3.0, Abschnitt 4):
   Die Lizenztexte allein belegen nicht abschliessend die erfuellten Pflichten

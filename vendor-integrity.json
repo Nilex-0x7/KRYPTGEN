@@ -68,11 +68,35 @@
       "licenseText": "licenses/openpgp-unbzip2-stream-LICENSE.txt"
     },
     {
-      "name": "pako",
+      "name": "lie",
+      "version": "3.3.0",
+      "license": "MIT",
+      "includedIn": "JSZip 3.10.2",
+      "licenseText": "licenses/lie-LICENSE.txt"
+    },
+    {
+      "name": "immediate",
+      "version": "3.0.6",
+      "license": "MIT",
+      "includedIn": "JSZip 3.10.2",
+      "licenseText": "licenses/immediate-LICENSE.txt"
+    },
+    {
+      "name": "setimmediate",
       "version": "1.0.5",
       "license": "MIT",
       "includedIn": "JSZip 3.10.2",
-      "licenseText": "licenses/pako-LICENSE.txt"
+      "licenseText": "licenses/setimmediate-LICENSE.txt"
+    },
+    {
+      "name": "pako",
+      "version": "1.0.5",
+      "license": "MIT AND Zlib",
+      "includedIn": "JSZip 3.10.2",
+      "licenseText": "licenses/pako-LICENSE.txt",
+      "additionalLicenseTexts": [
+        "licenses/pako-ZLIB-LICENSE.txt"
+      ]
     }
   ]
 }

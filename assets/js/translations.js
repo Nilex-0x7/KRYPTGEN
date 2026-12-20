@@ -117,9 +117,9 @@
       securityTextLine2:
         "Der eigene Programmcode von KRYPTGEN darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in unveränderter Form gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Die eingebundenen Open-Source-Komponenten unterliegen ihren jeweiligen Lizenzbedingungen; deren Rechte und zwingende gesetzliche Befugnisse bleiben unberührt. Aufgrund dieser Einschränkungen ist dieser Keygenerator nicht als Open Source im Sinne der OSI-Definition einzustufen.",
       openSourceComponentsTitle: "Open-Source-Komponenten sowie Lizenz- und Urheberrechtshinweise",
-      jsZipLicenseText: " (MIT)",
-      openPgpLicenseText: " (LGPL-3.0-or-later)",
-      licenseTextsSummary: "und weitere eingebettete Komponenten: Lizenz- und Urheberrechtshinweise",
+      jsZipLicenseText: "MIT",
+      openPgpLicenseText: "LGPL-3.0-or-later",
+      licenseTextsSummary: "Weitere eingebettete Komponenten",
       copiedMessage: "Fingerprint kopiert",
       copiedMessageLongKeyId: "Long Key ID kopiert",
       lengthWarning:
@@ -226,9 +226,9 @@
       securityTextLine2:
         "The original program code of KRYPTGEN must not be edited or modified. Sharing and republishing is permitted only in unmodified form, provided the original name and all copyright and license notices are retained. Publication of modified versions or under a different name is not permitted. The included open-source components remain subject to their respective licenses; the rights granted by those licenses and any mandatory statutory rights remain unaffected. Due to these restrictions, this key generator is not to be classified as open source within the meaning of the OSI definition.",
       openSourceComponentsTitle: "Open-source components and license/copyright notices",
-      jsZipLicenseText: " (MIT)",
-      openPgpLicenseText: " (LGPL-3.0-or-later)",
-      licenseTextsSummary: "and other bundled components: license and copyright notices",
+      jsZipLicenseText: "MIT",
+      openPgpLicenseText: "LGPL-3.0-or-later",
+      licenseTextsSummary: "Other bundled components",
       copiedMessage: "Fingerprint copied",
       copiedMessageLongKeyId: "Long Key ID copied",
       lengthWarning:
