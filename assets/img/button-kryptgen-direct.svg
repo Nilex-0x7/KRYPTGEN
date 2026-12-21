@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="36" viewBox="0 0 200 36" role="img" aria-labelledby="title desc">
   <title id="title">KRYPTGEN direkt öffnen</title>
-  <desc id="desc">Kompakter grüner Button mit einem diagonalen Pfeil</desc>
+  <desc id="desc">Kompakter grüner Button mit einem Pfeil nach rechts</desc>
   <rect width="200" height="36" rx="8" fill="#16A36A"/>
-  <g transform="translate(9 10)" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M2 14 14 2M5 2h9v9"/>
+  <g transform="translate(9 10)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 8h11M9 4l4 4-4 4"/>
   </g>
   <text x="34" y="23" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600">KRYPTGEN direkt öffnen</text>
 </svg>
