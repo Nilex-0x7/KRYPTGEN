@@ -9,8 +9,8 @@
 <p>Ein Werkzeug zum Erzeugen von PGP-Schlüsselpaaren (OpenPGP) direkt in deinem Browser. Vollständig lokal, ohne Server, ohne Cloud und ohne externe Dienste. Die Benutzeroberfläche ist in Deutsch und Englisch verfügbar.</p>
 
 <p>
-  <a href="https://nilex-0x7.github.io/KRYPTGEN/KRYPTGEN.html"><img src="assets/img/button-kryptgen-direct.svg" alt="KRYPTGEN direkt öffnen" width="200" height="36"></a>
-  <a href="https://github.com/Nilex-0x7/KRYPTGEN/releases"><img src="assets/img/button-releases-downloads.svg" alt="Releases und Downloads" width="200" height="36"></a>
+  <a href="https://nilex-0x7.github.io/KRYPTGEN/KRYPTGEN.html"><img src="assets/img/button-kryptgen-direct.svg?v=3a01d2d" alt="KRYPTGEN direkt öffnen" width="200" height="36"></a>
+  <a href="https://github.com/Nilex-0x7/KRYPTGEN/releases"><img src="assets/img/button-releases-downloads.svg?v=3b2f6ec" alt="Releases und Downloads" width="200" height="36"></a>
 </p>
 
 <img src="assets/img/1.png" alt="Produktbild 1" width="500">
