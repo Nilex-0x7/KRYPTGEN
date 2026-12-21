@@ -43,7 +43,7 @@
 - Widerrufszertifikat wird automatisch mit erzeugt und ist kopierbar, einzeln exportierbar und in der ZIP-Datei enthalten
 
 **Plattformen & Sprachen**
-- Windows, Linux und macOS mit einem aktuellen Browser und Web-Crypto-Unterstützung; `KRYPTGEN.html` herunterladen und lokal im Browser öffnen
+- Windows, Linux, macOS und Mobil mit einem aktuellen Browser und Web-Crypto-Unterstützung; `KRYPTGEN.html` herunterladen und lokal im Browser öffnen
 - Benutzeroberfläche auf Deutsch und Englisch
 - Einstellungspanel im Header mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0)
 
