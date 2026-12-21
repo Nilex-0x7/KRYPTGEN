@@ -54,15 +54,16 @@
 
 ## Wofür nutzbar?
 
-- **E-Mail-Verschlüsselung** – z. B. mit Thunderbird, Outlook (GpgOL) oder Apple Mail; Nachrichten und Anhänge werden Ende-zu-Ende verschlüsselt (OpenPGP/MIME).
-- **Verschlüsselter Posteingang beim Anbieter** – E-Mail-Provider wie Posteo oder mailbox.org verschlüsseln den Posteingang auf dem Server mit deinem öffentlichen PGP-Schlüssel; nur du kannst die Mails mit dem privaten Schlüssel lesen.
-- **Dateiverschlüsselung** – einzelne Dateien oder ganze Ordner lokal verschlüsseln, z. B. mit Gpg4win, Kleopatra oder gpg -c/-e.
-- **Signieren von Software & Releases** – Open-Source-Projekte signieren Releases und Git-Tags (git tag -s), damit Nutzer die Urheberschaft prüfen und Manipulation ausschließen können.
-- **Signierte Git-Commits** – Commits kryptografisch signieren (git commit -S), um die Urheberschaft zu belegen.
-- **Authentifizierung bei SSH** – über gpg-agent kann der private Schlüssel für SSH-Logins genutzt werden (üblich ist dafür meist ein eigener SSH-Schlüssel via ssh-keygen).
-- **Verschlüsselte Backups & Cloud-Speicher** – Backups vor dem Upload verschlüsseln, sodass nur der Schlüsselinhaber sie lesen kann.
-- **Passwort-Manager & Secrets** – z. B. pass (password-store) verschlüsselt Zugangsdaten mit PGP.
-- **Messenger & Chat** – einige Clients (z. B. Delta Chat) nutzen OpenPGP für verschlüsselte Kommunikation.
+- **E-Mail-Verschlüsselung und -Signatur** – Nachrichten und Anhänge mit einem kompatiblen Client verschlüsseln und signieren, beispielsweise mit Thunderbird. Outlook und Apple Mail benötigen zusätzliche OpenPGP-Komponenten.
+- **Verschlüsselter Posteingang** – Posteo oder mailbox.org können neue eingehende E-Mails serverseitig mit deinem öffentlichen Schlüssel verschlüsseln. Das ersetzt keine Ende-zu-Ende-Verschlüsselung; zum Entschlüsseln benötigst du den passenden privaten Schlüssel.
+- **Releases und Git** – Dateien, Tags und Commits signieren, beispielsweise mit `git tag -s` und `git commit -S`. Die Signatur allein beweist nicht die reale Identität; dafür muss der Fingerprint verlässlich zugeordnet werden.
+- **Dateien und Backups** – Dateien mit dem öffentlichen Schlüssel verschlüsseln, beispielsweise mit `gpg -e -r <KEY-ID>`. Ordner vorher archivieren und Backups vor dem Cloud-Upload verschlüsseln. `gpg -c` verwendet nur eine Passphrase, nicht das Schlüsselpaar.
+- **Passwort-Manager** – `pass` mit dem in GnuPG importierten Schlüssel verwenden, sofern das gewählte Profil unterstützt wird.
+- **Dokumente signieren** – PDF-, Office- oder Textdateien mit einer abgetrennten Signatur versehen, beispielsweise mit `gpg --detach-sign`, damit Empfänger nachträgliche Änderungen erkennen können.
+- **Mehrere Empfänger** – Dateien gleichzeitig für mehrere öffentliche Schlüssel verschlüsseln, sodass jede berechtigte Person mit ihrem eigenen privaten Schlüssel entschlüsseln kann.
+- **Schlüssel zertifizieren** – Nach verlässlicher Prüfung von Fingerprint und Identität andere OpenPGP-Schlüssel signieren und so zum Web of Trust beitragen.
+- **SSH mit Zusatzkonfiguration** – SSH-Logins erst nach dem Hinzufügen eines passenden Authentication-Subkeys und der Konfiguration von `gpg-agent`, nicht mit der unveränderten Standardstruktur.
+- **Kompatibilität** – Die Nutzbarkeit hängt vom gewählten Schlüsselprofil und der Zielanwendung ab; vor produktiver Nutzung Import und Funktionen in der konkreten Software testen.
 
 ## Sicherheit
 
