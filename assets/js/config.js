@@ -20,7 +20,7 @@
       openpgp: "OpenPGP.js v6.3.3",
     }),
     updateNoticeFromVersion: "v1.5.0",
-    updateNoticeId: "v1.5.0-to-v1.6.0",
+    updateNoticeId: "v1.6.0-header-settings-panel",
     updateNoticeStorageKey: "kryptgen_seen_update_notice",
     copyrightYear: 2026,
     keyProfiles,

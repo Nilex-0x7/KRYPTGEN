@@ -40,7 +40,7 @@
 **Plattformen & Sprachen**
 - Windows, Linux, macOS – die App besteht aus einer HTML-Datei, auf allen Systemen identisch; einfach `KRYPTGEN.html` im Browser öffnen
 - Benutzeroberfläche auf Deutsch und Englisch
-- Seitenleiste mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0), die Sprachauswahl ist direkt dort erreichbar
+- Einstellungspanel im Header mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0)
 
 **Datenschutz & Technik**
 - 100 % lokal im Browser, keine Server-Kommunikation (per CSP erzwungen)

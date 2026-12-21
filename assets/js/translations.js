@@ -12,8 +12,7 @@
     de: {
       badge: "Update-Hinweis",
       items: [
-        "Neu: Seitenleiste integriert",
-        "Neu: **Sprachauswahl**, **Einstellungen** und **Über** in der Seitenleiste erreichbar",
+        "Neu: **Einstellungspanel** mit **Sprachauswahl**, **Einstellungen** und **Infobereich** im Header der App integriert",
       ],
       thanks: "Danke, dass du KRYPTGEN verwendest!",
       button: "Verstanden",
@@ -21,8 +20,7 @@
     en: {
       badge: "Update notice",
       items: [
-        "New: Sidebar integrated",
-        "New: **Language selection**, **settings** and **about** now accessible in the sidebar",
+        "New: **Settings panel** with **language selection**, **settings** and **app information** integrated into the app header",
       ],
       thanks: "Thank you for using KRYPTGEN!",
       button: "Got it",
