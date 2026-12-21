@@ -24,12 +24,12 @@
 - RSA - 8192 Bit
 - ECC - NIST P-384
 - ECC - NIST P-521
-- ECC - Curve25519
 - ECC - Brainpool P256r1
 - ECC - Brainpool P384r1
 - ECC - Brainpool P512r1
+- ECC - Ed25519/Curve25519
 
-**Ausblick:** Post-Quanten-Kryptografie (PQC) wird mit kommenden OpenPGP-Standards (crypto-refresh) unterstützt, sobald OpenPGP.js entsprechende Algorithmen stabil bereitstellt.
+**Ausblick:** Post-Quanten-Kryptografie (PQC) ist mit [RFC 9980](https://www.rfc-editor.org/info/rfc9980/) als Erweiterung zu [RFC 9580](https://www.rfc-editor.org/info/rfc9580/) standardisiert, in der eingebetteten OpenPGP.js v6.3.3 jedoch noch nicht enthalten. Eine Unterstützung in KRYPTGEN kann ergänzt werden, sobald OpenPGP.js die benötigten Algorithmen in einer stabilen Version bereitstellt.
 
 **Passwort & Gültigkeit**
 - Passwortlänge: mindestens 16 Zeichen
@@ -38,18 +38,18 @@
 **Export & Bedienung**
 - Kopieren in die Zwischenablage mit einem Klick
 - Anzeige von Fingerprint und Long Key ID
-- Sicheres Zurücksetzen aller Eingabefelder
+- Zurücksetzen der Eingabe- und Ergebnisfelder der Schlüsselerzeugung mit Best-Effort-Überschreiben sensibler Inhalte
 - Öffentlicher und privater Schlüssel als ZIP-Datei oder einzeln exportierbar
 - Widerrufszertifikat wird automatisch mit erzeugt und ist kopierbar, einzeln exportierbar und in der ZIP-Datei enthalten
 
 **Plattformen & Sprachen**
-- Windows, Linux, macOS – die App besteht aus einer HTML-Datei, auf allen Systemen identisch; einfach `KRYPTGEN.html` im Browser öffnen
+- Windows, Linux und macOS mit einem aktuellen Browser und Web-Crypto-Unterstützung; `KRYPTGEN.html` herunterladen und lokal im Browser öffnen
 - Benutzeroberfläche auf Deutsch und Englisch
 - Einstellungspanel im Header mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0)
 
 **Datenschutz & Technik**
-- 100 % lokal im Browser, keine Server-Kommunikation (per CSP erzwungen)
-- Funktioniert komplett offline nach dem Download
+- Lokale Schlüsselerzeugung und lokale Exporte; `connect-src 'none'` blockiert skriptgesteuerte Netzwerk-APIs wie Fetch, XMLHttpRequest, WebSocket, EventSource und sendBeacon
+- Als einzelne HTML-Datei nach dem Download in einem aktuellen Browser offline nutzbar
 - Als einzelne HTML-Datei nutzbar, OpenPGP.js v6.3.3 und JSZip v3.10.2 eingebettet
 
 ## Wofür nutzbar?
@@ -66,11 +66,11 @@
 
 ## Sicherheit
 
-- **Content-Security-Policy (CSP):** `default-src 'none'`, `connect-src 'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` sowie `script-src` ausschließlich mit SHA-256-Hashes – die App kann keine Netzwerkverbindungen aufbauen, keine externen Skripte laden und keine Formulare absenden.
+- **Content-Security-Policy (CSP):** `default-src 'none'`, `connect-src 'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` sowie `script-src` ausschließlich mit SHA-256-Hashes. `connect-src 'none'` blockiert skriptgesteuerte Netzwerk-APIs, das hash-basierte `script-src` nicht freigegebene Skripte und `form-action 'none'` das Absenden von Formularen.
 - **Inline-Skripte nur mit Hash-Freigabe:** Sämtliche Skripte (OpenPGP.js, JSZip und der Anwendungscode) sind in der HTML-Datei eingebettet und werden über ihre SHA-256-Hashes in `script-src` freigegeben. Veränderter oder nicht freigegebener Skriptcode wird vom Browser blockiert. Die Hashes prüft und aktualisiert `tools/build.py`.
 - **Keine Netzwerk-APIs im Code:** Weder `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` noch `EventSource` werden verwendet (in HTML und JS geprüft).
 - **Widerrufszertifikat:** Wird bei der Schlüsselerzeugung automatisch mit erstellt und kann kopiert, einzeln gespeichert oder in den ZIP-Export übernommen werden.
-- **Keine Speicherung von Schlüsselmaterial:** Weder `localStorage`, `sessionStorage`, `indexedDB` noch Cookies werden für Schlüssel, Passphrasen oder Formulareingaben verwendet – diese bleiben ausschließlich im Arbeitsspeicher des Browser-Tabs. Lediglich zwei UI-Einstellungen werden gespeichert: die gewählte Sprache und der bereits angezeigte Update-Hinweis (in `localStorage`, mit `sessionStorage` als Fallback, unter `kryptgen_language` bzw. `kryptgen_seen_update_notice`).
+- **Keine persistente Speicherung von Schlüsselmaterial durch KRYPTGEN:** Weder `localStorage`, `sessionStorage`, `indexedDB` noch Cookies werden von KRYPTGEN für Schlüssel, Passphrasen oder Formulareingaben beschrieben. Diese Daten verbleiben während der Nutzung im Arbeitsspeicher des Browser-Tabs. Die gewählte Sprache (`kryptgen_language`) und der bereits angezeigte Update-Hinweis (`kryptgen_seen_update_notice`) werden in `localStorage` mit `sessionStorage` als Fallback gespeichert. Die Option zum automatischen Leeren der Passphrase (`kryptgen_clear_passphrase`) wird in `localStorage` gespeichert.
 - **Keine kryptographisch unsicheren Zufallszahlen:** Kein `Math.random` in App-Code und HTML; die Schlüsselerzeugung läuft über OpenPGP.js v6.3.3 (WebCrypto).
 - **Bibliotheks-Prüfung:** `assets/js/library-check.js` verifiziert beim Start, dass OpenPGP.js und JSZip korrekt geladen wurden und die nötigen Methoden vorhanden sind.
 - **Export nur auf ausdrücklichen Wunsch:** Schlüssel werden ausschließlich auf Klick als Datei (ZIP) exportiert oder in die Zwischenablage kopiert.

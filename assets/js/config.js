@@ -4,12 +4,12 @@
   const keyProfiles = Object.freeze({
     "4096": Object.freeze({ type: "rsa", rsaBits: 4096 }),
     "8192": Object.freeze({ type: "rsa", rsaBits: 8192 }),
-    "ecc-curve25519": Object.freeze({ type: "ecc", curve: "curve25519" }),
     "ecc-nistP384": Object.freeze({ type: "ecc", curve: "nistP384" }),
     "ecc-nistP521": Object.freeze({ type: "ecc", curve: "nistP521" }),
     "ecc-brainpoolP256r1": Object.freeze({ type: "ecc", curve: "brainpoolP256r1" }),
     "ecc-brainpoolP384r1": Object.freeze({ type: "ecc", curve: "brainpoolP384r1" }),
     "ecc-brainpoolP512r1": Object.freeze({ type: "ecc", curve: "brainpoolP512r1" }),
+    "ecc-curve25519": Object.freeze({ type: "ecc", curve: "curve25519" }),
   });
 
   window.KRYPTGENConfig = Object.freeze({

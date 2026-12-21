@@ -47,7 +47,7 @@
       languageTitle: "Sprache",
       languageNote: "Wähle hier deine gewünschte Sprache aus. Derzeit sind nur Deutsch und Englisch verfügbar.",
       aboutTitle: "Über",
-      aboutText: "KRYPTGEN – erzeugt OpenPGP-Schlüsselpaare vollständig lokal im Browser. Eine einzelne HTML-Datei, offline nutzbar, ohne Server, ohne Speicherung. Alle Daten bleiben lokal in dieser Datei. Es gibt keine Server-Kommunikation und keine Speicherung.",
+      aboutText: "KRYPTGEN erzeugt OpenPGP-Schlüsselpaare lokal in deinem Browser. Die einzelne HTML-Datei ist nach dem Download offline nutzbar. Schlüsselerzeugung und Export erfolgen ohne Serverübertragung. Schlüssel und Passphrasen werden von KRYPTGEN nicht persistent gespeichert; lediglich die gewählten Oberflächeneinstellungen werden lokal in diesem Browser abgelegt.",
       aboutVersion: "Quelloffen",
       languageMenuLabel: "Sprache auswählen",
       languageGerman: "Deutsch",
@@ -97,11 +97,11 @@
       fingerprint: "Fingerprint: ",
       longKeyId: "Long Key ID: ",
       exportKeyPair: "Schlüsselpaar speichern (ZIP)",
-      resetBtn: "Felder sicher zurücksetzen",
-      resetDialogBadge: "Sicheres Zurücksetzen",
-      resetDialogTitle: "Felder wirklich zurücksetzen?",
+      resetBtn: "Felder zurücksetzen",
+      resetDialogBadge: "Felder zurücksetzen",
+      resetDialogTitle: "Eingabe- und Ergebnisfelder wirklich zurücksetzen?",
       resetDialogText:
-        "Alle eingegebenen Daten und erzeugten Schlüssel werden entfernt. Sensible Daten werden dabei im Rahmen eines Best-Effort-Wipe bestmöglich überschrieben. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+        "Die Eingabe- und Ergebnisfelder der Schlüsselerzeugung werden zurückgesetzt. Sensible Feldinhalte werden dabei im Rahmen eines Best-Effort-Wipe bestmöglich überschrieben; eine restlose Löschung aus dem Arbeitsspeicher kann nicht garantiert werden. Sprache und Einstellungen bleiben unverändert. Dieser Vorgang kann nicht rückgängig gemacht werden.",
       resetDialogCancel: "Auf der Seite bleiben",
       resetDialogConfirm: "Daten zurücksetzen",
       verificationSuccess: "Schlüsselpaar erfolgreich generiert und geprüft",
@@ -135,7 +135,7 @@
       keyMismatchError: "Öffentlicher und privater Schlüssel passen nicht zusammen.",
       generationLongHint: "Die Erstellung kann etwas länger dauern. Die Seite bitte geöffnet lassen.",
       beforeUnloadWarning:
-        'Du hast einen privaten Schlüssel generiert. Nutze bitte den Button "Felder sicher zurücksetzen", bevor du die Seite verlässt.',
+        'Du hast einen privaten Schlüssel generiert. Nutze bitte den Button "Felder zurücksetzen", bevor du die Seite verlässt.',
     },
     en: {
       mainTitle: "KRYPTGEN",
@@ -156,7 +156,7 @@
       languageTitle: "Language",
       languageNote: "Choose your preferred language here. Currently only German and English are available.",
       aboutTitle: "About",
-      aboutText: "KRYPTGEN – creates OpenPGP key pairs entirely locally in the browser. A single HTML file, usable offline, no server, no storage. All data stays local in this file. There is no server communication and no storage.",
+      aboutText: "KRYPTGEN creates OpenPGP key pairs locally in your browser. The single HTML file can be used offline after download. Key generation and export take place without server transmission. Keys and passphrases are not persistently stored by KRYPTGEN; only your selected interface settings are stored locally in this browser.",
       aboutVersion: "Source-available",
       languageMenuLabel: "Select language",
       languageGerman: "German",
@@ -206,11 +206,11 @@
       fingerprint: "Fingerprint: ",
       longKeyId: "Long Key ID: ",
       exportKeyPair: "Save Key Pair (ZIP)",
-      resetBtn: "Reset Fields Securely",
-      resetDialogBadge: "Secure Reset",
-      resetDialogTitle: "Reset all fields?",
+      resetBtn: "Reset fields",
+      resetDialogBadge: "Reset fields",
+      resetDialogTitle: "Reset input and result fields?",
       resetDialogText:
-        "All entered data and generated keys will be removed. Sensitive data will also be overwritten as thoroughly as possible as part of a best-effort wipe. This action cannot be undone.",
+        "The input and result fields used for key generation will be reset. Sensitive field contents will be overwritten on a best-effort basis; complete erasure from memory cannot be guaranteed. Language and settings will remain unchanged. This action cannot be undone.",
       resetDialogCancel: "Stay on this page",
       resetDialogConfirm: "Reset data",
       verificationSuccess: "Key pair successfully generated and checked",
@@ -243,7 +243,7 @@
       keyMismatchError: "Public and private keys do not match.",
       generationLongHint: "Generation may take a little longer. Please keep the page open.",
       beforeUnloadWarning:
-        'You have generated a private key. Please use the "Reset Fields Securely" button before leaving the page.',
+        'You have generated a private key. Please use the "Reset fields" button before leaving the page.',
     },
   };
 
