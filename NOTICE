@@ -24,7 +24,7 @@ Bibliotheken und Komponenten:
   JSZip v3.10.2
   Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger,
   António Afonso
-  Lizenz: duale Lizenz MIT oder GPLv3, hier unter MIT verwendet
+  Lizenz: duale Lizenz MIT oder GPL-3.0-or-later, hier unter MIT verwendet
   Website: https://stuk.github.io/jszip/
   Quellcode: https://github.com/Stuk/jszip
   Lizenztext: licenses/JSZip-LICENSE.markdown
@@ -110,17 +110,28 @@ Bibliotheken und Komponenten:
   Quellcode: https://github.com/nodeca/pako
   Lizenztext: licenses/pako-LICENSE.txt
   Zusaetzlicher Zlib-Lizenztext: licenses/pako-ZLIB-LICENSE.txt
-  Hinweis: Der eingebettete pako-Code ist minifiziert. Die urspruenglichen
-  Lizenzkommentare wurden dabei entfernt und werden in dieser NOTICE sowie
-  in KRYPTGEN.html ausdruecklich mitgefuehrt.
+  Hinweis: Der eingebettete pako-Code ist gegenueber der urspruenglichen
+  Quellfassung minifiziert und damit veraendert. Die urspruenglichen
+  Lizenzkommentare wurden dabei entfernt. Die Copyright- und Lizenzhinweise
+  sowie dieser Veraenderungshinweis werden in dieser NOTICE und in
+  KRYPTGEN.html mitgefuehrt.
 
 Offener Lizenzpruefpunkt (LGPL-3.0, Abschnitt 4):
   Die Lizenztexte allein belegen nicht abschliessend die erfuellten Pflichten
-  bei Weitergabe des kombinierten Programms. Zu pruefen ist insbesondere, ob
-  und in welcher Form Minimal Corresponding Source, Corresponding Application
-  Code sowie die Rekombinierbarkeit mit einer modifizierten OpenPGP.js-Version
-  bereitgestellt werden muessen. Diese rechtliche Pruefung ist derzeit nicht
-  abgeschlossen. Die allgemeinen Quellcode-Links sind nicht als erledigter
+  bei Weitergabe des kombinierten Programms. Zu pruefen sind insbesondere:
+  - dass die Bedingungen die Veraenderung der OpenPGP.js-Anteile und Reverse
+    Engineering zum Debuggen dieser Veraenderungen nicht effektiv
+    einschraenken;
+  - eine prominente Kennzeichnung der Verwendung und Lizenzierung von
+    OpenPGP.js;
+  - die Mitgabe von GNU GPL und LGPL sowie erforderliche Copyright-Hinweise;
+  - die Erfuellung einer der Optionen aus Abschnitt 4d: Minimal Corresponding
+    Source und Corresponding Application Code in einer Form, die Rekombination
+    oder Relinking mit einer modifizierten OpenPGP.js-Version ermoeglicht
+    (4d0), oder ein geeigneter Shared-Library-Mechanismus (4d1);
+  - gegebenenfalls erforderliche Installation Information nach Abschnitt 4e.
+  Diese rechtliche Pruefung ist derzeit nicht abgeschlossen. Die allgemeinen
+  Quellcode-Links und die eingebetteten Lizenztexte sind nicht als erledigter
   Nachweis dieser Anforderungen zu verstehen.
   Referenz: https://www.gnu.org/licenses/lgpl-3.0.txt (Abschnitt 4)
 
