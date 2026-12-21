@@ -2,9 +2,9 @@
   <title id="title">KRYPTGEN direkt öffnen</title>
   <desc id="desc">Kompakter grüner Button mit einem Symbol für einen externen Link</desc>
   <rect width="200" height="36" rx="8" fill="#16A36A"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 8h9v9M27 8 17 18"/>
-    <path d="M23 15v9H8V9h9"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 11h8v8M24 11 15 20"/>
+    <path d="M21 18v7H10V11h8"/>
   </g>
-  <text x="36" y="23" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600">KRYPTGEN direkt öffnen</text>
+  <text x="34" y="23" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600">KRYPTGEN direkt öffnen</text>
 </svg>
