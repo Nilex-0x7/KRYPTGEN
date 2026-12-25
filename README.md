@@ -78,12 +78,14 @@
 
 ## Lizenz
 
-Der **eigene Programmcode** dieses Projekts unterliegt den Bedingungen in [LICENSE](LICENSE): Er darf nicht bearbeitet oder verändert werden. Die Weitergabe und Wiederveröffentlichung ist nur in **unveränderter Form** gestattet, unter Beibehaltung der ursprünglichen Bezeichnung sowie aller Urheberrechts- und Lizenzhinweise. Eine Veröffentlichung veränderter Fassungen oder unter einem anderen Namen ist nicht gestattet. Aufgrund dieser Einschränkungen ist der Keygenerator **nicht als Open Source im Sinne der OSI-Definition** eingestuft; der Quellcode ist öffentlich einsehbar (source available).
+Der eigene Programmcode von KRYPTGEN unterliegt der in [LICENSE](LICENSE)
+beschriebenen Source-Available-Lizenz. Der Quellcode ist öffentlich
+einsehbar (Source Available). Änderungen und die Veröffentlichung
+veränderter Fassungen sind nicht gestattet. Das Projekt ist daher nicht
+Open Source im Sinne der OSI-Definition.
 
-Für die eingebetteten Bibliotheken und Komponenten gelten deren jeweilige Lizenzbedingungen. Deren Rechte und zwingende gesetzliche Befugnisse bleiben von den Bedingungen für den eigenen Code unberührt. Die vollständigen Komponenten-, Copyright- und Lizenzangaben stehen in [LICENSE](LICENSE), [NOTICE](NOTICE) und den dort verlinkten Lizenzdateien.
-
-Der im JSZip-Bundle enthaltene pako-Code ist gegenüber der ursprünglichen Quellfassung minifiziert und damit verändert. Die Copyright-, Lizenz- und Veränderungshinweise werden in [NOTICE](NOTICE) und [KRYPTGEN.html](KRYPTGEN.html) mitgeführt.
-
-**Offener LGPL-Prüfpunkt:** Bei OpenPGP.js sind bei der Weitergabe des kombinierten Programms die Anforderungen aus [LGPL-3.0 Abschnitt 4](https://www.gnu.org/licenses/lgpl-3.0.txt), insbesondere 4d und gegebenenfalls 4e, noch zu prüfen. Die ausführlichen Prüfpunkte stehen in [NOTICE](NOTICE). Dieser Punkt ist derzeit nicht abgeschlossen; die Quellcode-Links und eingebetteten Lizenztexte allein schließen die Prüfung nicht ab.
-
-Die `NOTICE` und die vollständigen Lizenztexte sind zusätzlich in einem standardmäßig eingeklappten Abschnitt direkt in [KRYPTGEN.html](KRYPTGEN.html) enthalten, damit auch die einzeln weitergegebene HTML-Datei diese Hinweise mitführt.
+Für eingebettete Komponenten gelten deren jeweilige Lizenzbedingungen;
+deren Rechte bleiben von der Lizenz für den eigenen Code unberührt.
+Die verbindlichen Komponenten-, Copyright- und Lizenzhinweise stehen in
+[LICENSE](LICENSE), [NOTICE](NOTICE) und [licenses/](licenses/). Sie sind
+zusätzlich direkt in KRYPTGEN.html unter „Wichtige Hinweise“ enthalten.
