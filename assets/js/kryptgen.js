@@ -241,7 +241,7 @@ function changeLanguage(lang) {
   document.getElementById("openPgpLicenseText").textContent = t.openPgpLicenseText;
   document.getElementById("licenseTextsSummary").textContent =
     t.licenseTextsSummary;
-  document.getElementById("copyrightText").textContent = `© ${COPYRIGHT_YEAR}`;
+  document.getElementById("copyrightText").textContent = `© ${COPYRIGHT_YEAR} Nilex-0x7`;
 
   document.getElementById("togglePassword").title = t.toggleVisibilityTitle;
   document
