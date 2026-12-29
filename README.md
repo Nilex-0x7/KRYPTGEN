@@ -84,4 +84,4 @@ The respective license terms apply to embedded components; their rights remain u
 
 ---
 
-Made with 💚 · [Back to top ↑](https://github.com/oskar26/hain#hain)
+<p align="center">Made with 💚 · <a href="https://github.com/oskar26/hain#hain">Back to top ↑</a></p>
