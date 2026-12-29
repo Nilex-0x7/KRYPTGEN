@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 <img src="assets/img/favicon.png" alt="KRYPTGEN Logo" width="80">
@@ -84,4 +86,4 @@ The respective license terms apply to embedded components; their rights remain u
 
 ---
 
-<p align="center">Made with 💚 · <a href="https://github.com/Nilex-0x7/KRYPTGEN#readme">Back to top ↑</a></p>
+<p align="center">Made with 💚 · <a href="https://github.com/Nilex-0x7/KRYPTGEN#readme-top">Back to top ↑</a></p>
