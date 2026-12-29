@@ -13,7 +13,7 @@ if (!appConfig || !appI18n) {
 const {
   appVersion: APP_VERSION,
   updateNoticeFromVersion: UPDATE_NOTICE_FROM_VERSION,
-  updateNoticeId: UPDATE_NOTICE_ID,
+  updateNoticeLegacyId: UPDATE_NOTICE_LEGACY_ID,
   updateNoticeStorageKey: UPDATE_NOTICE_STORAGE_KEY,
   copyrightYear: COPYRIGHT_YEAR,
   keyProfiles: KEY_PROFILES,
@@ -136,17 +136,13 @@ function changeLanguage(lang) {
   document.getElementById("publicKeySectionTitle").textContent = t.publicKeySectionTitle;
   document.getElementById("privateKeySectionTitle").textContent = t.privateKeySectionTitle;
   document.getElementById("moreFunctionsTitle").textContent = t.moreFunctionsTitle;
-  document.getElementById("navSettings").title = t.navSettings;
-  document.getElementById("navSettings").setAttribute("aria-label", t.navSettings);
   document.getElementById("navLanguage").title = t.navLanguage;
   document.getElementById("navLanguage").setAttribute("aria-label", t.navLanguage);
   document.getElementById("navAbout").title = t.navAbout;
   document.getElementById("navAbout").setAttribute("aria-label", t.navAbout);
-  document.getElementById("settingsTitle").textContent = t.settingsTitle;
-  document.getElementById("settingUpdateNoticeLabel").textContent = t.settingUpdateNotice;
-  document.getElementById("settingClearPassphraseLabel").textContent = t.settingClearPassphrase;
+  document.getElementById("updateNoticeReopen").textContent =
+    t.settingUpdateNoticeReopen;
   document.getElementById("languageNote").textContent = t.languageNote;
-  document.getElementById("settingsNote").textContent = t.settingsNote;
   document.getElementById("languageTitle").textContent = t.languageTitle;
   document.getElementById("aboutTitle").textContent = t.aboutTitle;
   document.getElementById("aboutText").textContent = t.aboutText;
@@ -1072,29 +1068,52 @@ function resetFields({ focusName = true } = {}) {
   wipeOpenPGPObjects();
 }
 
-function getStoredUpdateVersion() {
+function readStorageValue(key) {
   try {
-    return localStorage.getItem(UPDATE_NOTICE_STORAGE_KEY);
+    const value = localStorage.getItem(key);
+    if (value !== null) return value;
   } catch (e) {
-    try {
-      return sessionStorage.getItem(UPDATE_NOTICE_STORAGE_KEY);
-    } catch (err) {
-      return null;
-    }
+    // Fall through to sessionStorage.
+  }
+  try {
+    return sessionStorage.getItem(key);
+  } catch (e) {
+    return null;
   }
 }
 
-function setStoredUpdateVersion(version) {
+function writeStorageValue(key, value) {
   try {
-    localStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, version);
+    localStorage.setItem(key, value);
     return;
   } catch (e) {
-    try {
-      sessionStorage.setItem(UPDATE_NOTICE_STORAGE_KEY, version);
-    } catch (err) {
-      // Storage may be unavailable in restrictive local browser settings.
-    }
+    // Fall through to sessionStorage.
   }
+  try {
+    sessionStorage.setItem(key, value);
+  } catch (e) {
+    // Storage may be unavailable in restrictive local browser settings.
+  }
+}
+
+function getStoredUpdateVersion() {
+  return readStorageValue(UPDATE_NOTICE_STORAGE_KEY);
+}
+
+function setStoredUpdateVersion(version) {
+  writeStorageValue(UPDATE_NOTICE_STORAGE_KEY, version);
+}
+
+function hasSeenCurrentUpdate() {
+  const stored = getStoredUpdateVersion();
+  if (stored === APP_VERSION) return true;
+
+  // Accept the previous ID for this release only, not for later versions.
+  return Boolean(
+    UPDATE_NOTICE_LEGACY_ID &&
+    UPDATE_NOTICE_LEGACY_ID.startsWith(`${APP_VERSION}-`) &&
+    stored === UPDATE_NOTICE_LEGACY_ID,
+  );
 }
 
 function updateUpdateNoticeLanguage(lang) {
@@ -1144,16 +1163,13 @@ function updateUpdateNoticeLanguage(lang) {
 
 let updateNoticePreviousFocus = null;
 
-function showUpdateNoticeIfNeeded() {
-  if (!appConfig.showUpdateNotice) return;
-  if (getStoredUpdateVersion() === UPDATE_NOTICE_ID) return;
+function openUpdateNotice() {
+  const modal = document.getElementById("updateModal");
+  const box = modal ? modal.querySelector(".update-modal-box") : null;
+  if (!modal || !box || modal.style.display === "flex") return;
 
   const lang = document.getElementById("languageSelector")?.value || "de";
   updateUpdateNoticeLanguage(lang);
-
-  const modal = document.getElementById("updateModal");
-  const box = modal ? modal.querySelector(".update-modal-box") : null;
-  if (!modal || !box) return;
 
   updateNoticePreviousFocus = document.activeElement;
   modal.style.display = "flex";
@@ -1161,8 +1177,18 @@ function showUpdateNoticeIfNeeded() {
   box.focus();
 }
 
-function closeUpdateNotice() {
-  setStoredUpdateVersion(UPDATE_NOTICE_ID);
+function showUpdateNoticeIfNeeded() {
+  if (hasSeenCurrentUpdate()) return;
+  openUpdateNotice();
+}
+
+function showCurrentUpdateNotice() {
+  openUpdateNotice();
+}
+
+function hideUpdateNotice() {
+  setStoredUpdateVersion(APP_VERSION);
+
   const modal = document.getElementById("updateModal");
   if (!modal) return;
 
@@ -1178,6 +1204,15 @@ function closeUpdateNotice() {
 
   updateNoticePreviousFocus = null;
 }
+
+function closeUpdateNotice() {
+  hideUpdateNotice();
+}
+
+window.KRYPTGENUpdateNotice = Object.freeze({
+  showIfNeeded: showUpdateNoticeIfNeeded,
+  showCurrent: showCurrentUpdateNotice,
+});
 
 function handleUpdateNoticeKeydown(event) {
   const modal = document.getElementById("updateModal");
