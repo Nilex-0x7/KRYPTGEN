@@ -4,24 +4,24 @@
 
 <h1><strong>KRYPTGEN</strong></h1>
 
-<p><strong>Deine Schlüssel. Deine Daten. Lokal erzeugt.</strong></p>
+<p><strong>Your keys. Your data. Generated locally.</strong></p>
 
-<p>Ein Werkzeug zum Erzeugen von PGP-Schlüsselpaaren (OpenPGP) direkt in deinem Browser. Vollständig lokal, ohne Server, ohne Cloud und ohne externe Dienste. Die Benutzeroberfläche ist in Deutsch und Englisch verfügbar.</p>
+<p>A tool for generating PGP key pairs (OpenPGP) directly in your browser. Fully local, with no server, no cloud, and no external services. The user interface is available in German and English.</p>
 
 <p>
-  <a href="https://nilex-0x7.github.io/KRYPTGEN/KRYPTGEN.html"><img src="assets/img/button-kryptgen-direct.svg?v=chevrons-small-20261221" alt="KRYPTGEN direkt öffnen" width="180" height="32"></a>
-  <a href="https://github.com/Nilex-0x7/KRYPTGEN/releases"><img src="assets/img/button-releases-downloads.svg?v=chevrons-small-20261221" alt="Releases und Downloads" width="180" height="32"></a>
+  <a href="https://nilex-0x7.github.io/KRYPTGEN/KRYPTGEN.html"><img src="assets/img/button-kryptgen-direct.svg?v=chevrons-small-20261221" alt="Open KRYPTGEN directly" width="180" height="32"></a>
+  <a href="https://github.com/Nilex-0x7/KRYPTGEN/releases"><img src="assets/img/button-releases-downloads.svg?v=chevrons-small-20261221" alt="Releases and downloads" width="180" height="32"></a>
 </p>
 
-<img src="assets/img/1.png" alt="Produktbild 1" width="500">
+<img src="assets/img/1.png" alt="Product image 1" width="500">
 
 </div>
 
-## Funktionen
+## Features
 
-**Schlüsselerzeugung**
-- RSA - 4096 Bit
-- RSA - 8192 Bit
+**Key generation**
+- RSA - 4096 bit
+- RSA - 8192 bit
 - ECC - NIST P-384
 - ECC - NIST P-521
 - ECC - Brainpool P256r1
@@ -29,63 +29,55 @@
 - ECC - Brainpool P512r1
 - ECC - Ed25519/Curve25519
 
-**Ausblick:** Post-Quanten-Kryptografie (PQC) ist mit [RFC 9980](https://www.rfc-editor.org/info/rfc9980/) als Erweiterung zu [RFC 9580](https://www.rfc-editor.org/info/rfc9580/) standardisiert, in der eingebetteten OpenPGP.js v6.3.3 jedoch noch nicht enthalten. Eine Unterstützung in KRYPTGEN kann ergänzt werden, sobald OpenPGP.js die benötigten Algorithmen in einer stabilen Version bereitstellt.
+**Outlook:** Post-quantum cryptography (PQC) is standardized with [RFC 9980](https://www.rfc-editor.org/info/rfc9980/) as an extension to [RFC 9580](https://www.rfc-editor.org/info/rfc9580/), but is not yet included in the embedded OpenPGP.js v6.3.3. Support in KRYPTGEN can be added once OpenPGP.js provides the required algorithms in a stable release.
 
-**Passwort & Gültigkeit**
-- Passwortlänge: mindestens 16 Zeichen
-- Erstellungs- und Ablaufdatum des Schlüsselpaares, inklusive Hinweistext
+**Password & validity**
+- Password length: at least 16 characters
+- Creation and expiration dates of the key pair, including explanatory text
 
-**Export & Bedienung**
-- Kopieren in die Zwischenablage mit einem Klick
-- Anzeige von Fingerprint und Long Key ID
-- Zurücksetzen der Eingabe- und Ergebnisfelder der Schlüsselerzeugung mit Best-Effort-Überschreiben sensibler Inhalte
-- Öffentlicher und privater Schlüssel als ZIP-Datei oder einzeln exportierbar
-- Widerrufszertifikat wird automatisch mit erzeugt und ist kopierbar, einzeln exportierbar und in der ZIP-Datei enthalten
+**Export & usage**
+- Copy to the clipboard with one click
+- Display of the fingerprint and long key ID
+- Reset of the key generation input and result fields with best-effort overwriting of sensitive content
+- Public and private keys can be exported as a ZIP file or individually
+- The revocation certificate is generated automatically and can be copied, exported individually, and included in the ZIP file
 
-**Plattformen & Sprachen**
-- Windows, Linux, macOS und Mobil mit einem aktuellen Browser und Web-Crypto-Unterstützung; `KRYPTGEN.html` herunterladen und lokal im Browser öffnen
-- Benutzeroberfläche auf Deutsch und Englisch
-- Einstellungspanel im Header mit den Bereichen Sprachauswahl, Einstellungen und Über (neu in v1.6.0)
+**Platforms & languages**
+- Windows, Linux, macOS, and mobile devices with a current browser and Web Crypto support; download `KRYPTGEN.html` and open it locally in your browser
+- User interface in German and English
+- Settings panel in the header with language selection, settings, and about sections (new in v1.6.0)
 
-**Datenschutz & Technik**
-- Lokale Schlüsselerzeugung und lokale Exporte; `connect-src 'none'` blockiert skriptgesteuerte Netzwerk-APIs wie Fetch, XMLHttpRequest, WebSocket, EventSource und sendBeacon
-- Als einzelne HTML-Datei nach dem Download in einem aktuellen Browser offline nutzbar
-- Als einzelne HTML-Datei nutzbar, OpenPGP.js v6.3.3 und JSZip v3.10.2 eingebettet
+**Privacy & technology**
+- Local key generation and local exports; `connect-src 'none'` blocks script-driven network APIs such as Fetch, XMLHttpRequest, WebSocket, EventSource, and sendBeacon
+- Can be used offline as a single HTML file after downloading it and opening it in a current browser
+- Can be used as a single HTML file, with OpenPGP.js v6.3.3 and JSZip v3.10.2 embedded
 
-## Wofür nutzbar?
+## What can it be used for?
 
-- **E-Mail-Verschlüsselung und -Signatur** – Nachrichten und Anhänge mit einem kompatiblen Client verschlüsseln und signieren, beispielsweise mit Thunderbird. Outlook und Apple Mail benötigen zusätzliche OpenPGP-Komponenten.
-- **Verschlüsselter Posteingang** – Posteo oder mailbox.org können neue eingehende E-Mails serverseitig mit deinem öffentlichen Schlüssel verschlüsseln. Das ersetzt keine Ende-zu-Ende-Verschlüsselung; zum Entschlüsseln benötigst du den passenden privaten Schlüssel.
-- **Releases und Git** – Dateien, Tags und Commits signieren, beispielsweise mit `git tag -s` und `git commit -S`. Die Signatur allein beweist nicht die reale Identität; dafür muss der Fingerprint verlässlich zugeordnet werden.
-- **Dateien und Backups** – Dateien mit dem öffentlichen Schlüssel verschlüsseln, beispielsweise mit `gpg -e -r <KEY-ID>`. Ordner vorher archivieren und Backups vor dem Cloud-Upload verschlüsseln. `gpg -c` verwendet nur eine Passphrase, nicht das Schlüsselpaar.
-- **Passwort-Manager** – `pass` mit dem in GnuPG importierten Schlüssel verwenden, sofern das gewählte Profil unterstützt wird.
-- **Dokumente signieren** – PDF-, Office- oder Textdateien mit einer abgetrennten Signatur versehen, beispielsweise mit `gpg --detach-sign`, damit Empfänger nachträgliche Änderungen erkennen können.
-- **Mehrere Empfänger** – Dateien gleichzeitig für mehrere öffentliche Schlüssel verschlüsseln, sodass jede berechtigte Person mit ihrem eigenen privaten Schlüssel entschlüsseln kann.
-- **Schlüssel zertifizieren** – Nach verlässlicher Prüfung von Fingerprint und Identität andere OpenPGP-Schlüssel signieren und so zum Web of Trust beitragen.
-- **SSH mit Zusatzkonfiguration** – SSH-Logins erst nach dem Hinzufügen eines passenden Authentication-Subkeys und der Konfiguration von `gpg-agent`, nicht mit der unveränderten Standardstruktur.
-- **Kompatibilität** – Die Nutzbarkeit hängt vom gewählten Schlüsselprofil und der Zielanwendung ab; vor produktiver Nutzung Import und Funktionen in der konkreten Software testen.
+- **Email encryption and signatures:** Encrypt and sign messages and attachments with a compatible client, such as Thunderbird. Outlook and Apple Mail require additional OpenPGP components.
+- **Encrypted inbox:** Posteo or mailbox.org can encrypt new incoming emails on the server with your public key. This does not replace end-to-end encryption; you need the corresponding private key to decrypt them.
+- **Releases and Git:** Sign files, tags, and commits, for example with `git tag -s` and `git commit -S`. A signature alone does not prove real identity; the fingerprint must be reliably associated with that identity.
+- **Files and backups:** Encrypt files with the public key, for example with `gpg -e -r <KEY-ID>`. Archive folders beforehand and encrypt backups before uploading them to the cloud. `gpg -c` uses only a passphrase, not the key pair.
+- **Password managers:** Use `pass` with the key imported into GnuPG, provided the selected profile is supported.
+- **Signing documents:** Sign PDF, Office, or text files with a detached signature, for example with `gpg --detach-sign`, so recipients can detect subsequent changes.
+- **Multiple recipients:** Encrypt files simultaneously for multiple public keys so that each authorized person can decrypt them with their own private key.
+- **Certifying keys:** After reliably verifying the fingerprint and identity, sign other OpenPGP keys and contribute to the Web of Trust.
+- **SSH with additional configuration:** SSH logins only after adding a suitable authentication subkey and configuring `gpg-agent`, not with the unchanged default structure.
+- **Compatibility:** Usability depends on the selected key profile and the target application; test importing and functionality in the specific software before productive use.
 
-## Sicherheit
+## Security
 
-- **Content-Security-Policy (CSP):** `default-src 'none'`, `script-src` ausschließlich mit sieben SHA-256-Hashes, `style-src 'unsafe-inline'`, `img-src 'self' data:`, `font-src 'self' data:`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'` und `object-src 'none'`. `connect-src 'none'` blockiert skriptgesteuerte Verbindungen wie `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` und `sendBeacon`, das hash-basierte `script-src` nicht freigegebene Skripte und `form-action 'none'` das Absenden von Formularen.
-- **Inline-Skripte nur mit Hash-Freigabe:** Alle sieben Skriptblöcke (OpenPGP.js, JSZip, Bibliotheksprüfung, Konfiguration, Übersetzungen, Anwendungscode sowie Panel-/Einstellungscode) sind in der HTML-Datei eingebettet; ihre SHA-256-Hashes stehen in `script-src`. Code, dessen Hash nicht in `script-src` freigegeben ist, wird vom Browser blockiert. `tools/build.py` berechnet diese Hashes neu und ersetzt das CSP-Meta-Tag. Es prüft außerdem die Vendor-Dateien und eingebetteten Vendor-Bibliotheken gegen `vendor-integrity.json`, vergleicht aber nicht sämtliche getrennten Anwendungsquelldateien mit der HTML-Einbettung.
-- **Keine Verwendung genannter Netzwerk-APIs:** In HTML und JS wurden statisch keine Verwendungen von `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` oder `EventSource` gefunden. Dies ist ein Codebefund, keine Garantie gegen jeden denkbaren Netzwerkzugriff.
-- **Widerrufszertifikat:** Wird bei der Schlüsselerzeugung automatisch mit erstellt und kann kopiert, einzeln als `.asc`-Datei gespeichert oder in den ZIP-Export übernommen werden.
-- **Keine persistente Speicherung von Schlüsselmaterial durch KRYPTGEN:** Schlüssel, Passphrasen und Eingaben des Schlüsselerzeugungsformulars werden nicht in `localStorage`, `sessionStorage`, `indexedDB` oder Cookies gespeichert. Sie werden während der Nutzung im Speicher des Browser-Tabs verarbeitet; Browser, Betriebssystem, Swap, Zwischenablage und Absturzwiederherstellung liegen außerhalb der Kontrolle von KRYPTGEN. Gespeichert werden die gewählte Sprache (`kryptgen_language`) und der bereits angezeigte Update-Hinweis (`kryptgen_seen_update_notice`) jeweils in `localStorage` mit `sessionStorage` als Fallback sowie die Option zum automatischen Leeren der Passphrase (`kryptgen_clear_passphrase`) in `localStorage`. Reset und `pagehide` leeren sensible Felder nur nach bestem Bemühen.
-- **Zufallszahlen und Schlüsselerzeugung:** Im eigenen Anwendungscode wird kein `Math.random` verwendet. Das eingebettete JSZip enthält einmal `Math.random` für eine `setImmediate`-Kennung, nicht für die Schlüsselerzeugung. Diese erfolgt durch OpenPGP.js v6.3.3; je nach gewähltem Algorithmus wird WebCrypto oder eine eingebettete Implementierung verwendet.
-- **Bibliotheks-Prüfung:** `assets/js/library-check.js` prüft beim Start das Vorhandensein erforderlicher OpenPGP.js-Methoden und von WebCrypto; JSZip wird über `zipReady` separat geprüft. Integrität, Versionen und korrekte kryptografische Funktion werden nicht verifiziert.
-- **Export nur auf ausdrücklichen Wunsch:** Schlüssel und Widerrufszertifikat werden ausschließlich auf Klick in die Zwischenablage kopiert oder als einzelne `.asc`-Datei beziehungsweise gemeinsam als ZIP exportiert.
+- **Content Security Policy (CSP):** `default-src 'none'`, `script-src` with only seven SHA-256 hashes, `style-src 'unsafe-inline'`, `img-src 'self' data:`, `font-src 'self' data:`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, and `object-src 'none'`. `connect-src 'none'` blocks script-driven connections such as `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, and `sendBeacon`; hash-based `script-src` blocks scripts that have not been approved, and `form-action 'none'` blocks form submissions.
+- **Inline scripts only with hash approval:** All seven script blocks (OpenPGP.js, JSZip, library check, configuration, translations, application code, and panel/settings code) are embedded in the HTML file; their SHA-256 hashes are listed in `script-src`. Code whose hash has not been approved in `script-src` is blocked by the browser. `tools/build.py` recalculates these hashes and replaces the CSP meta tag. It also checks the vendor files and embedded vendor libraries against `vendor-integrity.json`, but does not compare all separate application source files with the HTML embedding.
+- **No use of the named network APIs:** No static uses of `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, or `EventSource` were found in HTML and JS. This is a code finding, not a guarantee against every conceivable network access.
+- **Revocation certificate:** Automatically created during key generation and can be copied, saved individually as an `.asc` file, or included in the ZIP export.
+- **No persistent storage of key material by KRYPTGEN:** Keys, passphrases, and inputs from the key generation form are not stored in `localStorage`, `sessionStorage`, `indexedDB`, or cookies. They are processed in the browser tab's memory during use; the browser, operating system, swap, clipboard, and crash recovery are outside KRYPTGEN's control. The selected language (`kryptgen_language`) and the update notice already displayed (`kryptgen_seen_update_notice`) are stored in `localStorage` with `sessionStorage` as a fallback, as is the option to automatically clear the passphrase (`kryptgen_clear_passphrase`) in `localStorage`. Reset and `pagehide` clear sensitive fields only on a best-effort basis.
+- **Random numbers and key generation:** The application's own code does not use `Math.random`. The embedded JSZip contains one instance of `Math.random` for a `setImmediate` identifier, not for key generation. Key generation is performed by OpenPGP.js v6.3.3; depending on the selected algorithm, WebCrypto or an embedded implementation is used.
+- **Library check:** `assets/js/library-check.js` checks at startup for the required OpenPGP.js methods and WebCrypto; JSZip is checked separately via `zipReady`. Integrity, versions, and correct cryptographic functionality are not verified.
+- **Export only on explicit request:** Keys and the revocation certificate are copied to the clipboard or exported as individual `.asc` files or together as a ZIP only when clicked.
 
-## Lizenz
+## License
 
-Der eigene Programmcode von KRYPTGEN unterliegt der in [LICENSE](LICENSE)
-beschriebenen Source-Available-Lizenz. Der Quellcode ist öffentlich
-einsehbar (Source Available). Änderungen und die Veröffentlichung
-veränderter Fassungen sind nicht gestattet. Das Projekt ist daher nicht
-Open Source im Sinne der OSI-Definition.
+KRYPTGEN's own program code is subject to the source-available license described in [LICENSE](LICENSE). The source code is publicly visible (source available). Modifications and publication of modified versions are not permitted. The project is therefore not open source within the meaning of the OSI definition.
 
-Für eingebettete Komponenten gelten deren jeweilige Lizenzbedingungen;
-deren Rechte bleiben von der Lizenz für den eigenen Code unberührt.
-Die verbindlichen Komponenten-, Copyright- und Lizenzhinweise stehen in
-[LICENSE](LICENSE), [NOTICE](NOTICE) und [licenses/](licenses/). Sie sind
-zusätzlich direkt in KRYPTGEN.html unter „Wichtige Hinweise“ enthalten.
+The respective license terms apply to embedded components; their rights remain unaffected by the license for the original code. The authoritative component, copyright, and license notices are contained in [LICENSE](LICENSE), [NOTICE](NOTICE), and [licenses/](licenses/). They are also included directly in KRYPTGEN.html under “Important Notes”.
