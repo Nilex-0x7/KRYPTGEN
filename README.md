@@ -81,3 +81,7 @@
 KRYPTGEN's own program code is subject to the source-available license described in [LICENSE](LICENSE). The source code is publicly visible (source available). Modifications and publication of modified versions are not permitted. The project is therefore not open source within the meaning of the OSI definition.
 
 The respective license terms apply to embedded components; their rights remain unaffected by the license for the original code. The authoritative component, copyright, and license notices are contained in [LICENSE](LICENSE), [NOTICE](NOTICE), and [licenses/](licenses/). They are also included directly in KRYPTGEN.html under “Important Notes”.
+
+---
+
+Made with 💚 · [Back to top ↑](https://github.com/oskar26/hain#hain)
