@@ -11,8 +11,8 @@
 <p>A tool for generating PGP key pairs (OpenPGP) directly in your browser. Fully local, with no server, no cloud, and no external services. The user interface is available in German and English.</p>
 
 <p>
-  <a href="https://nilex-0x7.github.io/KRYPTGEN/KRYPTGEN.html"><img src="assets/img/button-kryptgen-direct.svg?v=chevrons-small-20261221" alt="Open KRYPTGEN directly" width="180" height="32"></a>
-  <a href="https://github.com/Nilex-0x7/KRYPTGEN/releases"><img src="assets/img/button-releases-downloads.svg?v=chevrons-small-20261221" alt="Releases and downloads" width="180" height="32"></a>
+  <a href="https://nilex-0x7.github.io/KRYPTGEN/KRYPTGEN.html"><img src="assets/img/button-kryptgen-direct.svg?v=en-20261229" alt="Open KRYPTGEN directly" width="180" height="32"></a>
+  <a href="https://github.com/Nilex-0x7/KRYPTGEN/releases"><img src="assets/img/button-releases-downloads.svg?v=en-20261229" alt="Releases and downloads" width="180" height="32"></a>
 </p>
 
 <img src="assets/img/1.png" alt="Product image 1" width="500">
