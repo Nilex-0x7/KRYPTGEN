@@ -188,7 +188,7 @@ body {
   padding: 26px 24px;
   margin-bottom: 12px;
   overflow: hidden;
-  background: linear-gradient(rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.24)), linear-gradient(225deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 68%), linear-gradient(135deg, #102a22 0%, #174533 55%, #1c5a40 100%);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 68%), #16A36A;
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow);
   position: relative;
@@ -243,7 +243,7 @@ body {
   max-width: 440px;
   margin: 0 0 10px;
   color: #8be9bd;
-  font-size: clamp(1.40rem, 3.8vw, 2rem);
+  font-size: clamp(1.05rem, 2.9vw, 1.45rem);
   font-weight: 750;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -268,7 +268,7 @@ body {
   min-width: 0;
   max-width: none;
   margin: 0;
-  color: rgba(255, 255, 255, 0.76);
+  color: #FFFFFF;
   font-size: 0.83rem;
   font-size: min(0.83rem, 1.9vw);
   line-height: 1.45;
@@ -1572,7 +1572,7 @@ button:disabled {
   }
 
   .hero-headline {
-    font-size: 1.40rem;
+    font-size: 1.05rem;
   }
 
   .update-modal-box {
