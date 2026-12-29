@@ -84,4 +84,4 @@ The respective license terms apply to embedded components; their rights remain u
 
 ---
 
-<p align="center">Made with 💚 · <a href="https://github.com/Nilex-0x7/KRYPTGEN">Back to top ↑</a></p>
+<p align="center">Made with 💚 · <a href="https://github.com/Nilex-0x7/KRYPTGEN#readme">Back to top ↑</a></p>
