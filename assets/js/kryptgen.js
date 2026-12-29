@@ -524,14 +524,6 @@ async function generateKeyPair() {
     exportKeyPairBtn.disabled = !window.KRYPTGENRuntime.zipReady;
     resetBtn.disabled = false;
 
-    try {
-      if (localStorage.getItem("kryptgen_clear_passphrase") !== "false") {
-        passwordField.value = "";
-        const confirmField = document.getElementById("passwordConfirm");
-        if (confirmField) confirmField.value = "";
-      }
-    } catch (e) {}
-
     animateResultPanels();
 
     setTimeout(() => {

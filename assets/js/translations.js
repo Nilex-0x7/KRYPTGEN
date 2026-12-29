@@ -11,17 +11,13 @@
   const updateNotice = {
     de: {
       badge: "Update-Hinweis",
-      items: [
-        "Neu: **Einstellungspanel** mit **Sprachauswahl**, **Einstellungen** und **Infobereich** im Header der App integriert",
-      ],
+      items: ["UI/UX-Anpassungen"],
       thanks: "Danke, dass du KRYPTGEN verwendest!",
       button: "Verstanden",
     },
     en: {
       badge: "Update notice",
-      items: [
-        "New: **Settings panel** with **language selection**, **settings** and **app information** integrated into the app header",
-      ],
+      items: ["UI/UX adjustments"],
       thanks: "Thank you for using KRYPTGEN!",
       button: "Got it",
     },

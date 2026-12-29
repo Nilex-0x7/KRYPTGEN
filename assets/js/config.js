@@ -13,12 +13,12 @@
   });
 
   window.KRYPTGENConfig = Object.freeze({
-    appVersion: "v1.6.0",
+    appVersion: "v1.7.0",
     libraryLabels: Object.freeze({
       jszip: "JSZip v3.10.2",
       openpgp: "OpenPGP.js v6.3.3",
     }),
-    updateNoticeFromVersion: "v1.5.0",
+    updateNoticeFromVersion: "v1.6.0",
     updateNoticeLegacyId: "v1.6.0-header-settings-panel",
     updateNoticeStorageKey: "kryptgen_seen_update_notice",
     copyrightYear: 2026,

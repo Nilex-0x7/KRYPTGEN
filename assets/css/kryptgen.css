@@ -1,7 +1,7 @@
 :root {
   --bg: #FBFEFC;
-  --bg-accent-1: rgba(22, 163, 106, 0.04);
-  --bg-accent-2: rgba(22, 163, 106, 0.02);
+  --bg-accent-1: rgba(22, 163, 106, 0.16);
+  --bg-accent-2: rgba(22, 163, 106, 0.10);
   --panel: #ffffff;
   --text: #1f1f22;
   --muted: #6b6b72;
@@ -49,9 +49,7 @@ body {
     "Segoe UI Symbol";
   color: var(--text);
   background:
-    radial-gradient(ellipse 100% 60% at 50% 0%, var(--bg-accent-1), transparent),
-    radial-gradient(ellipse 80% 50% at 100% 100%, var(--bg-accent-2), transparent),
-    var(--bg);
+    linear-gradient(225deg, var(--bg-accent-1) 0%, var(--bg) 52%, var(--bg-accent-2) 100%);
   background-attachment: fixed;
   padding: 22px 12px;
   -webkit-font-smoothing: antialiased;
@@ -82,8 +80,10 @@ body {
   box-shadow: 0 3px 10px rgba(12, 61, 42, 0.07);
 }
 .sidebar-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  shape-rendering: geometricPrecision;
 }
 .sidebar-icon:hover, .sidebar-icon.is-active {
   background: var(--primary-soft, rgba(22, 163, 106, 0.08));
@@ -184,13 +184,13 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
+  gap: 0 16px;
   padding: 26px 24px;
   margin-bottom: 12px;
   overflow: hidden;
-  background: linear-gradient(135deg, #102a22 0%, #174533 55%, #1c5a40 100%);
+  background: linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)), linear-gradient(225deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 68%), linear-gradient(135deg, #102a22 0%, #174533 55%, #1c5a40 100%);
   border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 34px rgba(16, 42, 34, 0.18);
+  box-shadow: var(--shadow);
   position: relative;
   isolation: isolate;
 }
@@ -233,7 +233,7 @@ body {
   display: block;
   margin: 0 0 12px;
   color: #ffffff;
-  font-size: 0.76rem;
+  font-size: 0.90rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.2em;
@@ -243,7 +243,7 @@ body {
   max-width: 440px;
   margin: 0 0 10px;
   color: #8be9bd;
-  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  font-size: clamp(1.40rem, 3.8vw, 2rem);
   font-weight: 750;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -264,12 +264,15 @@ body {
 }
 
 .hero-subtitle {
-  max-width: 52ch;
+  flex: 0 0 100%;
+  min-width: 0;
+  max-width: none;
   margin: 0;
   color: rgba(255, 255, 255, 0.76);
   font-size: 0.83rem;
+  font-size: min(0.83rem, 1.9vw);
   line-height: 1.45;
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .hero-subtitle-line {
@@ -461,7 +464,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(22, 163, 106, 0.10);
+  box-shadow: 0 0 0 4px rgba(23, 69, 51, 0.14);
 }
 
 textarea {
@@ -1343,6 +1346,18 @@ button:disabled {
   line-height: 1.45;
 }
 
+#updateModalButton {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
 .update-modal-box li + li {
   margin-top: 6px;
 }
@@ -1482,6 +1497,12 @@ button:disabled {
     box-shadow: none;
   }
 
+  #updateModalButton:hover {
+    border-color: rgba(22, 163, 106, 0.28);
+    background: rgba(22, 163, 106, 0.08);
+    color: var(--primary);
+  }
+
   .reset-confirm-cancel:hover {
     transform: translateY(-1px);
     border-color: rgba(18, 130, 87, 0.2);
@@ -1551,7 +1572,7 @@ button:disabled {
   }
 
   .hero-headline {
-    font-size: 1.55rem;
+    font-size: 1.40rem;
   }
 
   .update-modal-box {
@@ -1605,11 +1626,11 @@ button:disabled {
   }
 
   .hero-subtitle {
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .hero-subtitle-line {
-    display: block;
+    display: inline;
   }
 
   .config-field-row {
@@ -1761,7 +1782,7 @@ input.has-input-icon.input-icon-shield {
 
 select.has-input-icon.input-icon-key,
 .custom-dropdown-select.has-input-icon.input-icon-key {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A36A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='15.5' r='4.5'/%3E%3Cpath d='m10.8 12.2 8.7-8.7m-3 3 3 3m-6 0 3 3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A36A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='12' r='4.5'/%3E%3Cpath d='M11 12h10'/%3E%3Cpath d='M16 12v4'/%3E%3Cpath d='M20 12v3'/%3E%3C/svg%3E");
 }
 
 select.has-input-icon.input-icon-calendar,
