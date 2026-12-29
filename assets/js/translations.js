@@ -30,7 +30,7 @@
   const translations = {
     de: {
       mainTitle: "KRYPTGEN",
-      heroHeadline: "Deine Schlüssel. Deine Daten.",
+      heroHeadline: "Deine Schlüssel.\nDeine Daten.",
       heroSubtitleLine1: "Erstellt OpenPGP-Schlüsselpaare lokal",
       heroSubtitleLine2: "im Browser – ohne Serverübertragung.",
       configTitle: "Konfiguration",
@@ -136,7 +136,7 @@
     },
     en: {
       mainTitle: "KRYPTGEN",
-      heroHeadline: "Your keys. Your data.",
+      heroHeadline: "Your keys.\nYour data.",
       heroSubtitleLine1: "Creates OpenPGP key pairs locally",
       heroSubtitleLine2: "in the browser – without sending data to a server.",
       configTitle: "Configuration",
