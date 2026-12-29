@@ -115,8 +115,8 @@ function changeLanguage(lang) {
   if (englishOption) englishOption.setAttribute("aria-label", t.languageEnglish);
   updateLanguageMenuSelection(lang);
 
-  document.querySelector(".hero h1").innerHTML =
-    t.mainTitle;
+  document.querySelector(".hero h1").textContent = t.mainTitle;
+  document.getElementById("heroHeadline").textContent = t.heroHeadline;
   const heroSubtitle = document.getElementById("heroSubtitle");
   const heroSubtitleLine1 = document.createElement("span");
   const heroSubtitleLine2 = document.createElement("span");
