@@ -1332,11 +1332,12 @@ button:disabled {
 .update-modal-box ul {
   width: 100%;
   max-width: 100%;
-  margin: 0 0 10px;
-  padding-left: 20px;
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
   color: var(--muted);
   font-size: 0.84rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .update-modal-thanks {
@@ -1350,21 +1351,39 @@ button:disabled {
   display: block;
   width: 100%;
   padding: 6px 12px;
-  border-color: var(--border);
+  border-color: #CDE8D9;
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--muted);
+  background: #E8F5EE;
+  color: var(--primary-hover);
   font-size: 0.78rem;
   font-weight: 600;
 }
 
 .update-modal-box li + li {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .update-modal-box li {
+  position: relative;
+  padding-left: 16px;
   white-space: normal;
   overflow-wrap: break-word;
+}
+
+.update-modal-box li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.update-modal-box li strong {
+  color: #24242a;
+  font-weight: 700;
 }
 
 .reset-confirm-box {
@@ -1498,9 +1517,9 @@ button:disabled {
   }
 
   #updateModalButton:hover {
-    border-color: rgba(22, 163, 106, 0.28);
-    background: rgba(22, 163, 106, 0.08);
-    color: var(--primary);
+    border-color: #B7DCC6;
+    background: #D7ECDF;
+    color: #0F6B49;
   }
 
   .reset-confirm-cancel:hover {

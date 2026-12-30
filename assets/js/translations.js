@@ -11,13 +11,25 @@
   const updateNotice = {
     de: {
       badge: "Update-Hinweis",
-      items: ["UI/UX-Anpassungen"],
+      items: [
+        "**Header:** Grünton, Farbverläufe und Schatten überarbeitet",
+        "**Überschrift:** kleiner und einzeilig, Untertitel in Weiß",
+        "**Hintergrund:** grüner Farbverlauf überarbeitet",
+        "**Eingabe-Symbole:** Symbole bei Schlüsseltyp und Passwortbestätigung angepasst",
+        "**Update-Hinweis:** grüner Button und übersichtlichere Änderungsliste",
+      ],
       thanks: "Danke, dass du KRYPTGEN verwendest!",
       button: "Verstanden",
     },
     en: {
       badge: "Update notice",
-      items: ["UI/UX adjustments"],
+      items: [
+        "**Header:** revised green tone, gradients and shadow",
+        "**Headline:** smaller and single-line, subtitle in white",
+        "**Background:** revised green gradient",
+        "**Input icons:** icons for key type and password confirmation adjusted",
+        "**Update notice:** green button and clearer change list",
+      ],
       thanks: "Thank you for using KRYPTGEN!",
       button: "Got it",
     },
