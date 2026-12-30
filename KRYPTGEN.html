@@ -101,6 +101,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   --primary: #16A36A;
   --primary-hover: #128257;
   --primary-soft: rgba(22, 163, 106, 0.08);
+  --button-soft-bg: #E8F5EE;
+  --button-soft-bg-hover: #D7ECDF;
+  --button-soft-border: #CDE8D9;
+  --button-soft-border-hover: #B7DCC6;
+  --button-soft-text: #128257;
+  --button-soft-text-hover: #0F6B49;
+  --button-soft-focus: rgba(18, 130, 87, 0.24);
   --success: #1f9d57;
   --danger: #e60000;
   --danger-soft: #fff0f0;
@@ -235,22 +242,13 @@ body {
   min-height: 24px;
   margin-top: 10px;
   padding: 3px 7px;
-  border: 1px solid var(--primary);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: #fff;
-  color: var(--primary);
   font-size: 0.68rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  transition: background 200ms var(--ease-out);
-}
-.update-notice-reopen:hover {
-  background: var(--primary-soft, rgba(22, 163, 106, 0.08));
-}
-.update-notice-reopen:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  transition: background 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 .side-note { color: var(--muted); font-size: 0.78rem; line-height: 1.5; margin: 10px 0 0; }
 .lang-buttons { display: flex; gap: 10px; }
@@ -295,6 +293,7 @@ body {
       rgba(0, 0, 0, 0) 82%
     ),
     #16A36A;
+  background-origin: border-box;
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow);
   position: relative;
@@ -360,12 +359,11 @@ body {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--primary);
   letter-spacing: 0;
   line-height: 1;
   white-space: nowrap;
   padding: 3px 8px;
-  background: var(--primary-soft);
+  border: 1px solid transparent;
   border-radius: 999px;
 }
 
@@ -1457,10 +1455,7 @@ button:disabled {
   display: block;
   width: 100%;
   padding: 6px 12px;
-  border-color: #CDE8D9;
   border-radius: var(--radius-sm);
-  background: #E8F5EE;
-  color: var(--primary-hover);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -1574,6 +1569,30 @@ button:disabled {
   box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.2);
 }
 
+.key-action-button.button-soft,
+.update-modal-box button.button-soft,
+.update-notice-reopen.button-soft,
+.version {
+  border-color: var(--button-soft-border);
+  background: var(--button-soft-bg);
+  color: var(--button-soft-text);
+}
+
+.key-action-button.button-soft:active:not(:disabled),
+.update-modal-box button.button-soft:active:not(:disabled),
+.update-notice-reopen.button-soft:active:not(:disabled) {
+  border-color: var(--button-soft-border-hover);
+  background: var(--button-soft-bg-hover);
+  color: var(--button-soft-text-hover);
+}
+
+.key-action-button.button-soft:focus-visible,
+.update-modal-box button.button-soft:focus-visible,
+.update-notice-reopen.button-soft:focus-visible {
+  outline: 3px solid var(--button-soft-focus);
+  outline-offset: 2px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .security-summary:hover {
     background: rgba(22, 163, 106, 0.04);
@@ -1622,10 +1641,12 @@ button:disabled {
     box-shadow: none;
   }
 
-  #updateModalButton:hover {
-    border-color: #B7DCC6;
-    background: #D7ECDF;
-    color: #0F6B49;
+  .key-action-button.button-soft:hover:not(:disabled),
+  .update-modal-box button.button-soft:hover:not(:disabled),
+  .update-notice-reopen.button-soft:hover:not(:disabled) {
+    border-color: var(--button-soft-border-hover);
+    background: var(--button-soft-bg-hover);
+    color: var(--button-soft-text-hover);
   }
 
   .reset-confirm-cancel:hover {
@@ -1948,7 +1969,7 @@ select.has-input-icon.input-icon-calendar,
 
         <p class="update-modal-thanks" id="updateModalThanks"></p>
 
-        <button id="updateModalButton" type="button"></button>
+        <button id="updateModalButton" class="button-soft" type="button"></button>
       </div>
     </div>
 
@@ -1985,8 +2006,8 @@ select.has-input-icon.input-icon-calendar,
         <section class="panel side-panel-section" id="panelLanguage" hidden>
           <h2 id="languageTitle"></h2>
           <div class="lang-buttons">
-            <button class="key-action-button lang-pick" type="button" data-lang="de">DE</button>
-            <button class="key-action-button lang-pick" type="button" data-lang="en">EN</button>
+            <button class="key-action-button lang-pick button-soft" type="button" data-lang="de">DE</button>
+            <button class="key-action-button lang-pick button-soft" type="button" data-lang="en">EN</button>
           </div>
           <p class="side-note" id="languageNote"></p>
         </section>
@@ -1994,7 +2015,7 @@ select.has-input-icon.input-icon-calendar,
           <h2 id="aboutTitle"></h2>
           <p class="side-note" id="aboutText"></p>
           <p class="side-note" id="aboutVersion"></p>
-          <button class="update-notice-reopen" id="updateNoticeReopen" type="button"></button>
+          <button class="update-notice-reopen button-soft" id="updateNoticeReopen" type="button"></button>
         </section>
       </div>
 
