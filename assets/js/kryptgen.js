@@ -363,6 +363,10 @@ function setPasswordRequirementsVisible(visible) {
   document.getElementById("passwordRequirements").hidden = !visible;
 }
 
+function refreshPasswordRequirementsVisibility() {
+  setPasswordRequirementsVisible(!isPasswordValid(passwordField.value));
+}
+
 function validateInputs(showPasswordMessages = false) {
   const email = document.getElementById("email").value.trim();
   const password = passwordField.value;
@@ -1462,9 +1466,12 @@ document.addEventListener("DOMContentLoaded", function () {
   loader = document.getElementById("loader");
   passwordMatchMessage = document.getElementById("passwordMatchMessage");
 
-  passwordField.addEventListener("focus", () => setPasswordRequirementsVisible(true));
+  passwordField.addEventListener("focus", refreshPasswordRequirementsVisibility);
   passwordField.addEventListener("blur", () => setPasswordRequirementsVisible(false));
-  passwordField.addEventListener("input", () => validateInputs(true));
+  passwordField.addEventListener("input", () => {
+    validateInputs(true);
+    refreshPasswordRequirementsVisibility();
+  });
   passwordConfirmField.addEventListener("input", () => validateInputs(true));
   document
     .getElementById("email")
