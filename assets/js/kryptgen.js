@@ -192,7 +192,7 @@ function changeLanguage(lang) {
       ? t.keyExpirationPlaceholder
       : t.expirationOptions[keyExpirationSelect.value];
 
-  document.getElementById("generateBtn").textContent = t.generateBtn;
+  document.getElementById("generateBtnLabel").textContent = t.generateBtn;
   document.getElementById("copyPublicKey").title = t.copyPublicKeyTitle;
   document
     .getElementById("copyPublicKey")
