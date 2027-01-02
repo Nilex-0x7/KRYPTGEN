@@ -42,7 +42,7 @@ let isGenerating = false;
 
 let generatedKeyEmail = "";
 
-let passwordMatchMessage, passwordLengthMessage;
+let passwordMatchMessage;
 
 let generatedKeyCreationTime = null;
 
@@ -153,6 +153,12 @@ function changeLanguage(lang) {
   document.getElementById("email").placeholder = t.emailPlaceholder;
   document.getElementById("passwordLabel").textContent = t.passwordLabel;
   document.getElementById("passwordConfirmLabel").textContent = t.passwordConfirmLabel;
+  document.getElementById("passwordRequirements").setAttribute("aria-label", t.passwordRequirementsLabel);
+  document.getElementById("passwordRequirementLengthLabel").textContent = t.passwordLengthError;
+  document.getElementById("passwordRequirementUppercaseLabel").textContent = t.passwordRequirementUppercase;
+  document.getElementById("passwordRequirementLowercaseLabel").textContent = t.passwordRequirementLowercase;
+  document.getElementById("passwordRequirementNumberLabel").textContent = t.passwordRequirementNumber;
+  document.getElementById("passwordRequirementSpecialLabel").textContent = t.passwordRequirementSpecial;
   document.getElementById("keySizeLabel").textContent = t.keySizeLabel;
   document.getElementById("keyExpirationLabel").textContent = t.keyExpirationLabel;
 
@@ -276,9 +282,7 @@ function changeLanguage(lang) {
       ? t.passwordMatch
       : t.passwordMismatch;
   }
-  if (passwordLengthMessage && passwordLengthMessage.style.display === "block") {
-    passwordLengthMessage.textContent = t.passwordLengthError;
-  }
+  updatePasswordRequirements(getPasswordRequirements(passwordField?.value || ""), t);
   if (document.getElementById("privateKeyWarning").style.display === "flex") {
     document.getElementById("privateKeyWarning").textContent = t.privateKeyWarning;
   }
@@ -321,11 +325,51 @@ function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function getPasswordRequirements(password) {
+  return {
+    length: password.length >= 16,
+    uppercase: /\p{Lu}/u.test(password),
+    lowercase: /\p{Ll}/u.test(password),
+    number: /[0-9]/.test(password),
+    special: /[^\p{L}\p{N}\s]/u.test(password),
+  };
+}
+
+function isPasswordValid(password) {
+  return Object.values(getPasswordRequirements(password)).every(Boolean);
+}
+
+function updatePasswordRequirements(requirements, t) {
+  const items = document.querySelectorAll("#passwordRequirements [data-requirement]");
+  const total = Object.keys(requirements).length;
+  let met = 0;
+
+  items.forEach((item) => {
+    const valid = Boolean(requirements[item.dataset.requirement]);
+    item.dataset.valid = String(valid);
+    if (valid) met += 1;
+  });
+
+  const status = document.getElementById("passwordRequirementsStatus");
+  const progress = t.passwordRequirementsProgress
+    .replace("{met}", String(met))
+    .replace("{total}", String(total));
+  if (status.textContent !== progress) {
+    status.textContent = progress;
+  }
+}
+
+function setPasswordRequirementsVisible(visible) {
+  document.getElementById("passwordRequirements").hidden = !visible;
+}
+
 function validateInputs(showPasswordMessages = false) {
   const email = document.getElementById("email").value.trim();
   const password = passwordField.value;
   const passwordConfirm = passwordConfirmField.value;
-  const passwordMatch = password === passwordConfirm && password.length >= 16;
+  const requirements = getPasswordRequirements(password);
+  const passwordRequirementsMet = Object.values(requirements).every(Boolean);
+  const passwordMatch = password === passwordConfirm && passwordRequirementsMet;
   const passwordsEqual = password === passwordConfirm;
   const keyTypeSelected = document.getElementById("keySize").value !== "";
   const keyExpirationSelected =
@@ -333,20 +377,15 @@ function validateInputs(showPasswordMessages = false) {
   const lang = document.getElementById("languageSelector").value;
   const t = translations[lang];
 
-  if (showPasswordMessages) {
-    if (password.length > 0 && password.length < 16) {
-      passwordLengthMessage.textContent = t.passwordLengthError;
-      passwordLengthMessage.style.display = "block";
-    } else {
-      passwordLengthMessage.style.display = "none";
-    }
+  updatePasswordRequirements(requirements, t);
 
+  if (showPasswordMessages) {
     if (password.length > 0 && passwordConfirm.length > 0) {
       if (!passwordsEqual) {
         passwordMatchMessage.className = "password-match-message error";
         passwordMatchMessage.textContent = t.passwordMismatch;
         passwordMatchMessage.style.display = "block";
-      } else if (password.length < 16) {
+      } else if (!passwordRequirementsMet) {
         passwordMatchMessage.style.display = "none";
       } else {
         passwordMatchMessage.className = "password-match-message success";
@@ -449,8 +488,8 @@ async function generateKeyPair() {
     return;
   }
 
-  if (!password || password.length < 16) {
-    alert(t.lengthWarning);
+  if (!password || !isPasswordValid(password)) {
+    alert(t.passwordRequirementsError);
     isGenerating = false;
     return;
   }
@@ -1031,6 +1070,9 @@ function resetFields({ focusName = true } = {}) {
   const lang = document.getElementById("languageSelector").value;
   const t = translations[lang];
 
+  updatePasswordRequirements(getPasswordRequirements(""), t);
+  setPasswordRequirementsVisible(false);
+
   document.getElementById("customKeySizeSelect").textContent = t.keyTypePlaceholder;
   document.getElementById("keyExpiration").value = "";
   document.getElementById("customExpirationSelect").textContent =
@@ -1041,7 +1083,6 @@ function resetFields({ focusName = true } = {}) {
 
   generateBtn.disabled = true;
   passwordMatchMessage.style.display = "none";
-  passwordLengthMessage.style.display = "none";
   document.getElementById("keyGenerationSuccess").style.display = "none";
   document.getElementById("privateKeyWarning").style.display = "none";
   clearKeyValidityInfo();
@@ -1420,8 +1461,9 @@ document.addEventListener("DOMContentLoaded", function () {
   resetBtn = document.getElementById("resetBtn");
   loader = document.getElementById("loader");
   passwordMatchMessage = document.getElementById("passwordMatchMessage");
-  passwordLengthMessage = document.getElementById("passwordLengthMessage");
 
+  passwordField.addEventListener("focus", () => setPasswordRequirementsVisible(true));
+  passwordField.addEventListener("blur", () => setPasswordRequirementsVisible(false));
   passwordField.addEventListener("input", () => validateInputs(true));
   passwordConfirmField.addEventListener("input", () => validateInputs(true));
   document
